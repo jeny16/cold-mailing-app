@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Table,
   Tag,
   Typography,
   Select,
@@ -21,6 +20,7 @@ import {
   CloseCircleOutlined,
   FilePdfOutlined,
 } from '@ant-design/icons';
+import { CustomTable } from '../components/CustomTable';
 import { EmailsAPI } from '../services/api';
 
 const { Title, Text, Paragraph } = Typography;
@@ -256,7 +256,7 @@ export function SentHistory() {
         </div>
       </Card>
 
-      <Table
+      <CustomTable
         dataSource={emails}
         columns={columns}
         rowKey="_id"

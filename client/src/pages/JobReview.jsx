@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Table,
   Button,
   Space,
   Input,
@@ -25,6 +24,7 @@ import {
   SendOutlined,
   ReloadOutlined,
 } from '@ant-design/icons';
+import { CustomTable } from '../components/CustomTable';
 import { JobsAPI } from '../services/api';
 import { JobDetailModal } from '../components/JobDetailModal';
 import { EmailPreviewModal } from '../components/EmailPreviewModal';
@@ -245,19 +245,74 @@ export function JobReview({ onSendTestTrigger }) {
       title: 'Role',
       dataIndex: 'role',
       key: 'role',
-      render: (text) => <span>{text}</span>,
+      render: (text, record) => (
+        <div>
+          <span style={{ fontWeight: 600 }}>{text}</span>
+          {record.personalizationReason && (
+            <div style={{ marginTop: 2 }}>
+              <Tooltip title={record.personalizationReason}>
+                <Tag color="blue" style={{ fontSize: 11, cursor: 'help', maxWidth: 220, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                  🎯 Tailored Pitch
+                </Tag>
+              </Tooltip>
+            </div>
+          )}
+        </div>
+      ),
+    },
+    {
+      title: 'Fit Score',
+      dataIndex: 'jobFitScore',
+      key: 'jobFitScore',
+      sorter: (a, b) => (a.jobFitScore || 0) - (b.jobFitScore || 0),
+      render: (score, record) => {
+        const val = score || 0;
+        const color = val >= 75 ? '#10b981' : val >= 50 ? '#f59e0b' : '#64748b';
+        return (
+          <Tooltip
+            title={
+              <div>
+                <div style={{ fontWeight: 600, marginBottom: 4 }}>Job Fit: {val}%</div>
+                {(record.jobFitReasons || []).map((r, i) => (
+                  <div key={i} style={{ fontSize: 11 }}>• {r}</div>
+                ))}
+              </div>
+            }
+          >
+            <Tag style={{ borderRadius: 12, fontWeight: 700, color, borderColor: color, background: `${color}15`, cursor: 'pointer' }}>
+              {val > 0 ? `${val}% Match` : '—'}
+            </Tag>
+          </Tooltip>
+        );
+      },
     },
     {
       title: 'HR Contact',
       key: 'hr',
-      render: (_, record) => (
-        <div>
-          <div>{record.hrName ? record.hrName : <Text type="secondary">Hiring Team</Text>}</div>
-          <Text type="secondary" style={{ fontSize: 12 }}>
-            {record.hrEmail}
-          </Text>
-        </div>
-      ),
+      render: (_, record) => {
+        const isUnverified = !record.hrEmail || record.contactVerification?.status === 'unverified';
+        return (
+          <div>
+            <div>{record.hrName ? record.hrName : <Text type="secondary">Hiring Team</Text>}</div>
+            {record.hrEmail ? (
+              <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 2 }}>
+                <Text type="secondary" style={{ fontSize: 12 }}>
+                  {record.hrEmail}
+                </Text>
+                {isUnverified && (
+                  <Tag color="warning" style={{ fontSize: 10, padding: '0 4px', margin: 0 }}>
+                    Unverified
+                  </Tag>
+                )}
+              </div>
+            ) : (
+              <Tag color="volcano" style={{ fontSize: 11, padding: '0 6px', marginTop: 3 }}>
+                No Email
+              </Tag>
+            )}
+          </div>
+        );
+      },
     },
     {
       title: 'Location',
@@ -293,7 +348,7 @@ export function JobReview({ onSendTestTrigger }) {
       title: 'Status',
       dataIndex: 'status',
       key: 'status',
-      render: (status) => {
+      render: (status, record) => {
         const color =
           status === 'SENT' || status === 'EMAIL_SENT'
             ? 'green'
@@ -306,7 +361,18 @@ export function JobReview({ onSendTestTrigger }) {
             : status === 'SKIPPED'
             ? 'default'
             : 'orange';
-        return <Tag color={color}>{status === 'BOUNCED' ? '⛔ BOUNCED' : status}</Tag>;
+        return (
+          <Space direction="vertical" size={2}>
+            <Tag color={color}>{status === 'BOUNCED' ? '⛔ BOUNCED' : status}</Tag>
+            {record.scheduledAt && record.status === 'APPROVED' && (
+              <Tooltip title={`Scheduled for automatic dispatch at ${new Date(record.scheduledAt).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} (IST)`}>
+                <Tag color="geekblue" style={{ fontSize: 10, padding: '0 4px', cursor: 'help' }}>
+                  ⏰ 9:00 AM IST
+                </Tag>
+              </Tooltip>
+            )}
+          </Space>
+        );
       },
     },
     {
@@ -328,11 +394,18 @@ export function JobReview({ onSendTestTrigger }) {
             </Tooltip>
 
             {!isApproved && !isSent && (
-              <Tooltip title="Approve for Queue">
+              <Tooltip
+                title={
+                  !record.hrEmail || record.contactVerification?.status === 'unverified'
+                    ? 'Cannot approve: email missing or unverified. Edit contact first.'
+                    : 'Approve for Queue'
+                }
+              >
                 <Button
                   size="small"
                   type="primary"
                   icon={<CheckOutlined />}
+                  disabled={!record.hrEmail || record.contactVerification?.status === 'unverified'}
                   onClick={() => handleApprove(record._id)}
                 />
               </Tooltip>
@@ -472,7 +545,7 @@ export function JobReview({ onSendTestTrigger }) {
         </div>
       </Card>
 
-      <Table
+      <CustomTable
         rowSelection={{
           selectedRowKeys,
           onChange: setSelectedRowKeys,

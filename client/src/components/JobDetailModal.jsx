@@ -337,6 +337,20 @@ export function JobDetailModal({
               </Button>
             )}
 
+            {job.linkedin?.message && (
+              <Tooltip title={job.linkedin.message}>
+                <Button
+                  icon={<LinkedinOutlined />}
+                  onClick={() => {
+                    navigator.clipboard.writeText(job.linkedin.message);
+                    message.success('LinkedIn connection note copied to clipboard!');
+                  }}
+                >
+                  Copy Note
+                </Button>
+              </Tooltip>
+            )}
+
             {hrPhone && (
               <Button icon={<PhoneOutlined />} href={`tel:${hrPhone}`}>
                 Call
@@ -417,6 +431,32 @@ export function JobDetailModal({
                     <Text type="secondary">No follow-up set</Text>
                   )}
                 </Descriptions.Item>
+                {job.jobFitScore !== undefined && job.jobFitScore > 0 && (
+                  <Descriptions.Item label="Job-Fit Score">
+                    <Tooltip
+                      title={
+                        <div>
+                          <div style={{ fontWeight: 600 }}>Fit Score: {job.jobFitScore}%</div>
+                          {(job.jobFitReasons || []).map((r, i) => (
+                            <div key={i} style={{ fontSize: 11 }}>• {r}</div>
+                          ))}
+                        </div>
+                      }
+                    >
+                      <Tag
+                        color={job.jobFitScore >= 75 ? 'green' : job.jobFitScore >= 50 ? 'orange' : 'default'}
+                        style={{ fontWeight: 700, cursor: 'pointer' }}
+                      >
+                        {job.jobFitScore}% Match
+                      </Tag>
+                    </Tooltip>
+                  </Descriptions.Item>
+                )}
+                {job.techStack && (
+                  <Descriptions.Item label="Tech Stack">
+                    <Tag color="cyan">{job.techStack}</Tag>
+                  </Descriptions.Item>
+                )}
                 <Descriptions.Item label="Skills">
                   <Space wrap size={[0, 4]}>
                     {(job.job?.requirements || job.requirements || []).map((req, idx) => (

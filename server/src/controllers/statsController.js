@@ -7,6 +7,23 @@ import { Setting } from '../models/Setting.js';
 
 export async function getStats(req, res) {
   try {
+    const sentLogs = await EmailLog.find({ status: 'SENT' }).select('jobId');
+    const sentJobIds = [...new Set(sentLogs.map((log) => String(log.jobId)))];
+    const companySentJobs = sentJobIds.length
+      ? await Job.find({ _id: { $in: sentJobIds } }).select('company')
+      : [];
+    const sentCounts = new Map();
+    for (const job of companySentJobs) {
+      const company = (job.company || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+      if (!company) continue;
+      const count = sentLogs.filter((log) => String(log.jobId) === String(job._id)).length;
+      sentCounts.set(company, (sentCounts.get(company) || 0) + count);
+    }
+    const suppressedCompanies = [...sentCounts].filter(([, count]) => count >= 3).map(([company]) => company);
+    const dashboardFilter = { $and: [{ status: { $ne: 'SKIPPED' } }] };
+    if (suppressedCompanies.length) {
+      dashboardFilter.$and.push({ $nor: suppressedCompanies.map((company) => ({ company: new RegExp(`^${company.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&').replace(/\\s+/g, '[^a-z0-9]+')}$`, 'i') })) });
+    }
     const endOfToday = new Date();
     endOfToday.setHours(23, 59, 59, 999);
 
@@ -34,13 +51,13 @@ export async function getStats(req, res) {
       followupsScheduled,
       noRequirement,
     ] = await Promise.all([
-      Job.countDocuments(),
-      Job.countDocuments({ status: { $in: ['NEW', 'RESEARCHED'] } }),
-      Job.countDocuments({ status: 'REVIEW' }),
-      Job.countDocuments({ status: 'APPROVED' }),
-      Job.countDocuments({ status: 'QUEUED' }),
-      Job.countDocuments({ status: 'SENDING' }),
-      Job.countDocuments({
+      Job.countDocuments(dashboardFilter),
+      Job.countDocuments({ ...dashboardFilter, status: { $in: ['NEW', 'RESEARCHED'] } }),
+      Job.countDocuments({ ...dashboardFilter, status: 'REVIEW' }),
+      Job.countDocuments({ ...dashboardFilter, status: 'APPROVED' }),
+      Job.countDocuments({ ...dashboardFilter, status: 'QUEUED' }),
+      Job.countDocuments({ ...dashboardFilter, status: 'SENDING' }),
+      Job.countDocuments({ ...dashboardFilter,
         status: {
           $in: [
             'SENT',
@@ -54,9 +71,9 @@ export async function getStats(req, res) {
           ],
         },
       }),
-      Job.countDocuments({ status: 'FAILED' }),
-      Job.countDocuments({ status: 'SKIPPED' }),
-      Job.countDocuments({
+      Job.countDocuments({ ...dashboardFilter, status: 'FAILED' }),
+      Job.countDocuments({ ...dashboardFilter, status: 'SKIPPED' }),
+      Job.countDocuments({ ...dashboardFilter,
         $or: [
           { status: 'BOUNCED' },
           { 'email.status': 'bounced' },
@@ -67,13 +84,13 @@ export async function getStats(req, res) {
       Import.countDocuments(),
 
       // 🔴 Follow-ups Due (overdue or due today)
-      Job.countDocuments({
+      Job.countDocuments({ ...dashboardFilter,
         'tracking.nextFollowUpAt': { $ne: null, $lte: endOfToday },
         status: { $nin: ['REJECTED', 'CLOSED', 'NO_REQUIREMENT', 'NO_FOLLOW_UP', 'BOUNCED'] },
       }),
 
       // 🟡 WhatsApp Pending
-      Job.countDocuments({
+      Job.countDocuments({ ...dashboardFilter,
         $or: [
           { status: 'WHATSAPP_PENDING' },
           {
@@ -85,7 +102,7 @@ export async function getStats(req, res) {
       }),
 
       // 🔵 Emails Pending
-      Job.countDocuments({
+      Job.countDocuments({ ...dashboardFilter,
         $or: [
           { 'email.status': 'not_sent' },
           { status: { $in: ['NEW', 'READY_TO_CONTACT', 'REVIEW', 'RESEARCHED', 'APPROVED'] } },
@@ -119,13 +136,13 @@ export async function getStats(req, res) {
       }),
 
       // 💬 Replies
-      Job.countDocuments({ status: 'REPLIED' }),
+      Job.countDocuments({ ...dashboardFilter, status: 'REPLIED' }),
 
       // 🎯 Interviews
-      Job.countDocuments({ status: 'INTERVIEW' }),
+      Job.countDocuments({ ...dashboardFilter, status: 'INTERVIEW' }),
 
       // 📅 Total Follow-ups Pipeline (Scheduled or active follow-up stage)
-      Job.countDocuments({
+      Job.countDocuments({ ...dashboardFilter,
         $or: [
           { status: { $in: ['FOLLOW_UP', 'FOLLOW_UP_1_DUE', 'FOLLOW_UP_1_SENT', 'FOLLOW_UP_2_DUE', 'FOLLOW_UP_2_SENT'] } },
           { 'tracking.nextFollowUpAt': { $ne: null } },
@@ -134,13 +151,13 @@ export async function getStats(req, res) {
       }),
 
       // 🚫 No Requirement
-      Job.countDocuments({ status: { $in: ['NO_REQUIREMENT', 'NO_FOLLOW_UP'] } }),
+      Job.countDocuments({ ...dashboardFilter, status: { $in: ['NO_REQUIREMENT', 'NO_FOLLOW_UP'] } }),
     ]);
 
     const queueStatus = await queueManager.getStatus();
     const settings = await Setting.getSettings();
 
-    const recentJobs = await Job.find().sort({ createdAt: -1 }).limit(10);
+    const recentJobs = await Job.find(dashboardFilter).sort({ createdAt: -1 }).limit(10);
     const recentEmails = await EmailLog.find().sort({ queuedAt: -1 }).limit(5);
 
     res.json({

@@ -8,7 +8,6 @@ import {
   Alert,
   Modal,
   Descriptions,
-  Table,
   Tag,
   Input,
   message,
@@ -27,6 +26,7 @@ import {
   PlusCircleOutlined,
   FilterOutlined,
 } from '@ant-design/icons';
+import { CustomTable } from '../components/CustomTable';
 import { ImportAPI } from '../services/api';
 
 const { Title, Text, Paragraph } = Typography;
@@ -331,7 +331,7 @@ export function ImportJobs({ onNavigateToReview }) {
 
       {/* Historical Imports */}
       <Card title="Import History" style={{ borderRadius: 12 }}>
-        <Table
+        <CustomTable
           dataSource={imports}
           columns={importColumns}
           rowKey="_id"

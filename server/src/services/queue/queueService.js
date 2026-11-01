@@ -13,6 +13,93 @@ class QueueManager {
     this.isPaused = false;
     this.currentJobId = null;
     this.processPromise = null;
+    this.schedulerInterval = null;
+  }
+
+  /**
+   * Initializes background scheduler checking for due scheduled emails.
+   */
+  initScheduler(intervalMs = 30000) {
+    if (this.schedulerInterval) return;
+    this.schedulerInterval = setInterval(async () => {
+      try {
+        const now = new Date();
+        const dueJobsCount = await Job.countDocuments({
+          status: { $in: ['QUEUED', 'APPROVED'] },
+          scheduledAt: { $ne: null, $lte: now },
+        });
+
+        if (dueJobsCount > 0 && !this.isRunning) {
+          logger.info(`[Scheduler] Found ${dueJobsCount} due scheduled job(s). Starting queue dispatch.`);
+          await this.startQueue();
+        }
+      } catch (err) {
+        logger.error({ err: err.message }, '[Scheduler] Error checking scheduled jobs');
+      }
+    }, intervalMs);
+    logger.info('[Scheduler] Background dispatch scheduler initialized (checking every 30s)');
+  }
+
+  normalizeCompanyName(value = '') {
+    return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  async getCompaniesAtSendLimit(limit = 2) {
+    const sentLogs = await EmailLog.find({ status: 'SENT' }).select('jobId');
+    if (!sentLogs.length) return new Set();
+
+    const jobIds = [...new Set(sentLogs.map((log) => String(log.jobId)))];
+    const sentJobs = await Job.find({ _id: { $in: jobIds } }).select('company');
+    const jobCompany = new Map(sentJobs.map((job) => [String(job._id), this.normalizeCompanyName(job.company)]));
+    const sendCounts = new Map();
+    for (const log of sentLogs) {
+      const company = jobCompany.get(String(log.jobId));
+      if (company) sendCounts.set(company, (sendCounts.get(company) || 0) + 1);
+    }
+    return new Set([...sendCounts].filter(([, count]) => count >= limit).map(([company]) => company));
+  }
+
+  async debounceQueuedJobsForCompany(company, reason = 'Company reached the limit of 2 sent emails') {
+    const normalized = this.normalizeCompanyName(company);
+    const candidates = await Job.find({ status: { $in: ['QUEUED', 'APPROVED'] } });
+    const matching = candidates.filter((job) => this.normalizeCompanyName(job.company) === normalized);
+    for (const job of matching) {
+      const oldStatus = job.status;
+      job.status = 'SKIPPED';
+      job.lastError = reason;
+      if (!job.tracking) job.tracking = {};
+      job.tracking.status = 'SKIPPED';
+      job.timeline.push({
+        action: 'STATUS_CHANGED',
+        title: 'Moved to Debounced Mail Bin',
+        description: reason,
+        createdAt: new Date(),
+        meta: { oldStatus, newStatus: 'SKIPPED', reason },
+      });
+      await job.save();
+    }
+    if (matching.length) logger.info({ company, count: matching.length }, '[Queue] Remaining company jobs moved to Debounced Mail Bin');
+    return matching.length;
+  }
+
+  async removeCompanyFromQueue(company) {
+    const reason = `Removed from queue by user for ${company}`;
+    const removedCount = await this.debounceQueuedJobsForCompany(company, reason);
+    return { removedCount, company };
+  }
+
+  async debounceCompaniesAtLimit() {
+    const companies = await this.getCompaniesAtSendLimit();
+    if (!companies.size) return 0;
+    const candidates = await Job.find({ status: { $in: ['QUEUED', 'APPROVED'] } });
+    const toDebounce = candidates.filter((job) => companies.has(this.normalizeCompanyName(job.company)));
+    let count = 0;
+    for (const job of toDebounce) count += await this.debounceQueuedJobsForCompany(job.company);
+    return count;
+  }
+
+  async isCompanyAtSendLimit(company) {
+    return (await this.getCompaniesAtSendLimit()).has(this.normalizeCompanyName(company));
   }
 
   /**
@@ -75,6 +162,8 @@ class QueueManager {
     this.isPaused = false;
     this.isRunning = true;
 
+    await this.debounceCompaniesAtLimit();
+
     // Convert APPROVED jobs into QUEUED status
     const approvedJobs = await Job.find({ status: 'APPROVED' });
     if (approvedJobs.length > 0) {
@@ -117,6 +206,15 @@ class QueueManager {
     const queuedCount = await Job.countDocuments({ status: { $in: ['QUEUED', 'SENDING'] } });
     const approvedCount = await Job.countDocuments({ status: 'APPROVED' });
     const failedCount = await Job.countDocuments({ status: 'FAILED' });
+    const now = new Date();
+    const scheduledCount = await Job.countDocuments({
+      status: { $in: ['QUEUED', 'APPROVED'] },
+      scheduledAt: { $gt: now },
+    });
+    const nextScheduledJob = await Job.findOne({
+      status: { $in: ['QUEUED', 'APPROVED'] },
+      scheduledAt: { $gt: now },
+    }).sort({ scheduledAt: 1 });
 
     let state = 'IDLE';
     if (this.isRunning) {
@@ -134,6 +232,8 @@ class QueueManager {
       queuedCount,
       approvedCount,
       failedCount,
+      scheduledCount,
+      nextScheduledAt: nextScheduledJob?.scheduledAt || null,
       minDelaySeconds: settings.minDelaySeconds,
       maxDelaySeconds: settings.maxDelaySeconds,
       maxEmailsPerRun: settings.maxEmailsPerRun,
@@ -168,10 +268,21 @@ class QueueManager {
           break;
         }
 
-        // 3. Fetch next candidate job
-        const job = await Job.findOne({ status: 'QUEUED' }).sort({ importedAt: 1 });
+        // 3. Fetch next candidate job (respecting scheduledAt)
+        await this.debounceCompaniesAtLimit();
+        const now = new Date();
+        const job = await Job.findOne({
+          status: 'QUEUED',
+          $or: [{ scheduledAt: null }, { scheduledAt: { $exists: false } }, { scheduledAt: { $lte: now } }],
+        }).sort({ scheduledAt: 1, importedAt: 1 });
+
         if (!job) {
-          logger.info('[Queue] No more queued jobs to process. Queue complete.');
+          const futureJob = await Job.findOne({ status: 'QUEUED', scheduledAt: { $gt: now } }).sort({ scheduledAt: 1 });
+          if (futureJob) {
+            logger.info(`[Queue] Remaining job(s) scheduled for future delivery (next due: ${futureJob.scheduledAt.toISOString()}). Queue pausing until scheduled time.`);
+          } else {
+            logger.info('[Queue] No more queued jobs to process. Queue complete.');
+          }
           this.isRunning = false;
           break;
         }
@@ -188,8 +299,11 @@ class QueueManager {
 
         this.currentJobId = null;
 
-        // 5. Check if another job is waiting before applying delay
-        const hasMore = await Job.exists({ status: 'QUEUED' });
+        // 5. Check if another due job is waiting before applying delay
+        const hasMore = await Job.exists({
+          status: 'QUEUED',
+          $or: [{ scheduledAt: null }, { scheduledAt: { $exists: false } }, { scheduledAt: { $lte: new Date() } }],
+        });
         if (hasMore && this.isRunning && !this.isPaused && emailsSentInThisRun < settings.maxEmailsPerRun) {
           const minDelay = Math.max(1, settings.minDelaySeconds || 5);
           const maxDelay = Math.max(minDelay, settings.maxDelaySeconds || 15);
@@ -210,14 +324,33 @@ class QueueManager {
    * Processes a single job: renders email, sends, records logs, updates contact.
    */
   async processSingleJob(job, settings) {
-    logger.info({ jobId: job._id, company: job.company, hrEmail: job.hrEmail }, '[Queue] Processing job');
+    const normEmail = (job.hrEmail || '').trim().toLowerCase();
+
+    // Safety guard 0: Block send if email is missing or unverified
+    if (!normEmail || !job.hrEmail || job.contactVerification?.status === 'unverified') {
+      const skipReason = 'Skipped: Recipient email is missing or unverified. Please supply and verify a valid recipient email before queueing.';
+      logger.warn({ jobId: job._id, company: job.company }, `[Queue] ${skipReason}`);
+      job.status = 'SKIPPED';
+      job.lastError = skipReason;
+      if (!job.tracking) job.tracking = {};
+      job.tracking.status = 'SKIPPED';
+      if (!job.timeline) job.timeline = [];
+      job.timeline.push({
+        action: 'SEND_BLOCKED',
+        title: 'Dispatch Blocked - Missing/Unverified Email',
+        description: skipReason,
+        createdAt: new Date(),
+        meta: { reason: skipReason },
+      });
+      await job.save();
+      return { skipped: true, reason: skipReason };
+    }
 
     // Mark as SENDING
     job.status = 'SENDING';
     await job.save();
 
     // Prepare or find Contact
-    const normEmail = (job.hrEmail || '').trim().toLowerCase();
     let contact = await Contact.findOne({ email: normEmail });
     if (!contact) {
       contact = await Contact.create({
@@ -234,6 +367,7 @@ class QueueManager {
       job.status = 'SKIPPED';
       job.lastError = 'Skipped: Recipient email is marked as BOUNCED / invalid';
       await job.save();
+
       return { skipped: true, reason: 'Recipient is marked as BOUNCED' };
     }
 
@@ -340,6 +474,12 @@ class QueueManager {
       });
 
       await job.save();
+
+      const companyJobIds = await Job.find({ company: job.company }).distinct('_id');
+      const companySendCount = await EmailLog.countDocuments({ status: 'SENT', jobId: { $in: companyJobIds } });
+      if (companySendCount >= 2) {
+        await this.debounceQueuedJobsForCompany(job.company, `Company reached the limit of ${companySendCount} sent emails`);
+      }
 
       logger.info({ jobId: job._id, recipient: normEmail }, '[Queue] Job marked SENT');
       return { success: true };
@@ -495,6 +635,10 @@ class QueueManager {
       throw new Error(`Only FAILED or SKIPPED jobs can be retried (current status: ${job.status})`);
     }
 
+    if (await this.isCompanyAtSendLimit(job.company)) {
+      throw new Error('This company has already received 2 emails. It cannot be restored to the send queue.');
+    }
+
     const normEmail = (job.hrEmail || '').trim().toLowerCase();
     const validation = await validateEmailAddress(normEmail, { checkMx: true });
     if (!validation.valid && validation.mxDetails?.hasMx === false) {
@@ -530,7 +674,8 @@ class QueueManager {
       'contactVerification.status': { $ne: 'invalid' },
     });
 
-    const allDue = [...dueByStatus, ...overdueGeneric];
+    const sendLimitedCompanies = await this.getCompaniesAtSendLimit();
+    const allDue = [...dueByStatus, ...overdueGeneric].filter((job) => !sendLimitedCompanies.has(this.normalizeCompanyName(job.company)));
 
     if (allDue.length === 0) {
       return { queuedCount: 0, message: 'No follow-up jobs are currently due.' };
@@ -567,6 +712,16 @@ class QueueManager {
     let bouncedCount = 0;
 
     for (const job of failedJobs) {
+      if (await this.isCompanyAtSendLimit(job.company)) {
+        job.status = 'SKIPPED';
+        job.lastError = 'Company reached the limit of 2 sent emails';
+        if (!job.tracking) job.tracking = {};
+        job.tracking.status = 'SKIPPED';
+        await job.save();
+        bouncedCount++;
+        continue;
+      }
+
       const normEmail = (job.hrEmail || '').trim().toLowerCase();
       const validation = await validateEmailAddress(normEmail, { checkMx: true });
 

@@ -4,28 +4,53 @@ const DEFAULT_SUBJECT_TEMPLATE = 'Application for {{role}} – {{company}}';
 
 const DEFAULT_BODY_TEMPLATE = `Dear {{hrNameOrHiringTeam}},
 
-I am writing to express my interest in the {{role}} position at {{company}}.
+I came across the {{role}} opening at {{company}} and would like to be considered.
 
-I have experience working with React.js, Node.js, Express.js, MongoDB, REST APIs and modern web development technologies. I would be glad to discuss how my experience could contribute to your team.
+I'm a Full Stack Developer with hands-on experience building and deploying web applications using React.js, Next.js, Node.js, Express.js and MongoDB.
 
-I have attached my resume for your consideration.
+I've worked on real-world e-commerce and business applications, including REST APIs, AWS deployments, real-time features with Socket.IO, and background processing with Redis and BullMQ.
+
+My portfolio: {{portfolioUrl}}
+GitHub: {{githubUrl}}
+
+I've attached my resume for your consideration. Would you be available to discuss the opportunity?
 
 Thank you for your time.
 
-Best regards,
-{{senderName}}`;
+Regards,
+{{senderName}}
+Full Stack Developer
+{{senderPhone}}
+{{senderEmail}}`;
 
 const DEFAULT_WHATSAPP_TEMPLATE = `Hi {{hrNameOrHiringTeam}}, I'm {{senderName}}, a Full Stack Developer (React / Node.js). I noticed the opening for {{role}} at {{company}} and would love to connect. You can view my portfolio at {{portfolioUrl}}. May I share my resume with you?`;
 
 const DEFAULT_FOLLOW_UP_SUBJECT_TEMPLATE = 'Following up: Application for {{role}} – {{company}}';
 
-const DEFAULT_FOLLOW_UP_BODY_TEMPLATE = `Hi {{hrNameOrHiringTeam}},
+const DEFAULT_FOLLOW_UP_BODY_TEMPLATE = `Dear {{hrNameOrHiringTeam}},
 
-I wanted to follow up on my application for the {{role}} position that I shared recently. I remain interested in the opportunity and would be happy to provide any additional information required.
+I wanted to follow up on my application for the {{role}} position at {{company}}.
 
-Please let me know if there is any update regarding the application.
+I'm still interested in the opportunity and would appreciate any update regarding my application or the next steps in the hiring process.
 
-Best regards,
+Please let me know if you need any additional information.
+
+Thank you for your time.
+
+Regards,
+{{senderName}}`;
+
+const DEFAULT_LINKEDIN_TEMPLATE = `Hi {{hrNameOrHiringTeam}},
+
+I came across the {{role}} opening at {{company}} and I'm interested in applying.
+
+I'm a Full Stack Developer experienced with React.js, Next.js, Node.js, Express.js and MongoDB. I've also worked on application deployment, REST APIs and real-time features.
+
+Here is my portfolio: {{portfolioUrl}}
+
+Could you please let me know if the position is still open and whether I can share my resume?
+
+Thanks!
 {{senderName}}`;
 
 const SettingSchema = new mongoose.Schema(
@@ -78,6 +103,10 @@ const SettingSchema = new mongoose.Schema(
     whatsappMessageTemplate: {
       type: String,
       default: DEFAULT_WHATSAPP_TEMPLATE,
+    },
+    linkedinMessageTemplate: {
+      type: String,
+      default: DEFAULT_LINKEDIN_TEMPLATE,
     },
 
     dailyLimit: {

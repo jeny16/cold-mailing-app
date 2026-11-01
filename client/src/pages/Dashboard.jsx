@@ -6,7 +6,6 @@ import {
   Statistic,
   Button,
   Progress,
-  Table,
   Tag,
   Space,
   Typography,
@@ -18,7 +17,7 @@ import {
   Badge,
   message,
   Modal,
-  Segmented,
+  Dropdown,
 } from 'antd';
 import {
   FileTextOutlined,
@@ -45,11 +44,10 @@ import {
   ExclamationCircleOutlined,
   ThunderboltOutlined,
   UserOutlined,
-  CalendarOutlined,
-  TableOutlined,
-  AppstoreOutlined,
+  MoreOutlined,
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
+import { CustomTable } from '../components/CustomTable';
 import { StatsAPI, QueueAPI, JobsAPI, EmailsAPI } from '../services/api';
 import { WhatsAppModal } from '../components/WhatsAppModal';
 import { SendEmailModal } from '../components/SendEmailModal';
@@ -57,8 +55,6 @@ import { AddCompanyModal } from '../components/AddCompanyModal';
 import { FollowUpModal } from '../components/FollowUpModal';
 import { JobDetailModal, STATUS_COLORS } from '../components/JobDetailModal';
 import { EditJobModal } from '../components/EditJobModal';
-import { KanbanView } from '../components/views/KanbanView';
-import { CalendarView } from '../components/views/CalendarView';
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -92,7 +88,6 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
   const [queueLoading, setQueueLoading] = useState(false);
 
   // View switcher: 'table' | 'kanban' | 'calendar'
-  const [activeView, setActiveView] = useState('table');
 
   // Table State
   const [jobs, setJobs] = useState([]);
@@ -263,6 +258,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         search: search.trim() || undefined,
         status: statusFilter !== 'ALL' ? statusFilter : undefined,
         quickFilter: quickFilter !== 'all' ? quickFilter : undefined,
+        excludeSuppressed: true,
       };
       const res = await JobsAPI.getJobs(params);
       setJobs(res.jobs || []);
@@ -359,6 +355,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
   const sentToday = stats.sentToday || 0;
   const dailyLimit = stats.dailyLimit || 50;
   const progressPercent = Math.min(100, Math.round((sentToday / dailyLimit) * 100));
+  const greeting = new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening';
 
   // Table Columns
   const columns = [
@@ -841,35 +838,33 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
     {
       title: 'Actions',
       key: 'actions',
+      fixed: 'right',
+      width: 190,
+      align: 'right',
       render: (_, record) => {
         const phone = record.contact?.phone || record.whatsapp?.phone || '';
         const linkedin = record.contact?.linkedin || record.linkedin?.profileUrl || '';
 
         return (
-          <Space size={5}>
+          <div className="dashboard-row-actions">
             <Tooltip title="Send Application Email">
               <Button
                 size="small"
-                type="primary"
+                type="text"
                 icon={<MailOutlined />}
                 onClick={() => {
                   setActiveJob(record);
                   setSendEmailModalVisible(true);
                 }}
-                className="action-btn-clean"
-                style={{
-                  fontWeight: 600,
-                  fontSize: 12,
-                  boxShadow: '0 2px 4px rgba(37, 99, 235, 0.2)',
-                }}
-              >
-                Email
-              </Button>
+                className="row-action-icon primary"
+                aria-label="Send application email"
+              />
             </Tooltip>
 
             <Tooltip title="Follow-up Manager & Sequence">
               <Button
                 size="small"
+                type="text"
                 icon={<BellOutlined />}
                 onClick={() => {
                   setActiveJob(record);
@@ -877,48 +872,40 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                 }}
                 style={{
                   color: record.tracking?.nextFollowUpAt ? '#d97706' : '#475569',
-                  borderColor: record.tracking?.nextFollowUpAt ? '#fcd34d' : '#cbd5e1',
-                  background: record.tracking?.nextFollowUpAt ? '#fefce8' : undefined,
-                  fontWeight: 600,
-                  fontSize: 12,
                 }}
-                className="action-btn-clean"
-              >
-                Follow-up
-              </Button>
+                className="row-action-icon"
+                aria-label="Manage follow-up"
+              />
             </Tooltip>
 
             <Tooltip title="WhatsApp Outreach">
               <Button
                 size="small"
+                type="text"
                 icon={<WhatsAppOutlined />}
                 style={{
                   color: phone ? '#15803d' : '#94a3b8',
-                  borderColor: phone ? '#86efac' : '#e2e8f0',
-                  background: phone ? '#f0fdf4' : undefined,
-                  fontWeight: 600,
-                  fontSize: 12,
                 }}
                 disabled={!phone}
                 onClick={() => {
                   setActiveJob(record);
                   setWhatsAppModalVisible(true);
                 }}
-                className="action-btn-clean"
-              >
-                WhatsApp
-              </Button>
+                className="row-action-icon"
+                aria-label="WhatsApp outreach"
+              />
             </Tooltip>
 
             {linkedin && (
               <Tooltip title="LinkedIn Profile">
                 <Button
                   size="small"
+                  type="text"
                   icon={<LinkedinOutlined />}
                   href={linkedin.startsWith('http') ? linkedin : `https://${linkedin}`}
                   target="_blank"
-                  style={{ color: '#0a66c2', borderColor: '#bfdbfe' }}
-                  className="action-btn-clean"
+                  className="row-action-icon linkedin"
+                  aria-label="LinkedIn profile"
                 />
               </Tooltip>
             )}
@@ -927,10 +914,11 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
               <Tooltip title={`Call ${phone}`}>
                 <Button
                   size="small"
+                  type="text"
                   icon={<PhoneOutlined />}
                   href={`tel:${phone}`}
-                  style={{ color: '#059669', borderColor: '#a7f3d0' }}
-                  className="action-btn-clean"
+                  className="row-action-icon phone"
+                  aria-label="Call contact"
                 />
               </Tooltip>
             )}
@@ -938,12 +926,14 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
             <Tooltip title="View Details & Activity Timeline">
               <Button
                 size="small"
+                type="text"
                 icon={<EyeOutlined />}
                 onClick={() => {
                   setActiveJob(record);
                   setDetailModalVisible(true);
                 }}
-                className="action-btn-clean"
+                className="row-action-icon"
+                aria-label="View details"
               />
             </Tooltip>
 
@@ -951,6 +941,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
               <Tooltip title="Mark as Bounced / Invalid Email">
                 <Button
                   size="small"
+                  type="text"
                   danger
                   icon={<CloseCircleOutlined />}
                   onClick={(e) => {
@@ -970,11 +961,12 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                       },
                     });
                   }}
-                  className="action-btn-clean"
+                  className="row-action-icon danger"
+                  aria-label="Mark bounced"
                 />
               </Tooltip>
             )}
-          </Space>
+          </div>
         );
       },
     },
@@ -983,11 +975,14 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
   return (
     <div>
       {/* Sleek SaaS Header */}
-      <div className="crm-header-card">
+      <div className="crm-header-card dashboard-welcome">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <h1 className="crm-title">Job Outreach CRM</h1>
+              <div>
+              <span className="eyebrow">YOUR OUTREACH, AT A GLANCE</span>
+              <h1 className="crm-title">{greeting}, Jeny</h1>
+              </div>
               <span
                 style={{
                   background: '#f1f5f9',
@@ -999,95 +994,50 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                   fontWeight: 700,
                 }}
               >
-                {totalJobs} Prospects Active
+                {totalJobs} active prospects
               </span>
             </div>
             <p className="crm-subtitle">
-              AI-Curated multi-channel candidate pipeline • Email, WhatsApp, and LinkedIn Outreach Management
+              Keep your applications moving. Review prospects, follow up, and track every conversation.
             </p>
           </div>
 
-          <Space wrap size={8}>
+          <Space wrap size={8} className="dashboard-primary-actions">
             <Button
               type="primary"
               icon={<PlusOutlined />}
               onClick={() => setAddCompanyModalVisible(true)}
               style={{
                 fontWeight: 700,
-                background: '#16a34a',
-                borderColor: '#16a34a',
-                boxShadow: '0 2px 6px rgba(22, 163, 74, 0.3)',
+                background: '#0f766e',
+                borderColor: '#0f766e',
+                boxShadow: '0 2px 6px rgba(15, 118, 110, 0.22)',
               }}
             >
               Add Company
             </Button>
-
-            <Button
-              icon={<UploadOutlined />}
-              onClick={() => onNavigate('import')}
-              style={{ fontWeight: 600 }}
-            >
-              Import JSON
-            </Button>
-
-            <Button
-              icon={<AuditOutlined />}
-              onClick={() => onNavigate('review')}
-              style={{ fontWeight: 600 }}
-            >
-              Batch Review
-            </Button>
-
-            <Button
-              danger
-              icon={<DeleteOutlined />}
-              onClick={handleCleanupDuplicates}
-              loading={cleaningDuplicates}
-              style={{ fontWeight: 600 }}
-            >
-              Cleanup Duplicates {duplicateCount > 0 ? `(${duplicateCount})` : ''}
-            </Button>
-
-            <Button
-              icon={<SyncOutlined spin={checkingReplies} />}
-              onClick={handleCheckReplies}
-              loading={checkingReplies}
-              style={{
-                borderColor: '#c4b5fd',
-                color: '#7c3aed',
-                background: '#faf5ff',
-                fontWeight: 600,
-              }}
-              title="Check inbox via IMAP for incoming HR email replies and delivery bounces"
-            >
-              Check Replies (IMAP)
-            </Button>
-
-            <Button
-              icon={<BellOutlined />}
-              onClick={handleQueueAllFollowUps}
-              loading={queueFollowUpsLoading}
-              style={{
-                fontWeight: 700,
-                background: 'linear-gradient(135deg, #d97706 0%, #b45309 100%)',
-                borderColor: '#d97706',
-                color: '#fff',
-                boxShadow: '0 2px 8px rgba(217, 119, 6, 0.35)',
+            <Dropdown
+              trigger={['click']}
+              menu={{
+                items: [
+                  { key: 'import', icon: <UploadOutlined />, label: 'Import jobs' },
+                  { key: 'review', icon: <AuditOutlined />, label: `Review jobs${stats.review ? ` (${stats.review})` : ''}` },
+                  { type: 'divider' },
+                  { key: 'replies', icon: <SyncOutlined />, label: 'Check replies (IMAP)', disabled: checkingReplies },
+                  { key: 'followups', icon: <BellOutlined />, label: 'Queue all follow-ups', disabled: queueFollowUpsLoading },
+                  { key: 'duplicates', icon: <DeleteOutlined />, label: `Clean up duplicates${duplicateCount ? ` (${duplicateCount})` : ''}`, danger: true, disabled: cleaningDuplicates },
+                ],
+                onClick: ({ key }) => {
+                  if (key === 'import') onNavigate('import');
+                  if (key === 'review') onNavigate('review');
+                  if (key === 'replies') handleCheckReplies();
+                  if (key === 'followups') handleQueueAllFollowUps();
+                  if (key === 'duplicates') handleCleanupDuplicates();
+                },
               }}
             >
-              Queue All Follow-ups
-            </Button>
-
-            <Button
-              type={isRunning ? 'default' : 'primary'}
-              danger={isRunning}
-              icon={isRunning ? <PauseCircleOutlined /> : <PlayCircleOutlined />}
-              onClick={handleToggleQueue}
-              loading={queueLoading}
-              style={{ fontWeight: 700 }}
-            >
-              {isRunning ? 'PAUSE QUEUE' : 'START QUEUE'}
-            </Button>
+              <Button icon={<MoreOutlined />} className="dashboard-more-button">More actions</Button>
+            </Dropdown>
           </Space>
         </div>
       </div>
@@ -1193,19 +1143,6 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         }
         extra={
           <Space wrap size={8}>
-            {/* ── View Switcher ── */}
-            <Segmented
-              value={activeView}
-              onChange={setActiveView}
-              options={[
-                { value: 'table', icon: <TableOutlined />, label: 'Table' },
-                { value: 'kanban', icon: <AppstoreOutlined />, label: 'Kanban' },
-                { value: 'calendar', icon: <CalendarOutlined />, label: 'Calendar' },
-              ]}
-              style={{ fontWeight: 600 }}
-            />
-            {activeView === 'table' && (
-              <>
                 <Input
                   placeholder="Search company, role, HR..."
                   prefix={<SearchOutlined style={{ color: '#94a3b8' }} />}
@@ -1243,19 +1180,10 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                 <Button icon={<ReloadOutlined />} onClick={refreshAll} style={{ fontWeight: 600 }}>
                   Refresh
                 </Button>
-              </>
-            )}
-            {activeView !== 'table' && (
-              <Button icon={<ReloadOutlined />} onClick={refreshAll} style={{ fontWeight: 600 }}>
-                Refresh
-              </Button>
-            )}
           </Space>
         }
       >
         {/* ── Table View ── */}
-        {activeView === 'table' && (
-          <>
             {/* Quick Filter Pill Tabs */}
             <div style={{ marginBottom: 16, overflowX: 'auto', whiteSpace: 'nowrap', paddingBottom: 4 }}>
               <Radio.Group
@@ -1277,7 +1205,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
               </Radio.Group>
             </div>
 
-            <Table
+            <CustomTable
               dataSource={jobs}
               columns={columns}
               rowKey="_id"
@@ -1294,26 +1222,6 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
               }}
               size="middle"
             />
-          </>
-        )}
-
-        {/* ── Kanban View ── */}
-        {activeView === 'kanban' && (
-          <KanbanView
-            jobs={jobs}
-            loading={jobsLoading}
-            onCardClick={(job) => { setActiveJob(job); setDetailModalVisible(true); }}
-            onFollowUpClick={(job) => { setActiveJob(job); setFollowUpModalVisible(true); }}
-          />
-        )}
-
-        {/* ── Calendar View ── */}
-        {activeView === 'calendar' && (
-          <CalendarView
-            jobs={jobs}
-            onCardClick={(job) => { setActiveJob(job); setDetailModalVisible(true); }}
-          />
-        )}
       </Card>
 
       {/* Modals */}

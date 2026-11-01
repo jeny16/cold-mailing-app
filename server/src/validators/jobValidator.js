@@ -64,24 +64,27 @@ function normalizeJobInput(val) {
     candidateEmail = cleanEmail(candidateEmail);
   }
 
-  // If email is missing, null, or a placeholder (e.g. AI agent didn't find public HR email)
+  // If email is missing, null, or a placeholder: do not invent fake careers@ emails (causes bounces).
+  // Leave hrEmail blank, mark contactVerification as unverified, and block sending.
   if (isMissingOrPlaceholderEmail(candidateEmail)) {
-    const companySlug = (clone.company || 'prospect')
-      .toLowerCase()
-      .replace(/[^a-z0-9]/g, '');
-    const fallbackEmail = `careers@${companySlug || 'prospect'}.com`;
-    clone.hrEmail = fallbackEmail;
-    clone.contact.email = fallbackEmail;
+    clone.hrEmail = '';
+    clone.contact.email = '';
+    if (clone.email && typeof clone.email === 'object') {
+      clone.email.to = '';
+    }
     if (!clone.contactVerification) {
       clone.contactVerification = {
         status: 'unverified',
-        reason: 'Email not provided in lead source; placeholder generated. Use WhatsApp/LinkedIn or update email.',
+        reason: 'Email not provided in lead source. Supply a verified recipient address before queueing.',
       };
     }
   } else {
     clone.hrEmail = candidateEmail;
     if (!clone.contact.email) {
       clone.contact.email = candidateEmail;
+    }
+    if (clone.email && typeof clone.email === 'object' && !clone.email.to) {
+      clone.email.to = candidateEmail;
     }
   }
 
@@ -105,9 +108,47 @@ function normalizeJobInput(val) {
   if (!clone.source && jobDetails.source) {
     clone.source = jobDetails.source;
   }
+  // Extract techStack and map to requirements if requirements is empty
+  if (clone.techStack) {
+    let parsedTech = [];
+    if (typeof clone.techStack === 'string') {
+      parsedTech = clone.techStack.split(/[;,|]/).map((s) => s.trim()).filter(Boolean);
+    } else if (Array.isArray(clone.techStack)) {
+      parsedTech = clone.techStack.map((s) => String(s).trim()).filter(Boolean);
+    }
+    if ((!clone.requirements || !clone.requirements.length) && parsedTech.length > 0) {
+      clone.requirements = parsedTech;
+    }
+    if ((!jobDetails.requirements || !jobDetails.requirements.length) && parsedTech.length > 0) {
+      jobDetails.requirements = parsedTech;
+    }
+  }
+
+  // Extract experience
+  if (clone.experience && !jobDetails.experienceRequired) {
+    jobDetails.experienceRequired = String(clone.experience).trim();
+  }
+
+  // Extract hrLinkedIn
+  if (clone.hrLinkedIn) {
+    const linkedInVal = String(clone.hrLinkedIn).trim();
+    if (!contact.linkedin) contact.linkedin = linkedInVal;
+    if (!clone.linkedin.profileUrl) clone.linkedin.profileUrl = linkedInVal;
+  }
+
+  // Extract postedDate
+  if (clone.postedDate) {
+    jobDetails.postedDate = String(clone.postedDate).trim();
+  }
+
   // Extract remote / workMode
-  if (clone.remote === undefined && jobDetails.workMode) {
-    clone.remote = jobDetails.workMode.toLowerCase().includes('remote');
+  if (clone.remote !== undefined) {
+    if (typeof clone.remote === 'string') {
+      const lower = clone.remote.toLowerCase();
+      clone.remote = lower.includes('remote') || lower.includes('wfh') || lower === 'true';
+    }
+  } else if (jobDetails.workMode) {
+    clone.remote = jobDetails.workMode.toLowerCase().includes('remote') || jobDetails.workMode.toLowerCase().includes('wfh');
   }
 
   // Cross-sync contact phone and whatsapp phone
@@ -129,9 +170,14 @@ export const SingleJobSchema = z.preprocess(
     role: z.string({ required_error: 'Role is required' }).trim().min(1, 'Role cannot be empty'),
     jobType: z.string().optional().default('specific_opening'),
     hrEmail: z
-      .string({ required_error: 'HR Email is required' })
+      .string()
       .trim()
-      .email('Invalid email address format'),
+      .optional()
+      .default('')
+      .refine(
+        (val) => !val || z.string().email().safeParse(val).success,
+        { message: 'Invalid email address format' }
+      ),
     hrName: z.string().optional().nullable().transform((v) => (v ? v.trim() : '')),
     jobUrl: z.string().optional().nullable().transform((v) => (v ? v.trim() : '')),
     source: z.string().optional().nullable().transform((v) => (v ? v.trim() : 'AI Agent')),
@@ -141,9 +187,14 @@ export const SingleJobSchema = z.preprocess(
       .optional()
       .transform((v) => {
         if (typeof v === 'boolean') return v;
-        if (typeof v === 'string') return v.toLowerCase() === 'true';
+        if (typeof v === 'string') {
+          const lower = v.toLowerCase();
+          return lower.includes('remote') || lower.includes('wfh') || lower === 'true';
+        }
         return false;
       }),
+    techStack: z.string().optional().default(''),
+    postedDate: z.string().optional().default(''),
     description: z.string().optional().nullable().transform((v) => (v ? v.trim() : '')),
     requirements: z
       .union([z.array(z.string()), z.string()])
@@ -178,6 +229,8 @@ export const SingleJobSchema = z.preprocess(
         employmentType: z.string().optional().default('Full-Time'),
         experienceRequired: z.string().optional().default(''),
         requirements: z.array(z.string()).optional().default([]),
+        techStack: z.string().optional().default(''),
+        postedDate: z.string().optional().default(''),
       })
       .nullish()
       .transform((v) => v || {}),

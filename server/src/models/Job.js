@@ -29,12 +29,12 @@ const JobSchema = new mongoose.Schema(
     },
     hrEmail: {
       type: String,
-      required: [true, 'HR email is required'],
+      default: '',
       trim: true,
     },
     normalizedHrEmail: {
       type: String,
-      required: true,
+      default: '',
       index: true,
       trim: true,
       lowercase: true,
@@ -75,6 +75,16 @@ const JobSchema = new mongoose.Schema(
     },
     notes: {
       type: String,
+      default: '',
+    },
+    techStack: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    postedDate: {
+      type: String,
+      trim: true,
       default: '',
     },
 
@@ -147,6 +157,16 @@ const JobSchema = new mongoose.Schema(
       requirements: {
         type: [String],
         default: [],
+      },
+      techStack: {
+        type: String,
+        trim: true,
+        default: '',
+      },
+      postedDate: {
+        type: String,
+        trim: true,
+        default: '',
       },
     },
 
@@ -327,6 +347,45 @@ const JobSchema = new mongoose.Schema(
       index: true,
     },
 
+    applicationStatus: {
+      type: String,
+      enum: ['NOT_APPLIED', 'APPLIED_VIA_PORTAL', 'APPLIED_VIA_EMAIL', 'APPLIED_VIA_LINKEDIN', 'NOT_APPLICABLE'],
+      default: 'NOT_APPLIED',
+      index: true,
+    },
+    emailStatus: {
+      type: String,
+      enum: ['DRAFT', 'QUEUED', 'SENDING', 'SENT', 'FAILED', 'BOUNCED', 'NOT_APPLICABLE'],
+      default: 'DRAFT',
+      index: true,
+    },
+    responseStatus: {
+      type: String,
+      enum: ['NO_RESPONSE', 'REPLIED', 'INTERVIEW', 'REJECTED'],
+      default: 'NO_RESPONSE',
+      index: true,
+    },
+    followUpDate: {
+      type: Date,
+      default: null,
+      index: true,
+    },
+    applicationChannel: {
+      type: String,
+      default: 'EMAIL',
+      trim: true,
+    },
+    personalizationReason: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    scheduledAt: {
+      type: Date,
+      default: null,
+      index: true,
+    },
+
     contactVerification: {
       status: {
         type: String,
@@ -345,6 +404,17 @@ const JobSchema = new mongoose.Schema(
     duplicateReason: {
       type: String,
       default: '',
+    },
+    jobFitScore: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 100,
+      index: true,
+    },
+    jobFitReasons: {
+      type: [String],
+      default: [],
     },
     importId: {
       type: mongoose.Schema.Types.ObjectId,
@@ -424,6 +494,24 @@ JobSchema.pre('save', function (next) {
     this.tracking.status = this.status;
   } else if (this.tracking && this.tracking.status && !this.status) {
     this.status = this.tracking.status;
+  }
+
+  // Sync email status
+  if (this.email && this.email.status) {
+    const s = this.email.status.toUpperCase();
+    if (['DRAFT', 'QUEUED', 'SENDING', 'SENT', 'FAILED', 'BOUNCED'].includes(s)) {
+      this.emailStatus = s;
+    } else if (this.email.status === 'not_sent') {
+      this.emailStatus = 'DRAFT';
+    }
+  }
+
+  // Sync follow-up date
+  if (this.followUpDate && (!this.tracking || !this.tracking.nextFollowUpAt)) {
+    if (!this.tracking) this.tracking = {};
+    this.tracking.nextFollowUpAt = this.followUpDate;
+  } else if (this.tracking?.nextFollowUpAt && !this.followUpDate) {
+    this.followUpDate = this.tracking.nextFollowUpAt;
   }
 
   next();

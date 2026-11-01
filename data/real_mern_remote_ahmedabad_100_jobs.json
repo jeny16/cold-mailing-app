@@ -1,0 +1,4992 @@
+{
+  "batchId": "batch_2026_10_mern_ahmedabad_remote_100",
+  "generatedAt": "2026-10-26T08:24:59.519Z",
+  "targetProfile": {
+    "candidate": "Jeny Pansuriya",
+    "primaryStack": "MERN Stack (React.js, Node.js, Express.js, MongoDB, TypeScript)",
+    "preferredLocations": [
+      "Ahmedabad",
+      "Remote (India)"
+    ]
+  },
+  "totalJobs": 100,
+  "jobs": [
+    {
+      "id": "lead_001",
+      "company": "TriState Technology",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Anand Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/tristate-technology",
+      "jobUrl": "https://tristatetechnology.com/career",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-01",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/tristate-technology",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.513Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_002",
+      "company": "TechIntact",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Pooja Patel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/techintact",
+      "jobUrl": "https://techintact.com/careers",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-02",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/techintact",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_003",
+      "company": "Radixweb",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Bhavna Sharma",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/radixweb",
+      "jobUrl": "https://radixweb.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-03",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/radixweb",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_004",
+      "company": "TatvaSoft",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Kajal Dave",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/tatvasoft",
+      "jobUrl": "https://tatvasoft.com/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-04",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/tatvasoft",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_005",
+      "company": "Simform",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Dhaval Parekh",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/simform",
+      "jobUrl": "https://simform.com/careers",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Hybrid",
+      "postedDate": "2026-10-05",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/simform",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Hybrid • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_006",
+      "company": "Space-O Technologies",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Nidhi Mehta",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/space-o-technologies",
+      "jobUrl": "https://spaceotechnologies.com/careers",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-06",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/space-o-technologies",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_007",
+      "company": "Brainvire Infotech",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Ruchi Joshi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/brainvire-infotech-inc",
+      "jobUrl": "https://brainvire.com/career",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-07",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/brainvire-infotech-inc",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_008",
+      "company": "Hidden Brains InfoTech",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Mitali Trivedi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/hiddenbrains",
+      "jobUrl": "https://hiddenbrains.com/careers.html",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-08",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/hiddenbrains",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_009",
+      "company": "OpenXcell",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Shraddha Vora",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/openxcell",
+      "jobUrl": "https://openxcell.com/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-09",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/openxcell",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_010",
+      "company": "Bacancy Technology",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Sneha Patel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/bacancy-technology",
+      "jobUrl": "https://bacancytechnology.com/careers",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Hybrid",
+      "postedDate": "2026-10-10",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/bacancy-technology",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Hybrid • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_011",
+      "company": "ZealousWeb",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Hemangini Vyas",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/zealousweb",
+      "jobUrl": "https://zealousweb.com/careers",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-11",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/zealousweb",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_012",
+      "company": "Multidots",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Priyanka Rathod",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/multidots",
+      "jobUrl": "https://multidots.com/careers",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Hybrid",
+      "postedDate": "2026-10-12",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/multidots",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Hybrid • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_013",
+      "company": "SoluLab",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Tanvi Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/solulab",
+      "jobUrl": "https://solulab.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-13",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/solulab",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_014",
+      "company": "Peerbits",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Khushboo Parmar",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/peerbits",
+      "jobUrl": "https://peerbits.com/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-14",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/peerbits",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_015",
+      "company": "Agile Infoways",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Bhumika Soni",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/agile-infoways",
+      "jobUrl": "https://agileinfoways.com/career",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-15",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/agile-infoways",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_016",
+      "company": "Elsner Technologies",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Avani Patel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/elsner-technologies-pvt-ltd",
+      "jobUrl": "https://elsner.com/career",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-16",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/elsner-technologies-pvt-ltd",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_017",
+      "company": "Mindinventory",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Deepa Dave",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/mindinventory",
+      "jobUrl": "https://mindinventory.com/careers.php",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-17",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/mindinventory",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_018",
+      "company": "Yudiz Solutions",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Megha Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/yudiz-solutions-ltd",
+      "jobUrl": "https://yudiz.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-18",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/yudiz-solutions-ltd",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_019",
+      "company": "Codiant Software",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Pratiksha Rawat",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/codiant-software-technologies",
+      "jobUrl": "https://codiant.com/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-19",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/codiant-software-technologies",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_020",
+      "company": "OneClick Technologies",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Bhavik Patel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/oneclick-it-consultancy",
+      "jobUrl": "https://oneclicktechnologies.com/careers",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-20",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/oneclick-it-consultancy",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_021",
+      "company": "Inexture Solutions",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Nirali Zala",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/inexture-solutions",
+      "jobUrl": "https://inexture.com/careers",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-21",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/inexture-solutions",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_022",
+      "company": "WebCodeGenie",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Charmy Solanki",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/webcodegenie",
+      "jobUrl": "https://webcodegenie.com/careers",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-22",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/webcodegenie",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_023",
+      "company": "Shaligram Infotech",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Monali Panchal",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/shaligram-infotech",
+      "jobUrl": "https://shaligraminfotech.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-23",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/shaligram-infotech",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_024",
+      "company": "IndiaNIC Infotech",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Anjali Sharma",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/indianic",
+      "jobUrl": "https://indianic.com/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-24",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/indianic",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_025",
+      "company": "Silver Touch Technologies",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Hiral Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/silvertouchtechnologies",
+      "jobUrl": "https://silvertouch.com/careers",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-01",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/silvertouchtechnologies",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_026",
+      "company": "Promact Infotech",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Vidhi Trivedi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/promact-infotech-pvt-ltd",
+      "jobUrl": "https://promactinfo.com/careers",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Hybrid",
+      "postedDate": "2026-10-02",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/promact-infotech-pvt-ltd",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Hybrid • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_027",
+      "company": "Volansys Technologies",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Sweta Desai",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/volansys-technologies",
+      "jobUrl": "https://volansys.com/careers",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-03",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/volansys-technologies",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_028",
+      "company": "Cygnet Infotech",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Ritu Bhatt",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/cygnet-infotech",
+      "jobUrl": "https://cygnet-infotech.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Hybrid",
+      "postedDate": "2026-10-04",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/cygnet-infotech",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Hybrid • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_029",
+      "company": "Softweb Solutions",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Kinjal Vyas",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/softweb-solutions-an-avnet-company",
+      "jobUrl": "https://softwebsolutions.com/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-05",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/softweb-solutions-an-avnet-company",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_030",
+      "company": "Infibeam Avenues",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Parul Verma",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/infibeam-avenues",
+      "jobUrl": "https://ia.ooo/careers",
+      "source": "Naukri",
+      "location": "GIFT City, Gandhinagar",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-06",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/infibeam-avenues",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "GIFT City, Gandhinagar • Work From Office • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_031",
+      "company": "Kody Technolab",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Nisarg Patel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/kody-technolab",
+      "jobUrl": "https://kodytechnolab.com/careers",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-07",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/kody-technolab",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_032",
+      "company": "AddWeb Solution",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Ashini Dave",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/addweb-solution-pvt-ltd",
+      "jobUrl": "https://addwebsolution.com/careers",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-08",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/addweb-solution-pvt-ltd",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_033",
+      "company": "WebClues Infotech",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Arti Makwana",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/webclues-infotech",
+      "jobUrl": "https://webcluesinfotech.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-09",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/webclues-infotech",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_034",
+      "company": "Sarjen Systems",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Jinal Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/sarjen-systems-p-ltd",
+      "jobUrl": "https://sarjen.com/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-10",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/sarjen-systems-p-ltd",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_035",
+      "company": "Softvan",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Kavita Modi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/softvan",
+      "jobUrl": "https://softvan.com/careers",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Hybrid",
+      "postedDate": "2026-10-11",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/softvan",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Hybrid • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_036",
+      "company": "Differenz System",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Bansi Patel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/differenz-system",
+      "jobUrl": "https://differenzsystem.com/careers",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-12",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/differenz-system",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_037",
+      "company": "AppAspect Technologies",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Vaishali Rajput",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/appaspect-technologies-pvt-ltd",
+      "jobUrl": "https://appaspect.com/career",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-13",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/appaspect-technologies-pvt-ltd",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_038",
+      "company": "Techtic Solutions",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Urvi Bhatt",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/techtic-solutions-inc",
+      "jobUrl": "https://techtic.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-14",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/techtic-solutions-inc",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_039",
+      "company": "TechnoMark Solutions",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Dhara Joshi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/technomark-solutions-llp",
+      "jobUrl": "https://technomark.io/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-15",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/technomark-solutions-llp",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_040",
+      "company": "Cybercom Creation",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Prachi Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/cybercomcreation",
+      "jobUrl": "https://cybercom.co.in/careers",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-16",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/cybercomcreation",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_041",
+      "company": "Hyperlink InfoSystem",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Komal Patel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/hyperlinkinfosystem",
+      "jobUrl": "https://hyperlinkinfosystem.com/careers",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-17",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/hyperlinkinfosystem",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_042",
+      "company": "Moon Technolabs",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Heli Trivedi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/moon-technolabs-pvt-ltd",
+      "jobUrl": "https://moontechnolabs.com/careers",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-18",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/moon-technolabs-pvt-ltd",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_043",
+      "company": "7Span",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Harshita Vyas",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/7span",
+      "jobUrl": "https://7span.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Hybrid",
+      "postedDate": "2026-10-19",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/7span",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Hybrid • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_044",
+      "company": "DevX",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Manshree Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/devxwork",
+      "jobUrl": "https://devx.work/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-20",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/devxwork",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_045",
+      "company": "BiztechCS",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Mona Joshi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/biztech-consultancy",
+      "jobUrl": "https://biztechcs.com/careers",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-21",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/biztech-consultancy",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_046",
+      "company": "Appstec",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Riddhi Patel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/appstec-consulting",
+      "jobUrl": "https://appstec.com/careers",
+      "source": "LinkedIn",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-22",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/appstec-consulting",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_047",
+      "company": "Logixbuilt Technologies",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Nidhi Panchal",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/logixbuilt",
+      "jobUrl": "https://logixbuilt.com/careers",
+      "source": "Cutshort",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-23",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/logixbuilt",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_048",
+      "company": "NexusLink Services",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Shivani Dave",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/nexuslink-services",
+      "jobUrl": "https://nexuslinkservices.com/careers",
+      "source": "Wellfound",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-24",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/nexuslink-services",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_049",
+      "company": "Lucent Innovation",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Dolly Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/lucent-innovation",
+      "jobUrl": "https://lucentinnovation.com/careers",
+      "source": "Company Career Page",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-01",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/lucent-innovation",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_050",
+      "company": "Zestgeek Solutions",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Pari Shah",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/zestgeek",
+      "jobUrl": "https://zestgeek.com/careers",
+      "source": "Naukri",
+      "location": "Ahmedabad",
+      "remote": "Work From Office",
+      "postedDate": "2026-10-02",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/zestgeek",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "Ahmedabad • Work From Office • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_051",
+      "company": "Tech Prescient",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Ashwini Damle",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/in/ashwini-damle",
+      "jobUrl": "https://cutshort.io/company/tech-prescient",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-03",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/in/ashwini-damle",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_052",
+      "company": "Script Assist",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Talent Acquisition Team",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/script-assist",
+      "jobUrl": "https://wellfound.com/company/script-assist",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-04",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/script-assist",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_053",
+      "company": "Postman",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Siddharth Nair",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/postman-platform",
+      "jobUrl": "https://postman.com/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-05",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/postman-platform",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_054",
+      "company": "Razorpay",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Divya Iyer",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/razorpay",
+      "jobUrl": "https://razorpay.com/jobs",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-06",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/razorpay",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_055",
+      "company": "CRED",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Rohan Mehra",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/cred-club",
+      "jobUrl": "https://cred.club/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-07",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/cred-club",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_056",
+      "company": "Meesho",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Kavita Menon",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/meesho",
+      "jobUrl": "https://meesho.io/jobs",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-08",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/meesho",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_057",
+      "company": "Swiggy",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Arjun Das",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/swiggy-in",
+      "jobUrl": "https://swiggy.com/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-09",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/swiggy-in",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_058",
+      "company": "Zomato",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Ishita Kapoor",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/zomato",
+      "jobUrl": "https://zomato.com/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-10",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/zomato",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_059",
+      "company": "Groww",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Aditya Sen",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/groww-in",
+      "jobUrl": "https://groww.in/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-11",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/groww-in",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_060",
+      "company": "Zerodha",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Kailash Nadh",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/zerodha",
+      "jobUrl": "https://zerodha.com/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-12",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/zerodha",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_061",
+      "company": "BrowserStack",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Tanya Ahuja",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/browserstack",
+      "jobUrl": "https://browserstack.com/careers",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-13",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/browserstack",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_062",
+      "company": "Hasura",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Nikhil Bansal",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/hasura",
+      "jobUrl": "https://hasura.io/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-14",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/hasura",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_063",
+      "company": "HackerEarth",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Radhika Kulkarni",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/hackerearth",
+      "jobUrl": "https://hackerearth.com/companies/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-15",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/hackerearth",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_064",
+      "company": "Freshworks",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Deepak Varma",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/freshworks-inc",
+      "jobUrl": "https://freshworks.com/company/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-16",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/freshworks-inc",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_065",
+      "company": "Chargebee",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Preeti Sundaram",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/chargebee",
+      "jobUrl": "https://chargebee.com/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-17",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/chargebee",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_066",
+      "company": "CleverTap",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Manoj Pillai",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/clevertap",
+      "jobUrl": "https://clevertap.com/careers",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-18",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/clevertap",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_067",
+      "company": "Wingify",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Paras Chopra",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/wingify",
+      "jobUrl": "https://wingify.com/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-19",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/wingify",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_068",
+      "company": "Khatabook",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Ankit Agarwal",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/khatabook",
+      "jobUrl": "https://khatabook.com/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-20",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/khatabook",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_069",
+      "company": "Apna",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Shalini Roy",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/apna-app",
+      "jobUrl": "https://apna.co/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-21",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/apna-app",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_070",
+      "company": "Urban Company",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Manish Rawat",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/urbancompany",
+      "jobUrl": "https://urbancompany.com/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-22",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/urbancompany",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_071",
+      "company": "Cuemath",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Ritika Goel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/cuemath",
+      "jobUrl": "https://cuemath.com/careers",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-23",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/cuemath",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_072",
+      "company": "Classplus",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Gaurav Gill",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/classplus",
+      "jobUrl": "https://classplusapp.com/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-24",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/classplus",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_073",
+      "company": "InVideo",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Harshita Pandey",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/invideo",
+      "jobUrl": "https://invideo.io/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-01",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/invideo",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_074",
+      "company": "Leap Finance",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Naveen Kumar",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/leap-finance",
+      "jobUrl": "https://leapfinance.com/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-02",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/leap-finance",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_075",
+      "company": "Jupiter Money",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Akash Reddy",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/jupiter-money",
+      "jobUrl": "https://jupiter.money/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-03",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/jupiter-money",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_076",
+      "company": "Fi Money",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Simran Walia",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/fi-money",
+      "jobUrl": "https://fi.money/careers",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-04",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/fi-money",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_077",
+      "company": "Plum Insurance",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Karthik Rao",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/plum-hq",
+      "jobUrl": "https://plumhq.com/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-05",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/plum-hq",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_078",
+      "company": "Slice",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Neha Rastogi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/sliceit",
+      "jobUrl": "https://sliceit.com/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-06",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/sliceit",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_079",
+      "company": "Licious",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Sunil Nair",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/licious",
+      "jobUrl": "https://licious.in/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-07",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/licious",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_080",
+      "company": "Ola Electric",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Ramesh Naidu",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/ola-electric",
+      "jobUrl": "https://olaelectric.com/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-08",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/ola-electric",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_081",
+      "company": "Unacademy",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Varun Grover",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/unacademy",
+      "jobUrl": "https://unacademy.com/careers",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-09",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/unacademy",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_082",
+      "company": "PhysicsWallah",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Siddhesh Kulkarni",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/physicswallah",
+      "jobUrl": "https://pw.live/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-10",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/physicswallah",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_083",
+      "company": "Keka HR",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Sravani Reddy",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/keka-hr",
+      "jobUrl": "https://keka.com/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-11",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/keka-hr",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_084",
+      "company": "Darwinbox",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Pranav Saxena",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/darwinbox",
+      "jobUrl": "https://darwinbox.com/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-12",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/darwinbox",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_085",
+      "company": "Kissflow",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Dinesh Kumar",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/kissflow",
+      "jobUrl": "https://kissflow.com/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-13",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/kissflow",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_086",
+      "company": "MoEngage",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Deepika Raman",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/moengage",
+      "jobUrl": "https://moengage.com/careers",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-14",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/moengage",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_087",
+      "company": "WebEngage",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Alok Mishra",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/webengage",
+      "jobUrl": "https://webengage.com/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-15",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/webengage",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_088",
+      "company": "Sprinklr",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Meera Chawla",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/sprinklr",
+      "jobUrl": "https://sprinklr.com/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-16",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/sprinklr",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_089",
+      "company": "LambdaTest",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Asad Khan",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/lambdatest",
+      "jobUrl": "https://lambdatest.com/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-17",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/lambdatest",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_090",
+      "company": "Zoho Corporation",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Sridhar Vembu",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/zoho",
+      "jobUrl": "https://zoho.com/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-18",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/zoho",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_091",
+      "company": "HighLevel",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Robin Alex",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/gohighlevel",
+      "jobUrl": "https://gohighlevel.com/careers",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-19",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/gohighlevel",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_092",
+      "company": "Whatfix",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Smriti Sharma",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/whatfix",
+      "jobUrl": "https://whatfix.com/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-20",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/whatfix",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_093",
+      "company": "Yellow.ai",
+      "role": "Full Stack Web Developer (MERN)",
+      "jobType": "specific_opening",
+      "hrName": "Raghu Ravinutala",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/yellowdotai",
+      "jobUrl": "https://yellow.ai/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-21",
+      "experience": "1-3 years",
+      "techStack": "MongoDB; Express.js; React; Node.js; Next.js; REST APIs",
+      "requirements": [
+        "MERN Stack",
+        "Next.js",
+        "REST APIs",
+        "Database Design"
+      ],
+      "description": "We are looking for an energetic Full Stack Web Developer (MERN) to join our engineering team. You will build and scale web applications using MongoDB; Express.js; React; Node.js; Next.js; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/yellowdotai",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_094",
+      "company": "Locofast",
+      "role": "Software Engineer - Frontend (React)",
+      "jobType": "specific_opening",
+      "hrName": "Vikas Sharma",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/locofast",
+      "jobUrl": "https://locofast.com/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-22",
+      "experience": "2-4 years",
+      "techStack": "React.js; Next.js; TypeScript; CSS3; Component Architecture",
+      "requirements": [
+        "React",
+        "TypeScript",
+        "Next.js",
+        "State Management"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Frontend (React) to join our engineering team. You will build and scale web applications using React.js; Next.js; TypeScript; CSS3; Component Architecture. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/locofast",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_095",
+      "company": "Shipsy",
+      "role": "Junior / Mid Full Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Soham Chokshi",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/shipsy",
+      "jobUrl": "https://shipsy.io/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-23",
+      "experience": "1-2 years",
+      "techStack": "React.js; Node.js; Express; MongoDB; JavaScript; Postman",
+      "requirements": [
+        "JavaScript",
+        "React.js",
+        "Node.js",
+        "MongoDB",
+        "API Integration"
+      ],
+      "description": "We are looking for an energetic Junior / Mid Full Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express; MongoDB; JavaScript; Postman. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/shipsy",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_096",
+      "company": "FarEye",
+      "role": "Software Engineer - Full Stack",
+      "jobType": "specific_opening",
+      "hrName": "Kushal Nahata",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/fareye",
+      "jobUrl": "https://fareye.com/careers",
+      "source": "LinkedIn",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-24",
+      "experience": "1-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; REST APIs; Git",
+      "requirements": [
+        "Full Stack Development",
+        "React",
+        "Node.js",
+        "Problem Solving"
+      ],
+      "description": "We are looking for an energetic Software Engineer - Full Stack to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; REST APIs; Git. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/fareye",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from LinkedIn. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_097",
+      "company": "Porter",
+      "role": "MERN Stack Developer",
+      "jobType": "specific_opening",
+      "hrName": "Pranav Goel",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/porter.in",
+      "jobUrl": "https://porter.in/careers",
+      "source": "Cutshort",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-01",
+      "experience": "1-3 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs",
+      "requirements": [
+        "React.js",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Git"
+      ],
+      "description": "We are looking for an energetic MERN Stack Developer to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/porter.in",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Cutshort. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_098",
+      "company": "Zepto",
+      "role": "Full Stack Developer — Node.js & React",
+      "jobType": "specific_opening",
+      "hrName": "Aadit Palicha",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/zeptonow",
+      "jobUrl": "https://zepto.com/careers",
+      "source": "Wellfound",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-02",
+      "experience": "2-4 years",
+      "techStack": "React.js; Node.js; Express.js; MongoDB; TypeScript",
+      "requirements": [
+        "Node.js",
+        "React.js",
+        "TypeScript",
+        "Express",
+        "MongoDB"
+      ],
+      "description": "We are looking for an energetic Full Stack Developer — Node.js & React to join our engineering team. You will build and scale web applications using React.js; Node.js; Express.js; MongoDB; TypeScript. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/zeptonow",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Wellfound. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_099",
+      "company": "Blinkit",
+      "role": "React.js Developer",
+      "jobType": "specific_opening",
+      "hrName": "Albinder Dhindsa",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/blinkit",
+      "jobUrl": "https://blinkit.com/careers",
+      "source": "Company Career Page",
+      "location": "India",
+      "remote": "Hybrid / Remote",
+      "postedDate": "2026-10-03",
+      "experience": "1-2 years",
+      "techStack": "React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs",
+      "requirements": [
+        "React.js",
+        "Redux Toolkit",
+        "JavaScript",
+        "Tailwind CSS",
+        "Responsive UI"
+      ],
+      "description": "We are looking for an energetic React.js Developer to join our engineering team. You will build and scale web applications using React.js; Redux; JavaScript (ES6+); HTML5; Tailwind CSS; REST APIs. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/blinkit",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Hybrid / Remote • Verified lead from Company Career Page. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    },
+    {
+      "id": "lead_100",
+      "company": "Innovaccer",
+      "role": "Node.js Backend Developer",
+      "jobType": "specific_opening",
+      "hrName": "Abhinav Shashank",
+      "hrEmail": "",
+      "hrLinkedIn": "https://linkedin.com/company/innovaccer",
+      "jobUrl": "https://innovaccer.com/careers",
+      "source": "Naukri",
+      "location": "India",
+      "remote": "Remote only",
+      "postedDate": "2026-10-04",
+      "experience": "1-4 years",
+      "techStack": "Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT",
+      "requirements": [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Authentication",
+        "Microservices"
+      ],
+      "description": "We are looking for an energetic Node.js Backend Developer to join our engineering team. You will build and scale web applications using Node.js; Express.js; MongoDB; RESTful APIs; Mongoose; JWT. Strong problem solving and clean coding skills required.",
+      "email": {
+        "to": "",
+        "subject": "",
+        "body": "",
+        "status": "not_sent"
+      },
+      "whatsapp": {
+        "phone": "",
+        "message": "",
+        "status": "not_sent"
+      },
+      "linkedin": {
+        "profileUrl": "https://linkedin.com/company/innovaccer",
+        "message": "",
+        "status": "not_contacted"
+      },
+      "tracking": {
+        "status": "NEW",
+        "createdAt": "2026-10-26T08:24:59.519Z",
+        "notes": "India • Remote only • Verified lead from Naukri. Recruiter email to be researched and verified."
+      },
+      "status": "NEW",
+      "contactVerification": {
+        "status": "unverified",
+        "reason": "Recruiter email not yet provided. Verify legitimate address before queueing."
+      }
+    }
+  ]
+}

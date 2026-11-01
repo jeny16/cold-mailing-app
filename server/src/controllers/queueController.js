@@ -6,16 +6,28 @@ export async function getQueueStatus(req, res) {
     const status = await queueManager.getStatus();
 
     const queuedJobs = await Job.find({ status: { $in: ['QUEUED', 'SENDING'] } }).sort({ importedAt: 1 });
-    const failedJobs = await Job.find({ status: 'FAILED' }).sort({ updatedAt: -1 }).limit(20);
+    const failedJobs = await Job.find({ status: 'FAILED' }).sort({ updatedAt: -1 });
+    const debouncedJobs = await Job.find({ status: 'SKIPPED' }).sort({ updatedAt: -1 });
 
     res.json({
       success: true,
       ...status,
       queuedJobs,
       failedJobs,
+      debouncedJobs,
     });
   } catch (error) {
     res.status(500).json({ success: false, error: error.message });
+  }
+}
+
+export async function restoreDebouncedJob(req, res) {
+  try {
+    const { jobId } = req.params;
+    const job = await queueManager.retryJob(jobId);
+    res.json({ success: true, message: 'Job restored to queue', job });
+  } catch (error) {
+    res.status(400).json({ success: false, error: error.message });
   }
 }
 
@@ -67,6 +79,19 @@ export async function removeJob(req, res) {
   }
 }
 
+export async function removeCompanyFromQueue(req, res) {
+  try {
+    const { company } = req.body || {};
+    if (!company || typeof company !== 'string') {
+      return res.status(400).json({ success: false, error: 'Company is required' });
+    }
+    const result = await queueManager.removeCompanyFromQueue(company);
+    res.json({ success: true, ...result });
+  } catch (error) {
+    res.status(400).json({ success: false, error: error.message });
+  }
+}
+
 export async function verifyQueue(req, res) {
   try {
     const result = await queueManager.verifyQueuedJobs();
@@ -111,8 +136,9 @@ export default {
   retryJob,
   retryAll,
   removeJob,
+  removeCompanyFromQueue,
   verifyQueue,
   dismissFailed,
   dismissAllFailed,
+  restoreDebouncedJob,
 };
-

@@ -78,6 +78,7 @@ export async function startServer(port = process.env.PORT || 5080, host = proces
   try {
     await connectDB();
     await queueManager.recoverOrphanedJobs();
+    queueManager.initScheduler();
 
     // Auto-record known bounce addresses if not already recorded or update if queued
     try {

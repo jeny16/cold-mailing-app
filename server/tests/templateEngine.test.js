@@ -6,6 +6,7 @@ import {
   cleanPhoneNumber,
   generateWhatsAppMessage,
   generateWhatsAppUrl,
+  generateLinkedInMessage,
 } from '../src/services/personalization/templateEngine.js';
 
 describe('Personalization Template Engine', () => {
@@ -105,5 +106,24 @@ describe('Personalization Template Engine', () => {
     const url = generateWhatsAppUrl(job.contact.phone, msg);
     expect(url).toContain('https://wa.me/917600436632?text=');
     expect(url).toContain(encodeURIComponent('Hi Anand'));
+  });
+
+  it('should generate personalized LinkedIn connection note within 300 char limit', () => {
+    const job = {
+      company: 'Tech Prescient',
+      role: 'Full Stack Developer — Node.js & React',
+      contact: {
+        hrName: 'Ashwini',
+      },
+    };
+    const settings = {
+      senderName: 'Jeny Pansuriya',
+    };
+
+    const msg = generateLinkedInMessage(job, settings);
+    expect(msg).toContain('Hi Ashwini');
+    expect(msg).toContain('Tech Prescient');
+    expect(msg).toContain('Full Stack Developer');
+    expect(msg.length).toBeLessThanOrEqual(300);
   });
 });

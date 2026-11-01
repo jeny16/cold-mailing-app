@@ -38,16 +38,37 @@ export async function getJobs(req, res) {
       location,
       sortBy = 'createdAt',
       sortOrder = 'desc',
+      excludeSuppressed,
     } = req.query;
 
     const query = {};
 
+    if (excludeSuppressed === 'true') {
+      const sentLogs = await EmailLog.find({ status: 'SENT' }).select('jobId');
+      const sentJobIds = [...new Set(sentLogs.map((log) => String(log.jobId)))];
+      const sentJobs = sentJobIds.length
+        ? await Job.find({ _id: { $in: sentJobIds } }).select('company')
+        : [];
+      const sendCounts = new Map();
+      for (const job of sentJobs) {
+        const company = (job.company || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+        if (company) sendCounts.set(company, (sendCounts.get(company) || 0) + sentLogs.filter((log) => String(log.jobId) === String(job._id)).length);
+      }
+      const suppressedCompanies = [...sendCounts].filter(([, count]) => count >= 3).map(([company]) => company);
+      const conditions = [{ status: { $ne: 'SKIPPED' } }];
+      if (suppressedCompanies.length) {
+        const suppressedRegexes = suppressedCompanies.map((company) => new RegExp(`^${company.replace(/[.*+?^${}()|[\\]\\]/g, '\\\\$&').replace(/\\s+/g, '[^a-z0-9]+')}$`, 'i'));
+        conditions.push({ $nor: suppressedRegexes.map((regex) => ({ company: regex })) });
+      }
+      query.$and = conditions;
+    }
+
     // Standard status filter
     if (status && status !== 'ALL') {
       if (status.includes(',')) {
-        query.status = { $in: status.split(',').map((s) => s.trim()) };
+        query.$and = [...(query.$and || []), { status: { $in: status.split(',').map((s) => s.trim()) } }];
       } else {
-        query.status = status;
+        query.$and = [...(query.$and || []), { status }];
       }
     }
 
@@ -55,28 +76,28 @@ export async function getJobs(req, res) {
     if (quickFilter) {
       const now = new Date();
       if (quickFilter === 'followups_due' || quickFilter === 'followups') {
-        query.$or = [
+        query.$and = [...(query.$and || []), { $or: [
           { status: { $in: ['FOLLOW_UP', 'FOLLOW_UP_1_DUE', 'FOLLOW_UP_1_SENT', 'FOLLOW_UP_2_DUE', 'FOLLOW_UP_2_SENT'] } },
           { 'tracking.nextFollowUpAt': { $ne: null } },
-        ];
-        query.status = { $nin: ['REJECTED', 'CLOSED', 'NO_REQUIREMENT', 'NO_FOLLOW_UP', 'BOUNCED'] };
+        ] }];
+        query.$and = [...(query.$and || []), { status: { $nin: ['REJECTED', 'CLOSED', 'NO_REQUIREMENT', 'NO_FOLLOW_UP', 'BOUNCED'] } }];
       } else if (quickFilter === 'whatsapp_pending') {
-        query.$or = [
+        query.$and = [...(query.$and || []), { $or: [
           { status: 'WHATSAPP_PENDING' },
           {
             'whatsapp.status': { $in: ['not_sent', 'copied'] },
             $or: [{ 'contact.phone': { $ne: '' } }, { 'whatsapp.phone': { $ne: '' } }],
           },
-        ];
-        query.status = { $nin: ['REJECTED', 'CLOSED', 'WHATSAPP_SENT'] };
+        ] }];
+        query.$and = [...(query.$and || []), { status: { $nin: ['REJECTED', 'CLOSED', 'WHATSAPP_SENT'] } }];
       } else if (quickFilter === 'emails_pending') {
-        query.$or = [
+        query.$and = [...(query.$and || []), { $or: [
           { 'email.status': 'not_sent' },
           { status: { $in: ['NEW', 'READY_TO_CONTACT', 'REVIEW', 'RESEARCHED', 'APPROVED'] } },
-        ];
-        query.status = { $nin: ['EMAIL_SENT', 'SENT', 'REJECTED', 'CLOSED', 'BOUNCED'] };
+        ] }];
+        query.$and = [...(query.$and || []), { status: { $nin: ['EMAIL_SENT', 'SENT', 'REJECTED', 'CLOSED', 'BOUNCED'] } }];
       } else if (quickFilter === 'applications_sent') {
-        query.$or = [
+        query.$and = [...(query.$and || []), { $or: [
           {
             status: {
               $in: [
@@ -96,19 +117,19 @@ export async function getJobs(req, res) {
           },
           { 'email.status': 'sent' },
           { 'whatsapp.status': 'sent' },
-        ];
+        ] }];
       } else if (quickFilter === 'replies') {
-        query.status = 'REPLIED';
+        query.$and = [...(query.$and || []), { status: 'REPLIED' }];
       } else if (quickFilter === 'interviews') {
-        query.status = 'INTERVIEW';
+        query.$and = [...(query.$and || []), { status: 'INTERVIEW' }];
       } else if (quickFilter === 'no_requirement') {
-        query.status = { $in: ['NO_REQUIREMENT', 'NO_FOLLOW_UP'] };
+        query.$and = [...(query.$and || []), { status: { $in: ['NO_REQUIREMENT', 'NO_FOLLOW_UP'] } }];
       } else if (quickFilter === 'bounced') {
-        query.$or = [
+        query.$and = [...(query.$and || []), { $or: [
           { status: 'BOUNCED' },
           { 'email.status': 'bounced' },
           { 'contactVerification.status': 'invalid' },
-        ];
+        ] }];
       }
     }
 
@@ -130,7 +151,7 @@ export async function getJobs(req, res) {
 
     if (search) {
       const s = search.trim();
-      query.$or = [
+      query.$and = [...(query.$and || []), { $or: [
         { company: { $regex: s, $options: 'i' } },
         { role: { $regex: s, $options: 'i' } },
         { hrEmail: { $regex: s, $options: 'i' } },
@@ -139,7 +160,7 @@ export async function getJobs(req, res) {
         { 'contact.hrName': { $regex: s, $options: 'i' } },
         { 'contact.phone': { $regex: s, $options: 'i' } },
         { 'whatsapp.phone': { $regex: s, $options: 'i' } },
-      ];
+      ] }];
     }
 
     const sortOptions = {};
@@ -728,6 +749,22 @@ export async function approveJob(req, res) {
       return res.status(404).json({ success: false, error: 'Job not found' });
     }
 
+    const email = (job.contact?.email || job.hrEmail || '').trim();
+    if (!email || !email.includes('@') || job.contactVerification?.status === 'unverified') {
+      return res.status(400).json({
+        success: false,
+        error: 'Cannot approve for queue: HR email is missing or unverified. Please edit the job to add a verified recipient email before approving.',
+      });
+    }
+
+    // Never re-queue a job that has already been emailed
+    if (job.sentAt || job.email?.status === 'sent' || job.status === 'EMAIL_SENT') {
+      return res.status(400).json({
+        success: false,
+        error: 'This application was already emailed. Use Follow-up instead of approving it again.',
+      });
+    }
+
     job.status = 'APPROVED';
     job.approvedAt = new Date();
     if (!job.tracking) job.tracking = {};
@@ -791,7 +828,15 @@ export async function batchApprove(req, res) {
     }
 
     const result = await Job.updateMany(
-      { _id: { $in: ids } },
+      {
+        _id: { $in: ids },
+        hrEmail: { $exists: true, $ne: '' },
+        'contactVerification.status': { $ne: 'unverified' },
+        // Skip jobs that were already emailed
+        sentAt: null,
+        'email.status': { $nin: ['sent', 'queued', 'sending'] },
+        status: { $nin: ['EMAIL_SENT', 'SENT', 'QUEUED', 'SENDING'] },
+      },
       { $set: { status: 'APPROVED', approvedAt: new Date(), 'tracking.status': 'APPROVED' } }
     );
 
@@ -1261,4 +1306,3 @@ export default {
   getDuplicateStatsController,
   markJobBounced,
 };
-

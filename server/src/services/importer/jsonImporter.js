@@ -7,7 +7,8 @@ import { Job } from '../../models/Job.js';
 import { Contact } from '../../models/Contact.js';
 import { Setting } from '../../models/Setting.js';
 import { Import } from '../../models/Import.js';
-import { generateWhatsAppMessage, personalizeEmail } from '../personalization/templateEngine.js';
+import { generateWhatsAppMessage, generateLinkedInMessage, personalizeEmail } from '../personalization/templateEngine.js';
+import { calculateJobFit } from '../scoring/fitScorer.js';
 
 /**
  * Resolves data directories (data/processed, data/failed) whether running from project root or server/
@@ -193,11 +194,13 @@ export async function processJobsImport({
     let isDup = false;
     let dupReason = '';
 
-    if (batchSeenEmails.has(normEmail)) {
+    if (normEmail && batchSeenEmails.has(normEmail)) {
       isDup = true;
       dupReason = `Duplicate HR email found earlier in this same import batch (${normEmail})`;
     } else {
-      batchSeenEmails.add(normEmail);
+      if (normEmail) {
+        batchSeenEmails.add(normEmail);
+      }
       const dupCheck = await checkDuplicate({
         company: validatedData.company,
         role: validatedData.role,
@@ -237,7 +240,17 @@ export async function processJobsImport({
       if (!validatedData.email.to) validatedData.email.to = validatedData.hrEmail;
     }
 
-    const initialStatus = validatedData.tracking?.status || (isDup ? 'REVIEW' : 'READY_TO_CONTACT');
+    // Auto-generate LinkedIn message draft if blank
+    if (!validatedData.linkedin.message || validatedData.linkedin.message.trim().length === 0) {
+      validatedData.linkedin.message = generateLinkedInMessage(validatedData, settings);
+    }
+
+    // Calculate job-fit score and explainable reasons based on candidate profile
+    const { score: jobFitScore, reasons: jobFitReasons } = calculateJobFit(validatedData);
+
+    // If email is missing or unverified, force status to 'REVIEW' to prevent sending until verified
+    const isUnverified = !validatedData.hrEmail || validatedData.contactVerification?.status === 'unverified';
+    const initialStatus = validatedData.tracking?.status || (isDup || isUnverified ? 'REVIEW' : 'READY_TO_CONTACT');
 
     // Persist Job
     const jobDoc = await Job.create({
@@ -257,6 +270,10 @@ export async function processJobsImport({
       notes: validatedData.notes,
       contact: validatedData.contact,
       job: validatedData.job,
+      techStack: validatedData.techStack || '',
+      postedDate: validatedData.postedDate || '',
+      jobFitScore,
+      jobFitReasons,
       email: validatedData.email,
       whatsapp: validatedData.whatsapp,
       linkedin: validatedData.linkedin,
@@ -283,31 +300,33 @@ export async function processJobsImport({
       originalFilename: filename,
     });
 
-    // Upsert Contact in contacts collection
-    try {
-      let contact = await Contact.findOne({ email: normEmail });
-      if (!contact) {
-        contact = await Contact.create({
-          email: normEmail,
-          name: validatedData.hrName || validatedData.contact?.hrName || '',
-          company: validatedData.company,
-          phone: validatedData.contact?.phone || '',
-          whatsapp: validatedData.contact?.whatsapp || '',
-          linkedin: validatedData.contact?.linkedin || '',
-          jobs: [jobDoc._id],
-        });
-      } else {
-        if (validatedData.contact?.phone && !contact.phone) contact.phone = validatedData.contact.phone;
-        if (validatedData.contact?.whatsapp && !contact.whatsapp) contact.whatsapp = validatedData.contact.whatsapp;
-        if (validatedData.contact?.linkedin && !contact.linkedin) contact.linkedin = validatedData.contact.linkedin;
-        if (!contact.jobs) contact.jobs = [];
-        if (!contact.jobs.some((jId) => jId.toString() === jobDoc._id.toString())) {
-          contact.jobs.push(jobDoc._id);
+    // Upsert Contact in contacts collection (only if verified email is present)
+    if (normEmail) {
+      try {
+        let contact = await Contact.findOne({ email: normEmail });
+        if (!contact) {
+          contact = await Contact.create({
+            email: normEmail,
+            name: validatedData.hrName || validatedData.contact?.hrName || '',
+            company: validatedData.company,
+            phone: validatedData.contact?.phone || '',
+            whatsapp: validatedData.contact?.whatsapp || '',
+            linkedin: validatedData.contact?.linkedin || '',
+            jobs: [jobDoc._id],
+          });
+        } else {
+          if (validatedData.contact?.phone && !contact.phone) contact.phone = validatedData.contact.phone;
+          if (validatedData.contact?.whatsapp && !contact.whatsapp) contact.whatsapp = validatedData.contact.whatsapp;
+          if (validatedData.contact?.linkedin && !contact.linkedin) contact.linkedin = validatedData.contact.linkedin;
+          if (!contact.jobs) contact.jobs = [];
+          if (!contact.jobs.some((jId) => jId.toString() === jobDoc._id.toString())) {
+            contact.jobs.push(jobDoc._id);
+          }
+          await contact.save();
         }
-        await contact.save();
+      } catch (contactErr) {
+        logger.warn({ err: contactErr.message }, '[Importer] Contact sync notice');
       }
-    } catch (contactErr) {
-      logger.warn({ err: contactErr.message }, '[Importer] Contact sync notice');
     }
 
     insertedJobs.push(jobDoc);

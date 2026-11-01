@@ -10,16 +10,44 @@ import { Settings } from './pages/Settings';
 import { TestEmailModal } from './components/TestEmailModal';
 import { QueueAPI, StatsAPI } from './services/api';
 
-const { Content, Footer } = Layout;
+const { Content } = Layout;
 
 function MainApp() {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const routeToTab = (pathname) => {
+    const tab = pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
+    return ['dashboard', 'review', 'queue', 'history', 'import', 'settings'].includes(tab) ? tab : 'dashboard';
+  };
+  const [activeTab, setActiveTab] = useState(() => routeToTab(window.location.pathname));
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem('outreach-sidebar-collapsed') === 'true');
   const [queueStatus, setQueueStatus] = useState(null);
   const [queueLoading, setQueueLoading] = useState(false);
 
   // Global test email modal
   const [testModalVisible, setTestModalVisible] = useState(false);
   const [testInitialJob, setTestInitialJob] = useState(null);
+
+  useEffect(() => {
+    const handlePopState = () => setActiveTab(routeToTab(window.location.pathname));
+    window.addEventListener('popstate', handlePopState);
+    if (window.location.pathname === '/') {
+      window.history.replaceState({ tab: 'dashboard' }, '', '/dashboard');
+    }
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
+  const navigateToTab = (tab) => {
+    setActiveTab(tab);
+    const path = `/${tab}`;
+    if (window.location.pathname !== path) window.history.pushState({ tab }, '', path);
+  };
+
+  const toggleSidebar = () => {
+    setSidebarCollapsed((collapsed) => {
+      const next = !collapsed;
+      localStorage.setItem('outreach-sidebar-collapsed', String(next));
+      return next;
+    });
+  };
 
   const fetchGlobalState = async () => {
     try {
@@ -64,19 +92,22 @@ function MainApp() {
   };
 
   return (
-    <div className="app-container">
+    <div className={`app-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
       <Navbar
         activeTab={activeTab}
-        onSelectTab={setActiveTab}
+        onSelectTab={navigateToTab}
         queueStatus={queueStatus}
         onToggleQueue={handleToggleQueue}
         queueLoading={queueLoading}
+        sidebarCollapsed={sidebarCollapsed}
+        onToggleSidebar={toggleSidebar}
       />
 
+      <div className="app-main-column">
       <Content className="main-content">
         {activeTab === 'dashboard' && (
           <Dashboard
-            onNavigate={setActiveTab}
+            onNavigate={navigateToTab}
             onTriggerTestModal={handleOpenTestModal}
           />
         )}
@@ -90,7 +121,7 @@ function MainApp() {
         {activeTab === 'history' && <SentHistory />}
 
         {activeTab === 'import' && (
-          <ImportJobs onNavigateToReview={() => setActiveTab('review')} />
+          <ImportJobs onNavigateToReview={() => navigateToTab('review')} />
         )}
 
         {activeTab === 'settings' && (
@@ -98,9 +129,8 @@ function MainApp() {
         )}
       </Content>
 
-      <Footer style={{ textAlign: 'center', color: '#94a3b8', background: '#f8fafc' }}>
-        Job Application Mailer © 2026 – Built for Jeny Pansuriya – Local Safe Sending System
-      </Footer>
+      <footer className="app-footer">Outreach Desk <span>·</span> Your job search, in one place</footer>
+      </div>
 
       <TestEmailModal
         visible={testModalVisible}
@@ -116,17 +146,17 @@ export function App() {
     <ConfigProvider
       theme={{
         token: {
-          colorPrimary: '#2563eb',
-          colorSuccess: '#10b981',
-          colorWarning: '#f59e0b',
+          colorPrimary: '#0f766e',
+          colorSuccess: '#16846b',
+          colorWarning: '#d49a3a',
           colorError: '#ef4444',
-          colorInfo: '#3b82f6',
+          colorInfo: '#318b83',
           borderRadius: 10,
-          colorTextBase: '#0f172a',
-          colorTextSecondary: '#64748b',
-          colorBgContainer: '#ffffff',
-          colorBorder: '#e2e8f0',
-          colorBorderSecondary: '#f1f5f9',
+          colorTextBase: '#182b2a',
+          colorTextSecondary: '#6d7c77',
+          colorBgContainer: '#fffefa',
+          colorBorder: '#e5e8df',
+          colorBorderSecondary: '#eff0e9',
           fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         },
         components: {
@@ -139,9 +169,9 @@ export function App() {
             borderRadiusLG: 14,
           },
           Table: {
-            headerBg: '#f8fafc',
-            headerColor: '#475569',
-            rowHoverBg: '#f8faff',
+            headerBg: '#f4f4ec',
+            headerColor: '#53635f',
+            rowHoverBg: '#f7faf7',
             borderRadiusLG: 14,
           },
           Tag: {

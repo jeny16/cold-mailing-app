@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
   Card,
-  Table,
   Button,
   Space,
   Tag,
@@ -28,7 +27,10 @@ import {
   DeleteOutlined,
   SafetyCertificateOutlined,
   ClearOutlined,
+  InboxOutlined,
 } from '@ant-design/icons';
+import { Select } from 'antd';
+import { CustomTable } from '../components/CustomTable';
 import { QueueAPI } from '../services/api';
 
 const { Title, Text } = Typography;
@@ -38,22 +40,33 @@ export function EmailQueue() {
   const [loading, setLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
   const [verifyingQueue, setVerifyingQueue] = useState(false);
+  const [selectedCompany, setSelectedCompany] = useState();
 
-  const fetchQueue = async () => {
+  // Tab-specific pagination states
+  const [queuedPage, setQueuedPage] = useState(1);
+  const [queuedPageSize, setQueuedPageSize] = useState(10);
+  const [failedPage, setFailedPage] = useState(1);
+  const [failedPageSize, setFailedPageSize] = useState(10);
+  const [debouncedPage, setDebouncedPage] = useState(1);
+  const [debouncedPageSize, setDebouncedPageSize] = useState(10);
+
+  const fetchQueue = async (silent = false) => {
     try {
-      setLoading(true);
+      if (!silent) setLoading(true);
       const data = await QueueAPI.getStatus();
       setQueueData(data);
     } catch (err) {
       console.error('Failed to load queue:', err);
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
   useEffect(() => {
-    fetchQueue();
-    const interval = setInterval(fetchQueue, 3000);
+    fetchQueue(false);
+    const interval = setInterval(() => {
+      fetchQueue(true);
+    }, 3000);
     return () => clearInterval(interval);
   }, []);
 
@@ -62,7 +75,7 @@ export function EmailQueue() {
       setActionLoading(true);
       await QueueAPI.startQueue();
       message.success('Queue started!');
-      fetchQueue();
+      fetchQueue(true);
     } catch (err) {
       message.error(err.response?.data?.error || 'Failed to start queue');
     } finally {
@@ -75,7 +88,7 @@ export function EmailQueue() {
       setActionLoading(true);
       await QueueAPI.pauseQueue();
       message.info('Queue paused.');
-      fetchQueue();
+      fetchQueue(true);
     } catch (err) {
       message.error('Failed to pause queue');
     } finally {
@@ -87,7 +100,7 @@ export function EmailQueue() {
     try {
       await QueueAPI.removeFromQueue(jobId, 'Removed from queue by user');
       message.success('Job removed from queue');
-      fetchQueue();
+      fetchQueue(true);
     } catch (err) {
       message.error(err.response?.data?.error || 'Failed to remove job');
     }
@@ -106,7 +119,7 @@ export function EmailQueue() {
       } else {
         message.success(`Verified ${res.totalChecked} queued email(s) — all have active MX mail servers!`);
       }
-      fetchQueue();
+      fetchQueue(true);
     } catch (err) {
       message.error(err.response?.data?.error || 'Failed to verify queue');
     } finally {
@@ -118,7 +131,7 @@ export function EmailQueue() {
     try {
       await QueueAPI.retryJob(jobId);
       message.success('Job requeued for sending');
-      fetchQueue();
+      fetchQueue(true);
     } catch (err) {
       message.error(err.response?.data?.error || 'Failed to retry job');
     }
@@ -135,7 +148,7 @@ export function EmailQueue() {
       } else {
         message.success(`Requeued ${res.modifiedCount} failed job(s)`);
       }
-      fetchQueue();
+      fetchQueue(true);
     } catch (err) {
       message.error('Failed to retry all jobs');
     }
@@ -145,7 +158,7 @@ export function EmailQueue() {
     try {
       await QueueAPI.dismissFailed(jobId);
       message.info('Failed job dismissed');
-      fetchQueue();
+      fetchQueue(true);
     } catch (err) {
       message.error(err.response?.data?.error || 'Failed to dismiss job');
     }
@@ -155,9 +168,31 @@ export function EmailQueue() {
     try {
       const res = await QueueAPI.dismissAllFailed();
       message.info(`Dismissed ${res.dismissedCount} failed jobs`);
-      fetchQueue();
+      fetchQueue(true);
     } catch (err) {
       message.error('Failed to dismiss all failed jobs');
+    }
+  };
+
+  const handleRestoreDebounced = async (jobId) => {
+    try {
+      await QueueAPI.restoreDebounced(jobId);
+      message.success('Mail restored to the send queue');
+      fetchQueue(true);
+    } catch (err) {
+      message.error(err.response?.data?.error || 'Failed to restore mail');
+    }
+  };
+
+  const handleRemoveCompany = async () => {
+    if (!selectedCompany) return;
+    try {
+      const result = await QueueAPI.removeCompanyFromQueue(selectedCompany);
+      message.success(`Moved ${result.removedCount} queued job(s) for ${selectedCompany} to the Debounced Mail Bin`);
+      setSelectedCompany(undefined);
+      fetchQueue(true);
+    } catch (err) {
+      message.error(err.response?.data?.error || 'Failed to remove company mail from queue');
     }
   };
 
@@ -166,6 +201,14 @@ export function EmailQueue() {
   const sentToday = queueData?.sentToday || 0;
   const dailyLimit = queueData?.dailyLimit || 20;
   const progressPercent = Math.min(100, Math.round((sentToday / dailyLimit) * 100));
+
+  const queuedTotal = queueData?.queuedJobs?.length || 0;
+  const failedTotal = queueData?.failedJobs?.length || 0;
+  const debouncedTotal = queueData?.debouncedJobs?.length || 0;
+
+  const safeQueuedPage = Math.min(queuedPage, Math.max(1, Math.ceil(queuedTotal / queuedPageSize) || 1));
+  const safeFailedPage = Math.min(failedPage, Math.max(1, Math.ceil(failedTotal / failedPageSize) || 1));
+  const safeDebouncedPage = Math.min(debouncedPage, Math.max(1, Math.ceil(debouncedTotal / debouncedPageSize) || 1));
 
   const isDnsOrPermanentFailure = (err = '') => {
     const s = (err || '').toLowerCase();
@@ -315,6 +358,23 @@ export function EmailQueue() {
     },
   ];
 
+  const debouncedColumns = [
+    { title: 'Company', dataIndex: 'company', key: 'company', render: (text) => <strong>{text}</strong> },
+    { title: 'Role', dataIndex: 'role', key: 'role' },
+    { title: 'Recipient Email', dataIndex: 'hrEmail', key: 'hrEmail' },
+    { title: 'Location', dataIndex: 'location', key: 'location', render: (loc) => loc || '—' },
+    { title: 'Moved to bin', dataIndex: 'updatedAt', key: 'updatedAt', render: (date) => date ? new Date(date).toLocaleString() : '—' },
+    { title: 'Reason', dataIndex: 'lastError', key: 'lastError', render: (reason) => reason || 'Moved out of queue' },
+    {
+      title: 'Action', key: 'action', width: 150,
+      render: (_, record) => (
+        <Button size="small" type="primary" icon={<RedoOutlined />} onClick={() => handleRestoreDebounced(record._id)}>
+          Restore to queue
+        </Button>
+      ),
+    },
+  ];
+
 
   return (
     <div>
@@ -329,7 +389,7 @@ export function EmailQueue() {
         </div>
 
         <Space>
-          <Button icon={<ReloadOutlined />} onClick={fetchQueue}>
+          <Button icon={<ReloadOutlined />} onClick={() => fetchQueue(false)} loading={loading}>
             Refresh
           </Button>
 
@@ -363,6 +423,17 @@ export function EmailQueue() {
           )}
         </Space>
       </div>
+
+      {queueData?.scheduledCount > 0 && (
+        <Alert
+          type="info"
+          showIcon
+          icon={<ClockCircleOutlined style={{ color: '#1677ff' }} />}
+          message="⏰ Automated Morning Dispatch Scheduled: 9:00 AM IST"
+          description={`There are ${queueData.scheduledCount} application(s) scheduled for automatic delivery at 9:00 AM IST (Monday, Nov 2, 2026). The automated background scheduler will safely dispatch them sequentially.`}
+          style={{ marginBottom: 18, border: '1px solid #91caff', background: '#e6f4ff' }}
+        />
+      )}
 
       <Alert
         type="info"
@@ -449,8 +520,34 @@ export function EmailQueue() {
         </Row>
       </Card>
 
-      {/* Queued vs Failed Tabs */}
+      {/* Queue and holding bin */}
       <Card style={{ borderRadius: 12 }}>
+        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginBottom: 12 }}>
+          <Select
+            allowClear
+            showSearch
+            placeholder="Select company to remove from queue"
+            value={selectedCompany}
+            onChange={setSelectedCompany}
+            options={[...new Set((queueData?.queuedJobs || []).map((job) => job.company))]
+              .filter(Boolean)
+              .sort((a, b) => a.localeCompare(b))
+              .map((company) => ({ value: company, label: company }))}
+            style={{ width: 300, maxWidth: '100%' }}
+          />
+          <Popconfirm
+            title="Move this company’s queued mail to the bin?"
+            description="All queued jobs for this company will be removed from sending and shown in the Debounced Mail Bin."
+            onConfirm={handleRemoveCompany}
+            okText="Move to bin"
+            cancelText="Cancel"
+            okButtonProps={{ danger: true, disabled: !selectedCompany }}
+          >
+            <Button danger icon={<InboxOutlined />} disabled={!selectedCompany}>
+              Remove company from queue
+            </Button>
+          </Popconfirm>
+        </div>
         <Tabs
           defaultActiveKey="queued"
           items={[
@@ -463,12 +560,22 @@ export function EmailQueue() {
                 </span>
               ),
               children: (
-                <Table
+                <CustomTable
                   dataSource={queueData?.queuedJobs || []}
                   columns={queuedColumns}
                   rowKey="_id"
                   loading={loading}
-                  pagination={{ pageSize: 10 }}
+                  pagination={{
+                    current: safeQueuedPage,
+                    pageSize: queuedPageSize,
+                    total: queuedTotal,
+                    showSizeChanger: true,
+                    pageSizeOptions: ['8', '10', '20', '50', '100'],
+                    onChange: (p, ps) => {
+                      setQueuedPage(p);
+                      setQueuedPageSize(ps);
+                    },
+                  }}
                   locale={{ emptyText: 'No jobs waiting in queue. Approve jobs in Review page first.' }}
                 />
               ),
@@ -493,15 +600,62 @@ export function EmailQueue() {
                       </Button>
                     </div>
                   )}
-                  <Table
+                  <CustomTable
                     dataSource={queueData?.failedJobs || []}
                     columns={failedColumns}
                     rowKey="_id"
                     loading={loading}
-                    pagination={{ pageSize: 10 }}
+                    pagination={{
+                      current: safeFailedPage,
+                      pageSize: failedPageSize,
+                      total: failedTotal,
+                      showSizeChanger: true,
+                      pageSizeOptions: ['8', '10', '20', '50', '100'],
+                      onChange: (p, ps) => {
+                        setFailedPage(p);
+                        setFailedPageSize(ps);
+                      },
+                    }}
                     locale={{ emptyText: 'No failed deliveries.' }}
                   />
                 </div>
+              ),
+            },
+            {
+              key: 'debounced',
+              label: (
+                <span>
+                  <InboxOutlined /> Debounced Mail Bin ({queueData?.debouncedJobs?.length || 0})
+                </span>
+              ),
+              children: (
+                <>
+                  <Alert
+                    type="warning"
+                    showIcon
+                    message="Mail held out of the sending queue"
+                    description="These jobs will not be sent while they are in this bin. Restore any mail you want to send."
+                    style={{ marginBottom: 12 }}
+                  />
+                  <CustomTable
+                    dataSource={queueData?.debouncedJobs || []}
+                    columns={debouncedColumns}
+                    rowKey="_id"
+                    loading={loading}
+                    pagination={{
+                      current: safeDebouncedPage,
+                      pageSize: debouncedPageSize,
+                      total: debouncedTotal,
+                      showSizeChanger: true,
+                      pageSizeOptions: ['8', '10', '20', '50', '100'],
+                      onChange: (p, ps) => {
+                        setDebouncedPage(p);
+                        setDebouncedPageSize(ps);
+                      },
+                    }}
+                    locale={{ emptyText: 'The Debounced Mail Bin is empty.' }}
+                  />
+                </>
               ),
             },
           ]}

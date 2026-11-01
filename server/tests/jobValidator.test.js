@@ -150,12 +150,12 @@ describe('Job Validator (Zod)', () => {
     const res = validateSingleJob(aiLeadWithNulls);
     expect(res.success).toBe(true);
     expect(res.data.company).toBe('Script Assist');
-    expect(res.data.hrEmail).toBe('careers@scriptassist.com');
+    expect(res.data.hrEmail).toBe('');
     expect(res.data.contactVerification?.status).toBe('unverified');
     expect(res.data.whatsapp.phone).toBe('+919876543210');
   });
 
-  it('should handle placeholder emails like N/A and none by generating careers fallback', () => {
+  it('should handle placeholder emails like N/A and none by leaving email blank and marking unverified', () => {
     const lead = {
       company: 'iGlobsyn Technologies',
       role: 'AI / Full Stack Developer',
@@ -169,10 +169,11 @@ describe('Job Validator (Zod)', () => {
 
     const res = validateSingleJob(lead);
     expect(res.success).toBe(true);
-    expect(res.data.hrEmail).toBe('careers@iglobsyntechnologies.com');
+    expect(res.data.hrEmail).toBe('');
+    expect(res.data.contactVerification?.status).toBe('unverified');
   });
 
-  it('should validate an entire batch of AI generated leads containing null objects', () => {
+  it('should validate an entire batch of AI generated leads with blank unverified emails', () => {
     const batch = {
       jobs: [
         {
@@ -195,8 +196,46 @@ describe('Job Validator (Zod)', () => {
     const res = validateJobsPayload(batch);
     expect(res.success).toBe(true);
     expect(res.data).toHaveLength(2);
-    expect(res.data[0].hrEmail).toBe('careers@scriptassist.com');
-    expect(res.data[1].hrEmail).toBe('careers@iglobsyntechnologies.com');
+    expect(res.data[0].hrEmail).toBe('');
+    expect(res.data[0].contactVerification?.status).toBe('unverified');
+    expect(res.data[1].hrEmail).toBe('');
+    expect(res.data[1].contactVerification?.status).toBe('unverified');
+  });
+
+  it('should seamlessly parse remote_jobs_cold_mail_import_fixed format with techStack, experience, hrLinkedIn, and Remote only', () => {
+    const remoteJobLead = {
+      company: 'Tech Prescient',
+      role: 'Full Stack Developer — Node.js & React',
+      hrName: 'Ashwini Damle',
+      hrEmail: '',
+      hrLinkedIn: 'https://linkedin.com/in/ashwini-damle',
+      jobUrl: 'https://cutshort.io/job/123',
+      source: 'Cutshort',
+      location: 'India',
+      remote: 'Remote only',
+      postedDate: '2026-09-25',
+      experience: '4-5 years',
+      techStack: 'Node.js; React.js; TypeScript',
+      email: {
+        to: '',
+        subject: '',
+        body: '',
+      },
+      status: 'Not Applied',
+      contactVerification: {
+        status: 'unverified',
+      },
+    };
+
+    const res = validateSingleJob(remoteJobLead);
+    expect(res.success).toBe(true);
+    expect(res.data.company).toBe('Tech Prescient');
+    expect(res.data.remote).toBe(true);
+    expect(res.data.requirements).toEqual(['Node.js', 'React.js', 'TypeScript']);
+    expect(res.data.contact.linkedin).toBe('https://linkedin.com/in/ashwini-damle');
+    expect(res.data.job.experienceRequired).toBe('4-5 years');
+    expect(res.data.hrEmail).toBe('');
+    expect(res.data.contactVerification.status).toBe('unverified');
   });
 });
 

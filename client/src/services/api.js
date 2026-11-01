@@ -45,9 +45,11 @@ export const QueueAPI = {
   retryJob: (jobId) => api.post(`/queue/retry/${jobId}`).then((res) => res.data),
   retryAll: () => api.post('/queue/retry-all').then((res) => res.data),
   removeFromQueue: (jobId, reason) => api.post(`/queue/remove/${jobId}`, { reason }).then((res) => res.data),
+  removeCompanyFromQueue: (company) => api.post('/queue/remove-company', { company }).then((res) => res.data),
   verifyQueue: () => api.post('/queue/verify').then((res) => res.data),
   dismissFailed: (jobId) => api.post(`/queue/dismiss/${jobId}`).then((res) => res.data),
   dismissAllFailed: () => api.post('/queue/dismiss-all-failed').then((res) => res.data),
+  restoreDebounced: (jobId) => api.post(`/queue/restore/${jobId}`).then((res) => res.data),
   queueFollowUps: () => api.post('/queue/queue-followups').then((res) => res.data),
 };
 

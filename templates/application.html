@@ -28,17 +28,27 @@
 <body>
   <p>Dear {{hrNameOrHiringTeam}},</p>
 
-  <p>I am writing to express my interest in the {{role}} position at {{company}}.</p>
+  <p>I came across the {{role}} opening at {{company}} and would like to be considered.</p>
 
-  <p>I have experience working with React.js, Node.js, Express.js, MongoDB, REST APIs and modern web development technologies. I would be glad to discuss how my experience could contribute to your team.</p>
+  <p>I'm a Full Stack Developer with hands-on experience building and deploying web applications using React.js, Next.js, Node.js, Express.js and MongoDB.</p>
 
-  <p>I have attached my resume for your consideration.</p>
+  <p>{{technicalParagraph}}</p>
+
+  <p>
+    <strong>My portfolio:</strong> <a href="{{portfolioUrl}}">{{portfolioUrl}}</a><br/>
+    <strong>GitHub:</strong> <a href="{{githubUrl}}">{{githubUrl}}</a>
+  </p>
+
+  <p>I've attached my resume for your consideration. Would you be available to discuss the opportunity?</p>
 
   <p>Thank you for your time.</p>
 
   <div class="signature">
-    <p>Best regards,<br/>
-    <strong>{{senderName}}</strong>
+    <p>Regards,<br/>
+    <strong>{{senderName}}</strong><br/>
+    Full Stack Developer<br/>
+    {{senderPhone}}<br/>
+    <a href="mailto:{{senderEmail}}">{{senderEmail}}</a>
     </p>
   </div>
 </body>
