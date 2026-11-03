@@ -21,6 +21,11 @@ import {
   FilePdfOutlined,
 } from '@ant-design/icons';
 import { CustomTable } from '../components/CustomTable';
+import {
+  PageContainer,
+  PageHeader,
+  FilterToolbar,
+} from '../components/ui/PageLayout';
 import { EmailsAPI } from '../services/api';
 
 const { Title, Text, Paragraph } = Typography;
@@ -117,7 +122,7 @@ export function SentHistory() {
             <div className="company-avatar" style={{ background: bgGradient, width: 32, height: 32, fontSize: 12 }}>
               {initials}
             </div>
-            <strong style={{ color: '#0f172a' }}>{comp}</strong>
+            <strong style={{ color: 'var(--text-primary)' }}>{comp}</strong>
           </div>
         );
       },
@@ -190,71 +195,52 @@ export function SentHistory() {
   ];
 
   return (
-    <div>
-      <div className="crm-header-card">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <h1 className="crm-title">Sent Application History</h1>
-              <span
-                style={{
-                  background: '#f0fdf4',
-                  border: '1px solid #bbf7d0',
-                  color: '#15803d',
-                  padding: '2px 8px',
-                  borderRadius: 6,
-                  fontSize: 12,
-                  fontWeight: 700,
-                }}
-              >
-                {total} Dispatched
-              </span>
-            </div>
-            <p className="crm-subtitle">
-              Live audit ledger of sent, dry-run, and failed applications with RFC Message-IDs and delivery timestamps.
-            </p>
-          </div>
-
-          <Space wrap size={10}>
-            <Button icon={<ReloadOutlined />} onClick={fetchEmails} style={{ fontWeight: 600 }}>
-              Refresh
-            </Button>
-          </Space>
-        </div>
-      </div>
-
-      <Card style={{ marginBottom: 16, borderRadius: 12 }}>
-        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap' }}>
-          <Input
-            placeholder="Search Recipient Email, Subject, Message ID..."
-            prefix={<SearchOutlined />}
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            onPressEnter={handleSearch}
-            style={{ width: 340 }}
-            allowClear
-          />
-          <Button type="primary" onClick={handleSearch}>
-            Search
+    <PageContainer>
+      <PageHeader
+        eyebrow="AUDIT LEDGER"
+        title="Sent Application History"
+        badge={`${total} Dispatched`}
+        subtitle="Live audit ledger of sent, dry-run, and failed applications with RFC Message-IDs and delivery timestamps."
+        actions={
+          <Button icon={<ReloadOutlined />} onClick={fetchEmails}>
+            Refresh
           </Button>
+        }
+      />
 
-          <Select
-            value={status}
-            onChange={(val) => {
-              setStatus(val);
-              setPage(1);
-            }}
-            style={{ width: 160 }}
-          >
-            <Option value="ALL">All Statuses</Option>
-            <Option value="SENT">Sent</Option>
-            <Option value="BOUNCED">⛔ Bounced</Option>
-            <Option value="FAILED">Failed</Option>
-            <Option value="QUEUED">Queued</Option>
-            <Option value="SKIPPED">Skipped</Option>
-          </Select>
-        </div>
-      </Card>
+      <FilterToolbar
+        left={
+          <>
+            <Input
+              placeholder="Search recipient email, subject, Message ID..."
+              prefix={<SearchOutlined style={{ color: 'var(--text-subtle)' }} />}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onPressEnter={handleSearch}
+              style={{ width: 320 }}
+              allowClear
+            />
+            <Select
+              value={status}
+              onChange={(val) => {
+                setStatus(val);
+                setPage(1);
+              }}
+              style={{ width: 170 }}
+            >
+              <Option value="ALL">All Statuses</Option>
+              <Option value="SENT">Sent</Option>
+              <Option value="BOUNCED">Bounced</Option>
+              <Option value="FAILED">Failed</Option>
+              <Option value="QUEUED">Queued</Option>
+              <Option value="SKIPPED">Skipped</Option>
+            </Select>
+            <Button type="primary" ghost onClick={handleSearch}>
+              Search
+            </Button>
+          </>
+        }
+      />
 
       <CustomTable
         dataSource={emails}
@@ -354,7 +340,7 @@ export function SentHistory() {
           </div>
         )}
       </Modal>
-    </div>
+    </PageContainer>
   );
 }
 

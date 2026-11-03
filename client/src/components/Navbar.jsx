@@ -1,98 +1,511 @@
-import React from 'react';
-import { Badge, Button, Tooltip } from 'antd';
+import React, { useState, useEffect, useRef } from 'react';
+import { Badge, Button, Drawer, Dropdown, Tooltip } from 'antd';
 import {
   AppstoreOutlined,
-  CheckCircleOutlined,
-  ClockCircleOutlined,
-  HistoryOutlined,
-  InboxOutlined,
-  MailOutlined,
+  LaptopOutlined,
+  ProjectOutlined,
+  ReadOutlined,
+  CalendarOutlined,
+  FilePdfOutlined,
+  DollarOutlined,
+  SettingOutlined,
   PauseCircleOutlined,
   PlayCircleOutlined,
-  SettingOutlined,
-  UploadOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
+  SunOutlined,
+  MoonOutlined,
+  SendOutlined,
+  SearchOutlined,
+  DownOutlined,
+  BellOutlined,
+  CheckCircleOutlined,
+  ClockCircleOutlined,
+  ThunderboltOutlined,
+  HistoryOutlined,
+  UploadOutlined,
+  BarChartOutlined,
+  LogoutOutlined,
 } from '@ant-design/icons';
 
-const navigation = [
-  { key: 'dashboard', label: 'Overview', icon: <AppstoreOutlined /> },
-  { key: 'review', label: 'Review jobs', icon: <CheckCircleOutlined />, badge: 'reviewCount' },
-  { key: 'queue', label: 'Email queue', icon: <ClockCircleOutlined />, badge: 'queuedCount' },
-  { key: 'history', label: 'Sent history', icon: <HistoryOutlined /> },
-  { key: 'import', label: 'Import jobs', icon: <UploadOutlined /> },
-  { key: 'settings', label: 'Settings', icon: <SettingOutlined /> },
+export const WORKSPACE_GROUPS = [
+  {
+    label: 'Menu',
+    items: [
+      { key: 'home', label: 'Dashboard', icon: <AppstoreOutlined /> },
+      {
+        key: 'jobs',
+        label: 'Jobs CRM',
+        icon: <LaptopOutlined />,
+        badgeKey: 'jobsBadge',
+        children: [
+          { key: 'pipeline', label: 'Opportunities Pipeline' },
+          { key: 'review', label: 'Review & Approve', badgeKey: 'reviewCount' },
+          { key: 'queue', label: 'Email Queue', badgeKey: 'queuedCount' },
+          { key: 'jobgpt', label: 'JobGPT Discover' },
+          { key: 'history', label: 'Sent History' },
+          { key: 'import', label: 'Import Leads' },
+        ],
+      },
+      { key: 'freelance', label: 'Freelance', icon: <ProjectOutlined /> },
+      { key: 'learning', label: 'Learning', icon: <ReadOutlined /> },
+    ],
+  },
+  {
+    label: 'Others',
+    items: [
+      { key: 'planner', label: 'Calendar & Planner', icon: <CalendarOutlined />, badgeKey: 'followupsBadge' },
+      { key: 'documents', label: 'PDF & Documents', icon: <FilePdfOutlined /> },
+      { key: 'finance', label: 'Finance & Income', icon: <DollarOutlined /> },
+      { key: 'settings', label: 'Settings', icon: <SettingOutlined /> },
+    ],
+  },
 ];
 
-export function Navbar({ activeTab, onSelectTab, queueStatus, onToggleQueue, queueLoading, sidebarCollapsed, onToggleSidebar }) {
+const QUICK_COMMANDS = [
+  { key: 'home', label: 'Go to Dashboard Overview', icon: <AppstoreOutlined />, ws: 'home' },
+  { key: 'jobs-pipeline', label: 'Jobs: Opportunities Pipeline', icon: <LaptopOutlined />, ws: 'jobs', sub: 'pipeline' },
+  { key: 'jobs-review', label: 'Jobs: Review & Approve Staging', icon: <CheckCircleOutlined />, ws: 'jobs', sub: 'review' },
+  { key: 'jobs-queue', label: 'Jobs: Email Dispatch Queue', icon: <ClockCircleOutlined />, ws: 'jobs', sub: 'queue' },
+  { key: 'jobs-jobgpt', label: 'Jobs: JobGPT MCP Discovery', icon: <ThunderboltOutlined />, ws: 'jobs', sub: 'jobgpt' },
+  { key: 'jobs-history', label: 'Jobs: Sent Email History', icon: <HistoryOutlined />, ws: 'jobs', sub: 'history' },
+  { key: 'jobs-import', label: 'Jobs: Import JSON Leads', icon: <UploadOutlined />, ws: 'jobs', sub: 'import' },
+  { key: 'planner', label: 'Open Follow-up Calendar & Planner', icon: <CalendarOutlined />, ws: 'planner' },
+  { key: 'documents', label: 'Open PDF Studio & Redactor', icon: <FilePdfOutlined />, ws: 'documents' },
+  { key: 'freelance', label: 'Open Freelance Projects', icon: <ProjectOutlined />, ws: 'freelance' },
+  { key: 'learning', label: 'Open Learning & Skills', icon: <ReadOutlined />, ws: 'learning' },
+  { key: 'finance', label: 'Open Finance & Invoices', icon: <DollarOutlined />, ws: 'finance' },
+  { key: 'settings', label: 'Open Workspace Settings', icon: <SettingOutlined />, ws: 'settings' },
+];
+
+export function Navbar({
+  activeWorkspace,
+  activeJobsSubTab = 'pipeline',
+  onSelectWorkspace,
+  queueStatus,
+  onToggleQueue,
+  queueLoading,
+  sidebarCollapsed,
+  mobileDrawerOpen,
+  onCloseMobileDrawer,
+}) {
+  const [jobsExpanded, setJobsExpanded] = useState(true);
+
   const isRunning = queueStatus?.state === 'RUNNING';
-  const pageTitle = navigation.find(({ key }) => key === activeTab)?.label || 'Overview';
+  const reviewCount = queueStatus?.reviewCount || 0;
+  const queuedCount = queueStatus?.queuedCount || 0;
+  const followupsDue = queueStatus?.followupsDue || 0;
 
-  return (
+  const badgeCounts = {
+    jobsBadge: reviewCount + queuedCount,
+    reviewCount,
+    queuedCount,
+    followupsBadge: followupsDue,
+  };
+
+  const handleNavClick = (wsKey, subTabKey = 'pipeline') => {
+    onSelectWorkspace(wsKey, subTabKey);
+    if (onCloseMobileDrawer) onCloseMobileDrawer();
+  };
+
+  const renderNavigationContent = (isCollapsedView = false) => (
     <>
-      <aside className="app-sidebar">
-        <Tooltip title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} placement="right">
-          <button className="sidebar-toggle" onClick={onToggleSidebar} aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}>
-            {sidebarCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
-          </button>
-        </Tooltip>
-        <button className="brand-lockup" onClick={() => onSelectTab('dashboard')}>
-          <span className="brand-mark"><MailOutlined /></span>
-          <span className="brand-copy">
-            <strong>Outreach Desk</strong>
-            <small>APPLICATION CRM</small>
-          </span>
-        </button>
+      <div className="sidebar-groups">
+        {WORKSPACE_GROUPS.map((group) => (
+          <div className="sidebar-group" key={group.label}>
+            <div className="sidebar-section-label">{group.label}</div>
+            <nav className="sidebar-nav" aria-label={group.label}>
+              {group.items.map((item) => {
+                const count = item.badgeKey ? badgeCounts[item.badgeKey] || 0 : 0;
+                const isActive = activeWorkspace === item.key;
+                const hasChildren = Array.isArray(item.children) && item.children.length > 0;
 
-        <div className="sidebar-section-label">WORKSPACE</div>
-        <nav className="sidebar-nav" aria-label="Main navigation">
-          {navigation.map((item) => {
-            const count = queueStatus?.[item.badge] || 0;
-            return (
-              <button
-                key={item.key}
-                className={`sidebar-link ${activeTab === item.key ? 'active' : ''}`}
-                onClick={() => onSelectTab(item.key)}
-                aria-current={activeTab === item.key ? 'page' : undefined}
-              >
-                <span className="sidebar-link-icon">{item.icon}</span>
-                <span className="sidebar-link-label">{item.label}</span>
-                {count > 0 && <Badge count={count} overflowCount={99} className="sidebar-badge" />}
-              </button>
-            );
-          })}
-        </nav>
+                const buttonEl = (
+                  <button
+                    key={item.key}
+                    className={`sidebar-link ${isActive ? 'active' : ''}`}
+                    onClick={() => {
+                      if (hasChildren && !isCollapsedView) {
+                        if (activeWorkspace === 'jobs') {
+                          setJobsExpanded((prev) => !prev);
+                        } else {
+                          setJobsExpanded(true);
+                          handleNavClick(item.key, activeJobsSubTab || 'pipeline');
+                        }
+                      } else {
+                        handleNavClick(item.key, activeJobsSubTab || 'pipeline');
+                      }
+                    }}
+                    aria-current={isActive ? 'page' : undefined}
+                  >
+                    <span className="sidebar-link-icon">{item.icon}</span>
+                    <span className="sidebar-link-label">{item.label}</span>
+                    {count > 0 && !hasChildren && (
+                      <Badge count={count} overflowCount={99} className="sidebar-badge" />
+                    )}
+                    {hasChildren && (
+                      <DownOutlined
+                        className={`sidebar-chevron ${jobsExpanded ? 'open' : ''}`}
+                      />
+                    )}
+                  </button>
+                );
 
-        <div className="sidebar-bottom">
-          <div className="sidebar-queue-state">
-            <span className={`queue-state-dot ${isRunning ? 'running' : ''}`} />
-            <span><strong>{isRunning ? 'Queue is running' : 'Queue is paused'}</strong><small>{queueStatus?.queuedCount || 0} emails waiting</small></span>
+                return (
+                  <div key={item.key}>
+                    {isCollapsedView ? (
+                      <Tooltip
+                        title={count > 0 ? `${item.label} (${count})` : item.label}
+                        placement="right"
+                      >
+                        {buttonEl}
+                      </Tooltip>
+                    ) : (
+                      buttonEl
+                    )}
+
+                    {/* TailAdmin Accordion Submenu */}
+                    {hasChildren && !isCollapsedView && jobsExpanded && (
+                      <div className="sidebar-subnav">
+                        {item.children.map((sub) => {
+                          const subCount = sub.badgeKey ? badgeCounts[sub.badgeKey] || 0 : 0;
+                          const isSubActive =
+                            activeWorkspace === 'jobs' && activeJobsSubTab === sub.key;
+                          return (
+                            <button
+                              key={sub.key}
+                              className={`sidebar-sublink ${isSubActive ? 'active' : ''}`}
+                              onClick={() => handleNavClick('jobs', sub.key)}
+                            >
+                              <span>{sub.label}</span>
+                              {subCount > 0 && (
+                                <span className="sidebar-pill-badge">{subCount}</span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
           </div>
-          <Tooltip title={isRunning ? 'Pause email queue' : 'Start email queue'}>
+        ))}
+      </div>
+
+      {/* TailAdmin Bottom Sidebar Widget Card */}
+      <div className="sidebar-bottom">
+        <div className="tailadmin-sidebar-box">
+          <div className="tailadmin-sidebar-box-top">
+            <div className="tailadmin-sidebar-box-title">
+              <span className={`queue-state-dot ${isRunning ? 'running' : ''}`} />
+              <span>{isRunning ? 'Queue Active' : 'Queue Paused'}</span>
+            </div>
+          </div>
+
+          <div className="tailadmin-sidebar-box-desc">
+            {queuedCount} email(s) queued · {queueStatus?.sentToday || 0}/{queueStatus?.dailyLimit || 50} sent today
+          </div>
+
+          <Tooltip
+            title={isRunning ? 'Pause email dispatch queue' : 'Start email dispatch queue'}
+            placement={isCollapsedView ? 'right' : 'top'}
+          >
             <Button
               block
               type="primary"
+              danger={isRunning}
               icon={isRunning ? <PauseCircleOutlined /> : <PlayCircleOutlined />}
               onClick={onToggleQueue}
               loading={queueLoading}
               className="sidebar-queue-button"
             >
-              {isRunning ? 'Pause sending' : 'Start sending'}
+              <span>{isRunning ? 'Pause Queue' : 'Start Queue'}</span>
             </Button>
           </Tooltip>
-          <div className="sidebar-safe-note"><InboxOutlined /> Your outreach, organized</div>
         </div>
+      </div>
+    </>
+  );
+
+  return (
+    <>
+      {/* Desktop & Tablet Fixed Sidebar */}
+      <aside className="app-sidebar" aria-label="Primary Workspace Navigation">
+        <div className="sidebar-top-row">
+          <button
+            className="brand-lockup"
+            onClick={() => handleNavClick('home')}
+            title="JenyOS Dashboard"
+          >
+            <span className="brand-mark">
+              <BarChartOutlined />
+            </span>
+            <span className="brand-copy">
+              <strong>JenyOS</strong>
+            </span>
+          </button>
+        </div>
+
+        {renderNavigationContent(sidebarCollapsed)}
       </aside>
 
-      <header className="workspace-header">
-        <div className="mobile-brand"><span className="brand-mark"><MailOutlined /></span><strong>Outreach Desk</strong></div>
-        <div className="workspace-heading"><span className="eyebrow">WORKSPACE</span><strong>{pageTitle}</strong></div>
-        <div className="workspace-header-right">
-          <span className={`header-status ${isRunning ? 'online' : ''}`}><i />{isRunning ? 'Sending active' : 'Queue paused'}</span>
-          <span className={`environment-chip ${queueStatus?.dryRun ? 'dry' : 'live'}`}>{queueStatus?.dryRun ? 'SAFE MODE' : 'LIVE SENDING'}</span>
+      {/* Mobile Navigation Drawer */}
+      <Drawer
+        placement="left"
+        width={280}
+        open={mobileDrawerOpen}
+        onClose={onCloseMobileDrawer}
+        closable={false}
+        styles={{
+          body: {
+            background: 'var(--sidebar-bg)',
+            padding: '0 var(--space-5) var(--space-5)',
+            display: 'flex',
+            flexDirection: 'column',
+            color: 'var(--sidebar-text)',
+          },
+        }}
+      >
+        <div className="sidebar-top-row">
+          <button className="brand-lockup" onClick={() => handleNavClick('home')}>
+            <span className="brand-mark">
+              <BarChartOutlined />
+            </span>
+            <span className="brand-copy">
+              <strong>JenyOS</strong>
+            </span>
+          </button>
         </div>
-      </header>
+        {renderNavigationContent(false)}
+      </Drawer>
     </>
+  );
+}
+
+export function WorkspaceHeader({
+  queueStatus,
+  themeMode,
+  onToggleTheme,
+  onOpenTestModal,
+  sidebarCollapsed,
+  onToggleSidebar,
+  onOpenMobileDrawer,
+  onNavigateWorkspace,
+  onLogout,
+}) {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchFocused, setSearchFocused] = useState(false);
+  const searchInputRef = useRef(null);
+
+  const isRunning = queueStatus?.state === 'RUNNING';
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const handleHeaderToggle = () => {
+    if (window.innerWidth <= 768) {
+      onOpenMobileDrawer();
+    } else {
+      onToggleSidebar();
+    }
+  };
+
+  const filteredCommands = QUICK_COMMANDS.filter((cmd) =>
+    cmd.label.toLowerCase().includes(searchQuery.trim().toLowerCase())
+  );
+
+  const userMenuItems = [
+    {
+      key: 'test-email',
+      icon: <SendOutlined />,
+      label: 'Send Safe Test Email',
+    },
+    {
+      key: 'review',
+      icon: <CheckCircleOutlined />,
+      label: `Review Pending Jobs (${queueStatus?.reviewCount || 0})`,
+    },
+    {
+      key: 'queue',
+      icon: <ClockCircleOutlined />,
+      label: `Email Dispatch Queue (${queueStatus?.queuedCount || 0})`,
+    },
+    { type: 'divider' },
+    {
+      key: 'settings',
+      icon: <SettingOutlined />,
+      label: 'Workspace Settings',
+    },
+    { key: 'logout', icon: <LogoutOutlined />, label: 'Sign out', danger: true },
+  ];
+
+  return (
+    <header className="workspace-header">
+      {/* Left: Square Bordered Sidebar Toggle + Command Search Bar */}
+      <div className="workspace-header-left">
+        <button
+          className="header-sidebar-toggle"
+          onClick={handleHeaderToggle}
+          aria-label="Toggle sidebar navigation"
+          title={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+        >
+          {sidebarCollapsed ? <MenuUnfoldOutlined /> : <MenuFoldOutlined />}
+        </button>
+
+        <div className="tailadmin-search-wrapper">
+          <div className="tailadmin-search-box">
+            <span className="tailadmin-search-icon">
+              <SearchOutlined />
+            </span>
+            <input
+              ref={searchInputRef}
+              type="text"
+              className="tailadmin-search-input"
+              placeholder="Search or type command..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onFocus={() => setSearchFocused(true)}
+              onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && filteredCommands.length > 0) {
+                  const first = filteredCommands[0];
+                  onNavigateWorkspace(first.ws, first.sub || 'pipeline');
+                  setSearchQuery('');
+                  searchInputRef.current?.blur();
+                }
+              }}
+            />
+            <span className="tailadmin-kbd">⌘K</span>
+          </div>
+
+          {searchFocused && (
+            <div
+              style={{
+                position: 'absolute',
+                top: 'calc(100% + 6px)',
+                left: 0,
+                right: 0,
+                background: 'var(--surface)',
+                border: '1px solid var(--border)',
+                borderRadius: 'var(--radius-md)',
+                boxShadow: 'var(--shadow-md)',
+                padding: 6,
+                zIndex: 1050,
+                maxHeight: 280,
+                overflowY: 'auto',
+              }}
+            >
+              {filteredCommands.map((cmd) => (
+                <button
+                  key={cmd.key}
+                  type="button"
+                  onMouseDown={() => {
+                    onNavigateWorkspace(cmd.ws, cmd.sub || 'pipeline');
+                    setSearchQuery('');
+                    setSearchFocused(false);
+                  }}
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                    padding: '8px 12px',
+                    border: 0,
+                    borderRadius: 8,
+                    background: 'transparent',
+                    color: 'var(--text-secondary)',
+                    fontSize: 13,
+                    fontWeight: 500,
+                    cursor: 'pointer',
+                    textAlign: 'left',
+                    fontFamily: 'inherit',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.background = 'var(--surface-muted)';
+                    e.currentTarget.style.color = 'var(--brand-text)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.background = 'transparent';
+                    e.currentTarget.style.color = 'var(--text-secondary)';
+                  }}
+                >
+                  <span style={{ color: 'var(--brand-text)' }}>{cmd.icon}</span>
+                  <span>{cmd.label}</span>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Right: Status Pills + Circular Theme Toggle + Notification Bell + User Profile */}
+      <div className="workspace-header-right">
+        <span className={`environment-chip ${queueStatus?.dryRun ? 'dry' : 'live'}`}>
+          {queueStatus?.dryRun ? 'Dry Run' : 'Live SMTP'}
+        </span>
+
+        <div className={`header-status-pill ${isRunning ? 'online' : ''}`}>
+          <i />
+          <span>
+            {isRunning ? 'Sending' : 'Paused'} · {queueStatus?.sentToday || 0}/
+            {queueStatus?.dailyLimit || 50}
+          </span>
+        </div>
+
+        <Tooltip
+          title={themeMode === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+        >
+          <button
+            className="header-circle-btn"
+            onClick={onToggleTheme}
+            aria-label="Toggle color theme"
+          >
+            {themeMode === 'dark' ? <SunOutlined /> : <MoonOutlined />}
+          </button>
+        </Tooltip>
+
+        <Tooltip title="Queue & Follow-up Notifications">
+          <button
+            className="header-circle-btn"
+            onClick={() => onNavigateWorkspace('jobs', 'queue')}
+            aria-label="Open dispatch queue"
+          >
+            <BellOutlined />
+            <span className={`header-notify-dot ${isRunning ? 'online' : ''}`} />
+          </button>
+        </Tooltip>
+
+        <Dropdown
+          trigger={['click']}
+          menu={{
+            items: userMenuItems,
+            onClick: ({ key }) => {
+              if (key === 'test-email' && onOpenTestModal) onOpenTestModal();
+              if (key === 'review') onNavigateWorkspace('jobs', 'review');
+              if (key === 'queue') onNavigateWorkspace('jobs', 'queue');
+              if (key === 'settings') onNavigateWorkspace('settings');
+              if (key === 'logout' && onLogout) onLogout();
+            },
+          }}
+        >
+          <button className="tailadmin-user-btn" type="button">
+            <span className="tailadmin-user-avatar">JP</span>
+            <span className="tailadmin-user-name">Jeny</span>
+            <DownOutlined style={{ fontSize: 11, color: 'var(--text-muted)' }} />
+          </button>
+        </Dropdown>
+      </div>
+    </header>
   );
 }
 

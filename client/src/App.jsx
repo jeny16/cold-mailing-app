@@ -1,24 +1,73 @@
 import React, { useState, useEffect } from 'react';
-import { ConfigProvider, Layout, App as AntdApp } from 'antd';
-import { Navbar } from './components/Navbar';
-import { Dashboard } from './pages/Dashboard';
-import { JobReview } from './pages/JobReview';
-import { EmailQueue } from './pages/EmailQueue';
-import { SentHistory } from './pages/SentHistory';
-import { ImportJobs } from './pages/ImportJobs';
+import { ConfigProvider, Layout, App as AntdApp, theme as antdTheme } from 'antd';
+import { Navbar, WorkspaceHeader } from './components/Navbar';
+import { HomeDashboard } from './pages/HomeDashboard';
+import { JobsWorkspace } from './pages/JobsWorkspace';
+import { PlannerWorkspace } from './pages/PlannerWorkspace';
+import {
+  LearningWorkspace,
+  FinanceWorkspace,
+} from './pages/UpcomingWorkspaces';
+import { PdfEditor } from './pages/PdfEditor';
 import { Settings } from './pages/Settings';
 import { TestEmailModal } from './components/TestEmailModal';
-import { QueueAPI, StatsAPI } from './services/api';
+import { Login } from './pages/Login';
+import { FreelanceProjects } from './pages/FreelanceProjects';
+import {
+  QueueAPI,
+  StatsAPI,
+  AuthAPI,
+  getToken,
+  clearToken,
+  AUTH_EXPIRED_EVENT,
+} from './services/api';
 
 const { Content } = Layout;
 
-function MainApp() {
-  const routeToTab = (pathname) => {
-    const tab = pathname.replace(/^\/+|\/+$/g, '').split('/')[0];
-    return ['dashboard', 'review', 'queue', 'history', 'import', 'settings'].includes(tab) ? tab : 'dashboard';
-  };
-  const [activeTab, setActiveTab] = useState(() => routeToTab(window.location.pathname));
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => localStorage.getItem('outreach-sidebar-collapsed') === 'true');
+const VALID_WORKSPACES = [
+  'home',
+  'jobs',
+  'freelance',
+  'learning',
+  'planner',
+  'documents',
+  'finance',
+  'settings',
+];
+
+const VALID_JOBS_SUBTABS = ['pipeline', 'review', 'queue', 'jobgpt', 'history', 'import'];
+
+function parseRoute(pathname) {
+  const parts = pathname
+    .replace(/^\/+|\/+$/g, '')
+    .split('/')
+    .filter(Boolean);
+  const first = parts[0] || 'home';
+  const second = parts[1];
+
+  // Backward compatibility for legacy URLs
+  if (first === 'dashboard') return { workspace: 'jobs', jobsSubTab: 'pipeline' };
+  if (['review', 'queue', 'jobgpt', 'history', 'import'].includes(first)) {
+    return { workspace: 'jobs', jobsSubTab: first };
+  }
+  if (first === 'pdf-edit') return { workspace: 'documents', jobsSubTab: 'pipeline' };
+
+  const workspace = VALID_WORKSPACES.includes(first) ? first : 'home';
+  const jobsSubTab =
+    workspace === 'jobs' && VALID_JOBS_SUBTABS.includes(second) ? second : 'pipeline';
+
+  return { workspace, jobsSubTab };
+}
+
+function MainApp({ themeMode, onToggleTheme, onLogout }) {
+  const initialRoute = parseRoute(window.location.pathname);
+  const [activeWorkspace, setActiveWorkspace] = useState(initialRoute.workspace);
+  const [activeJobsSubTab, setActiveJobsSubTab] = useState(initialRoute.jobsSubTab);
+
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(
+    () => localStorage.getItem('outreach-sidebar-collapsed') === 'true'
+  );
+  const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [queueStatus, setQueueStatus] = useState(null);
   const [queueLoading, setQueueLoading] = useState(false);
 
@@ -27,18 +76,34 @@ function MainApp() {
   const [testInitialJob, setTestInitialJob] = useState(null);
 
   useEffect(() => {
-    const handlePopState = () => setActiveTab(routeToTab(window.location.pathname));
+    const handlePopState = () => {
+      const parsed = parseRoute(window.location.pathname);
+      setActiveWorkspace(parsed.workspace);
+      setActiveJobsSubTab(parsed.jobsSubTab);
+    };
     window.addEventListener('popstate', handlePopState);
     if (window.location.pathname === '/') {
-      window.history.replaceState({ tab: 'dashboard' }, '', '/dashboard');
+      window.history.replaceState({ workspace: 'home' }, '', '/home');
     }
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  const navigateToTab = (tab) => {
-    setActiveTab(tab);
-    const path = `/${tab}`;
-    if (window.location.pathname !== path) window.history.pushState({ tab }, '', path);
+  const navigateWorkspace = (workspace, jobsSubTab = 'pipeline') => {
+    setActiveWorkspace(workspace);
+    if (workspace === 'jobs') {
+      setActiveJobsSubTab(jobsSubTab);
+    }
+    const path =
+      workspace === 'jobs' && jobsSubTab !== 'pipeline'
+        ? `/jobs/${jobsSubTab}`
+        : `/${workspace}`;
+    if (window.location.pathname !== path) {
+      window.history.pushState({ workspace, jobsSubTab }, '', path);
+    }
+  };
+
+  const handleChangeJobsSubTab = (subTab) => {
+    navigateWorkspace('jobs', subTab);
   };
 
   const toggleSidebar = () => {
@@ -55,9 +120,17 @@ function MainApp() {
         QueueAPI.getStatus(),
         StatsAPI.getStats(),
       ]);
+      const s = statsRes.stats || {};
+      const queuedCount =
+        s.queued ?? (Array.isArray(queueRes.queuedJobs) ? queueRes.queuedJobs.length : 0);
+
       setQueueStatus({
         ...queueRes,
-        reviewCount: statsRes.stats?.review || 0,
+        queuedCount,
+        reviewCount: s.review || 0,
+        followupsDue: s.followupsScheduled || s.followupsDue || 0,
+        sentToday: s.sentToday ?? queueRes.sentToday ?? 0,
+        dailyLimit: s.dailyLimit ?? queueRes.dailyLimit ?? 50,
       });
     } catch (err) {
       console.error('Error fetching global state:', err);
@@ -66,7 +139,7 @@ function MainApp() {
 
   useEffect(() => {
     fetchGlobalState();
-    const interval = setInterval(fetchGlobalState, 4000);
+    const interval = setInterval(fetchGlobalState, 5000);
     return () => clearInterval(interval);
   }, []);
 
@@ -94,42 +167,73 @@ function MainApp() {
   return (
     <div className={`app-shell ${sidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
       <Navbar
-        activeTab={activeTab}
-        onSelectTab={navigateToTab}
+        activeWorkspace={activeWorkspace}
+        activeJobsSubTab={activeJobsSubTab}
+        onSelectWorkspace={(ws, sub) => navigateWorkspace(ws, sub || activeJobsSubTab)}
         queueStatus={queueStatus}
         onToggleQueue={handleToggleQueue}
         queueLoading={queueLoading}
         sidebarCollapsed={sidebarCollapsed}
         onToggleSidebar={toggleSidebar}
+        mobileDrawerOpen={mobileDrawerOpen}
+        onCloseMobileDrawer={() => setMobileDrawerOpen(false)}
       />
 
       <div className="app-main-column">
-      <Content className="main-content">
-        {activeTab === 'dashboard' && (
-          <Dashboard
-            onNavigate={navigateToTab}
-            onTriggerTestModal={handleOpenTestModal}
-          />
-        )}
+        <WorkspaceHeader
+          activeWorkspace={activeWorkspace}
+          activeJobsSubTab={activeJobsSubTab}
+          queueStatus={queueStatus}
+          themeMode={themeMode}
+          onToggleTheme={onToggleTheme}
+          onOpenTestModal={handleOpenTestModal}
+          sidebarCollapsed={sidebarCollapsed}
+          onToggleSidebar={toggleSidebar}
+          onOpenMobileDrawer={() => setMobileDrawerOpen(true)}
+          onNavigateWorkspace={navigateWorkspace}
+          onLogout={onLogout}
+        />
 
-        {activeTab === 'review' && (
-          <JobReview onSendTestTrigger={handleOpenTestModal} />
-        )}
+        <Content className="main-content">
+          {activeWorkspace === 'home' && (
+            <HomeDashboard
+              onNavigateWorkspace={navigateWorkspace}
+              onTriggerTestModal={handleOpenTestModal}
+            />
+          )}
 
-        {activeTab === 'queue' && <EmailQueue />}
+          {activeWorkspace === 'jobs' && (
+            <JobsWorkspace
+              activeSubTab={activeJobsSubTab}
+              onChangeSubTab={handleChangeJobsSubTab}
+              queueStatus={queueStatus}
+              onTriggerTestModal={handleOpenTestModal}
+            />
+          )}
 
-        {activeTab === 'history' && <SentHistory />}
+          {activeWorkspace === 'planner' && (
+            <PlannerWorkspace onNavigateWorkspace={navigateWorkspace} />
+          )}
 
-        {activeTab === 'import' && (
-          <ImportJobs onNavigateToReview={() => navigateToTab('review')} />
-        )}
+          {activeWorkspace === 'documents' && <PdfEditor />}
 
-        {activeTab === 'settings' && (
-          <Settings onTriggerTestModal={handleOpenTestModal} />
-        )}
-      </Content>
+          {activeWorkspace === 'freelance' && <FreelanceProjects />}
 
-      <footer className="app-footer">Outreach Desk <span>·</span> Your job search, in one place</footer>
+          {activeWorkspace === 'learning' && <LearningWorkspace />}
+
+          {activeWorkspace === 'finance' && <FinanceWorkspace />}
+
+          {activeWorkspace === 'settings' && (
+            <Settings onTriggerTestModal={handleOpenTestModal} />
+          )}
+        </Content>
+
+        <footer className="app-footer">
+          <span>
+            <strong>JenyOS</strong> · Personal Career, Freelance &amp; Learning Workspace
+          </span>
+          <span>Local-first · Safe Outreach Engine</span>
+        </footer>
       </div>
 
       <TestEmailModal
@@ -142,54 +246,101 @@ function MainApp() {
 }
 
 export function App() {
+  const [themeMode, setThemeMode] = useState(
+    () => localStorage.getItem('jenyos-theme') || 'light'
+  );
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', themeMode);
+    localStorage.setItem('jenyos-theme', themeMode);
+  }, [themeMode]);
+
+  const toggleTheme = () => {
+    setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
+
+  const isDark = themeMode === 'dark';
+
+  // 'checking' | 'authed' | 'guest'
+  const [authState, setAuthState] = useState(getToken() ? 'checking' : 'guest');
+
+  useEffect(() => {
+    if (getToken()) {
+      AuthAPI.me()
+        .then(() => setAuthState('authed'))
+        .catch(() => {
+          clearToken();
+          setAuthState('guest');
+        });
+    }
+    const onExpired = () => setAuthState('guest');
+    window.addEventListener(AUTH_EXPIRED_EVENT, onExpired);
+    return () => window.removeEventListener(AUTH_EXPIRED_EVENT, onExpired);
+  }, []);
+
+  const handleLogout = () => {
+    clearToken();
+    setAuthState('guest');
+  };
+
   return (
     <ConfigProvider
       theme={{
+        algorithm: isDark ? antdTheme.darkAlgorithm : antdTheme.defaultAlgorithm,
         token: {
-          colorPrimary: '#0f766e',
-          colorSuccess: '#16846b',
-          colorWarning: '#d49a3a',
-          colorError: '#ef4444',
-          colorInfo: '#318b83',
-          borderRadius: 10,
-          colorTextBase: '#182b2a',
-          colorTextSecondary: '#6d7c77',
-          colorBgContainer: '#fffefa',
-          colorBorder: '#e5e8df',
-          colorBorderSecondary: '#eff0e9',
-          fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+          colorPrimary: isDark ? '#465fff' : '#465fff',
+          colorSuccess: isDark ? '#32d583' : '#12b76a',
+          colorWarning: isDark ? '#fdb022' : '#f79009',
+          colorError: isDark ? '#f97066' : '#f04438',
+          colorInfo: isDark ? '#36bffa' : '#0ba5ec',
+          borderRadius: 8,
+          colorTextBase: isDark ? '#ffffff' : '#101828',
+          colorTextSecondary: isDark ? '#98a2b3' : '#344054',
+          colorBgContainer: isDark ? '#171f2f' : '#ffffff',
+          colorBgElevated: isDark ? '#1d2939' : '#ffffff',
+          colorBorder: isDark ? '#1d2939' : '#e4e7ec',
+          colorBorderSecondary: isDark ? '#1d2939' : '#f2f4f7',
+          fontFamily:
+            "'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
         },
         components: {
           Button: {
             borderRadius: 8,
             fontWeight: 600,
-            controlHeight: 36,
+            controlHeight: 38,
+            paddingInline: 14,
           },
           Card: {
-            borderRadiusLG: 14,
+            borderRadiusLG: 16,
           },
           Table: {
-            headerBg: '#f4f4ec',
-            headerColor: '#53635f',
-            rowHoverBg: '#f7faf7',
-            borderRadiusLG: 14,
+            headerBg: isDark ? '#1d2939' : '#f9fafb',
+            headerColor: isDark ? '#98a2b3' : '#667085',
+            rowHoverBg: isDark ? '#1d2939' : '#f9fafb',
+            borderRadiusLG: 16,
           },
           Tag: {
             borderRadiusSM: 6,
           },
           Input: {
             borderRadius: 8,
-            controlHeight: 36,
+            controlHeight: 38,
           },
           Select: {
             borderRadius: 8,
-            controlHeight: 36,
+            controlHeight: 38,
+          },
+          Modal: {
+            borderRadiusLG: 16,
           },
         },
       }}
     >
       <AntdApp>
-        <MainApp />
+        {authState === 'authed' && (
+          <MainApp themeMode={themeMode} onToggleTheme={toggleTheme} onLogout={handleLogout} />
+        )}
+        {authState === 'guest' && <Login onSuccess={() => setAuthState('authed')} />}
       </AntdApp>
     </ConfigProvider>
   );

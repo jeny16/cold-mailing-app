@@ -14,6 +14,7 @@ import {
   Tabs,
   Popconfirm,
   Tooltip,
+  Select,
 } from 'antd';
 import {
   PlayCircleOutlined,
@@ -21,16 +22,17 @@ import {
   RedoOutlined,
   ClockCircleOutlined,
   CheckCircleOutlined,
-  WarningOutlined,
+  SafetyCertificateOutlined,
   CloseCircleOutlined,
   ReloadOutlined,
   DeleteOutlined,
-  SafetyCertificateOutlined,
   ClearOutlined,
   InboxOutlined,
+  ThunderboltOutlined,
+  MailOutlined,
 } from '@ant-design/icons';
-import { Select } from 'antd';
 import { CustomTable } from '../components/CustomTable';
+import { PageContainer, PageHeader } from '../components/ui/PageLayout';
 import { QueueAPI } from '../services/api';
 
 const { Title, Text } = Typography;
@@ -199,7 +201,7 @@ export function EmailQueue() {
   const isRunning = queueData?.state === 'RUNNING';
   const isPaused = queueData?.state === 'PAUSED';
   const sentToday = queueData?.sentToday || 0;
-  const dailyLimit = queueData?.dailyLimit || 20;
+  const dailyLimit = queueData?.dailyLimit || 100;
   const progressPercent = Math.min(100, Math.round((sentToday / dailyLimit) * 100));
 
   const queuedTotal = queueData?.queuedJobs?.length || 0;
@@ -228,42 +230,82 @@ export function EmailQueue() {
       title: 'Company',
       dataIndex: 'company',
       key: 'company',
-      render: (text) => <strong>{text}</strong>,
+      width: 220,
+      render: (text, record) => (
+        <div>
+          <strong style={{ color: '#132e27', fontSize: 13, display: 'block' }}>{text}</strong>
+          {record.jobUrl ? (
+            <a
+              href={record.jobUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{ fontSize: 11, color: '#0f766e', display: 'inline-flex', alignItems: 'center', gap: 3, marginTop: 2 }}
+            >
+              Job Posting ↗
+            </a>
+          ) : null}
+        </div>
+      ),
     },
     {
       title: 'Role',
       dataIndex: 'role',
       key: 'role',
+      render: (role) => (
+        <Text strong style={{ color: '#253d36', fontSize: 13 }}>
+          {role}
+        </Text>
+      ),
     },
     {
       title: 'Recipient HR Email',
       dataIndex: 'hrEmail',
       key: 'hrEmail',
+      width: 260,
+      render: (email) => (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+          <MailOutlined style={{ color: '#0f766e', fontSize: 13 }} />
+          <Text copyable={{ text: email }} style={{ fontSize: 13, color: '#0f766e', fontWeight: 500 }}>
+            {email}
+          </Text>
+        </div>
+      ),
     },
     {
       title: 'Location',
       dataIndex: 'location',
       key: 'location',
+      width: 190,
       render: (loc, r) => (
-        <span>
-          {loc || '—'} {r.remote ? <Tag color="purple">Remote</Tag> : null}
-        </span>
+        <Space size={4} wrap>
+          <span style={{ fontSize: 12 }}>{loc || '—'}</span>
+          {r.remote ? <Tag color="purple">Remote</Tag> : <Tag color="cyan">On-site</Tag>}
+        </Space>
       ),
     },
     {
       title: 'Status',
       dataIndex: 'status',
       key: 'status',
-      render: (status) => (
-        <Tag color={status === 'SENDING' ? 'processing' : 'blue'}>
-          {status}
-        </Tag>
+      width: 170,
+      render: (status, r) => (
+        <Space size={4} wrap>
+          <Tag color={status === 'SENDING' ? 'processing' : 'blue'} style={{ fontWeight: 600 }}>
+            {status}
+          </Tag>
+          {r.scheduledAt && (
+            <Tag color="geekblue" style={{ fontSize: 11 }}>
+              ⏰ 9:00 AM IST
+            </Tag>
+          )}
+        </Space>
       ),
     },
     {
       title: 'Action',
       key: 'action',
-      width: 140,
+      width: 120,
+      align: 'center',
       render: (_, record) => (
         <Popconfirm
           title="Remove from queue?"
@@ -312,7 +354,7 @@ export function EmailQueue() {
         const isDns = isDnsOrPermanentFailure(err);
         return (
           <Space direction="vertical" size={2}>
-            <Text orientation="horizontal" type="danger" style={{ fontSize: 13 }}>
+            <Text type="danger" style={{ fontSize: 13 }}>
               {err || 'Delivery failed'}
             </Text>
             {isDns && <Tag color="error">Invalid Domain / DNS Error</Tag>}
@@ -327,7 +369,7 @@ export function EmailQueue() {
       render: (_, record) => {
         const cannotRetry = isDnsOrPermanentFailure(record.lastError);
         return (
-          <Space orientation="horizontal" size="small">
+          <Space size="small">
             <Tooltip
               title={
                 cannotRetry
@@ -363,10 +405,12 @@ export function EmailQueue() {
     { title: 'Role', dataIndex: 'role', key: 'role' },
     { title: 'Recipient Email', dataIndex: 'hrEmail', key: 'hrEmail' },
     { title: 'Location', dataIndex: 'location', key: 'location', render: (loc) => loc || '—' },
-    { title: 'Moved to bin', dataIndex: 'updatedAt', key: 'updatedAt', render: (date) => date ? new Date(date).toLocaleString() : '—' },
+    { title: 'Moved to bin', dataIndex: 'updatedAt', key: 'updatedAt', render: (date) => (date ? new Date(date).toLocaleString() : '—') },
     { title: 'Reason', dataIndex: 'lastError', key: 'lastError', render: (reason) => reason || 'Moved out of queue' },
     {
-      title: 'Action', key: 'action', width: 150,
+      title: 'Action',
+      key: 'action',
+      width: 160,
       render: (_, record) => (
         <Button size="small" type="primary" icon={<RedoOutlined />} onClick={() => handleRestoreDebounced(record._id)}>
           Restore to queue
@@ -375,75 +419,126 @@ export function EmailQueue() {
     },
   ];
 
+  const companyFilterOptions = [...new Set((queueData?.queuedJobs || []).map((job) => job.company))]
+    .filter(Boolean)
+    .sort((a, b) => a.localeCompare(b))
+    .map((company) => ({ value: company, label: company }));
+
+  const tabBarExtra = (
+    <div className="queue-company-filter">
+      <Select
+        allowClear
+        showSearch
+        placeholder="Filter or remove by company..."
+        value={selectedCompany}
+        onChange={setSelectedCompany}
+        options={companyFilterOptions}
+        style={{ width: 240 }}
+      />
+      <Popconfirm
+        title="Move company to bin?"
+        description="All queued jobs for this company will be removed from dispatch and placed into the Debounced Mail Bin."
+        onConfirm={handleRemoveCompany}
+        okText="Move to bin"
+        cancelText="Cancel"
+        okButtonProps={{ danger: true, disabled: !selectedCompany }}
+      >
+        <Button danger icon={<InboxOutlined />} disabled={!selectedCompany}>
+          Move to Bin
+        </Button>
+      </Popconfirm>
+    </div>
+  );
 
   return (
-    <div>
-      <div className="page-header">
-        <div>
-          <Title level={3} style={{ margin: 0 }}>
-            Dispatch Queue & Rate Limiter
-          </Title>
-          <Text type="secondary">
-            Controls sequential email delivery, rate limiting delays, and automatic daily volume protection.
-          </Text>
-        </div>
-
-        <Space>
-          <Button icon={<ReloadOutlined />} onClick={() => fetchQueue(false)} loading={loading}>
-            Refresh
-          </Button>
-
-          <Button
-            icon={<SafetyCertificateOutlined />}
-            onClick={handleVerifyQueue}
-            loading={verifyingQueue}
-            style={{ borderColor: '#52c41a', color: '#389e0d' }}
-          >
-            Verify DNS & Purge Invalid
-          </Button>
-
-          {isRunning ? (
-            <Button
-              danger
-              icon={<PauseCircleOutlined />}
-              onClick={handlePauseQueue}
-              loading={actionLoading}
-            >
-              PAUSE QUEUE
+    <PageContainer>
+      {/* Page Header */}
+      <PageHeader
+        eyebrow="OUTBOUND DISPATCH"
+        title="Dispatch Queue & Rate Limiter"
+        badge={`${queuedTotal} Queued`}
+        subtitle="Sequential outreach engine with rate-limiting delays, automatic volume protection, and pre-send DNS security."
+        actions={
+          <>
+            <Button icon={<ReloadOutlined />} onClick={() => fetchQueue(false)} loading={loading}>
+              Refresh
             </Button>
-          ) : (
+
             <Button
-              type="primary"
-              icon={<PlayCircleOutlined />}
-              onClick={handleStartQueue}
-              loading={actionLoading}
+              icon={<SafetyCertificateOutlined />}
+              onClick={handleVerifyQueue}
+              loading={verifyingQueue}
             >
-              START SENDING QUEUE
+              Verify DNS & Purge Invalid
             </Button>
-          )}
-        </Space>
-      </div>
 
-      {queueData?.scheduledCount > 0 && (
-        <Alert
-          type="info"
-          showIcon
-          icon={<ClockCircleOutlined style={{ color: '#1677ff' }} />}
-          message="⏰ Automated Morning Dispatch Scheduled: 9:00 AM IST"
-          description={`There are ${queueData.scheduledCount} application(s) scheduled for automatic delivery at 9:00 AM IST (Monday, Nov 2, 2026). The automated background scheduler will safely dispatch them sequentially.`}
-          style={{ marginBottom: 18, border: '1px solid #91caff', background: '#e6f4ff' }}
-        />
-      )}
-
-      <Alert
-        type="info"
-        showIcon
-        icon={<SafetyCertificateOutlined style={{ color: '#52c41a' }} />}
-        message="Active DNS MX Pre-Check & Protection"
-        description="All recipient domains are verified before sending. Addresses with broken or failing DNS (such as SERVFAIL, NXDOMAIN, or missing MX mail servers) are automatically blocked and purged from the queue to protect your sender reputation and prevent Gmail 48-hour retry loops."
-        style={{ marginBottom: 18 }}
+            {isRunning ? (
+              <Button
+                danger
+                type="primary"
+                icon={<PauseCircleOutlined />}
+                onClick={handlePauseQueue}
+                loading={actionLoading}
+              >
+                Pause Queue
+              </Button>
+            ) : (
+              <Button
+                type="primary"
+                icon={<PlayCircleOutlined />}
+                onClick={handleStartQueue}
+                loading={actionLoading}
+              >
+                Start Sending Queue
+              </Button>
+            )}
+          </>
+        }
       />
 
+      {/* Morning Campaign Dispatch Strip */}
+      {queueData?.scheduledCount > 0 && (
+        <div className="queue-hub-card">
+          <div className="queue-hub-top">
+            <div className="queue-hub-badges">
+              <span className="queue-pulse-badge">
+                <ClockCircleOutlined /> SCHEDULED DISPATCH
+              </span>
+              <Text strong style={{ fontSize: 14, color: '#132e27' }}>
+                Monday, Nov 2, 2026 @ 9:00 AM IST
+              </Text>
+            </div>
+            <Tag color="success" style={{ padding: '3px 10px', borderRadius: 12, fontWeight: 600 }}>
+              <SafetyCertificateOutlined /> 100% MX Mailservers Verified
+            </Tag>
+          </div>
+
+          <div className="queue-hub-desc">
+            There are <strong>{queueData.scheduledCount} verified applications</strong> scheduled for automatic morning delivery. The background queue scheduler will safely dispatch them sequentially with human-like delays to safeguard Gmail deliverability.
+          </div>
+
+          <div className="queue-metrics-strip">
+            <div className="queue-metric-box">
+              <span className="box-label">Applications Ready</span>
+              <span className="box-value">{queueData.scheduledCount} Jobs</span>
+            </div>
+            <div className="queue-metric-box">
+              <span className="box-label">Delivery Jitter Delay</span>
+              <span className="box-value">{queueData.minDelaySeconds || 5}s – {queueData.maxDelaySeconds || 15}s</span>
+            </div>
+            <div className="queue-metric-box">
+              <span className="box-label">Daily Sending Quota</span>
+              <span className="box-value">{dailyLimit} Emails/Day</span>
+            </div>
+            <div className="queue-metric-box">
+              <span className="box-label">Dispatched Today</span>
+              <span className="box-value">{sentToday} Sent</span>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Daily limit alert */}
       {sentToday >= dailyLimit && (
         <Alert
           type="error"
@@ -451,49 +546,50 @@ export function EmailQueue() {
           icon={<CloseCircleOutlined />}
           message="Daily Sending Limit Reached"
           description={`You have reached your daily quota of ${dailyLimit} applications. Queue is paused until tomorrow to protect your sender reputation.`}
-          style={{ marginBottom: 20 }}
+          style={{ marginBottom: 20, borderRadius: 12 }}
         />
       )}
 
-      {/* Control Banner */}
-      <Card style={{ marginBottom: 24, borderRadius: 12 }}>
-        <Row gutter={[24, 24]} align="middle">
+      {/* Queue Engine Card */}
+      <div className="queue-engine-card">
+        <Row gutter={[24, 20]} align="middle">
           <Col xs={24} md={8}>
-            <Text type="secondary" style={{ fontSize: 13, textTransform: 'uppercase' }}>
+            <Text type="secondary" style={{ fontSize: 11, textTransform: 'uppercase', letterSpacing: '0.05em', fontWeight: 600 }}>
               Queue Engine Status
             </Text>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginTop: 6 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 6 }}>
               <Tag
                 color={isRunning ? 'green' : isPaused ? 'orange' : 'default'}
-                style={{ fontSize: 15, padding: '4px 12px', fontWeight: 600 }}
+                style={{ fontSize: 13, padding: '3px 12px', fontWeight: 700, borderRadius: 16 }}
               >
                 {queueData?.state || 'IDLE'}
               </Tag>
               <div>
-                <Text strong style={{ display: 'block' }}>
+                <Text strong style={{ display: 'block', fontSize: 14 }}>
                   {isRunning ? 'Actively Sending' : isPaused ? 'Paused by User' : 'Queue Idle'}
                 </Text>
                 <Text type="secondary" style={{ fontSize: 12 }}>
-                  Delay between sends: {queueData?.minDelaySeconds || 10}s - {queueData?.maxDelaySeconds || 30}s
+                  Throttle: {queueData?.minDelaySeconds || 5}s - {queueData?.maxDelaySeconds || 15}s between emails
                 </Text>
               </div>
             </div>
           </Col>
 
           <Col xs={24} md={10}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 4 }}>
-              <Text type="secondary">Daily Send Progress</Text>
-              <Text strong>
-                {sentToday} of {dailyLimit} sent today ({queueData?.remainingToday || 0} remaining)
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+              <Text type="secondary" style={{ fontSize: 12, fontWeight: 500 }}>Daily Send Progress</Text>
+              <Text strong style={{ fontSize: 12 }}>
+                {sentToday} of {dailyLimit} sent ({queueData?.remainingToday || dailyLimit - sentToday} remaining)
               </Text>
             </div>
             <Progress
               percent={progressPercent}
               status={progressPercent >= 100 ? 'exception' : 'active'}
               strokeColor={{
-                '0%': '#1890ff',
-                '100%': progressPercent >= 100 ? '#ff4d4f' : '#52c41a',
+                '0%': '#0f766e',
+                '100%': progressPercent >= 100 ? '#ef4444' : '#14b8a6',
               }}
+              style={{ margin: 0 }}
             />
           </Col>
 
@@ -506,6 +602,7 @@ export function EmailQueue() {
                 icon={isRunning ? <PauseCircleOutlined /> : <PlayCircleOutlined />}
                 onClick={isRunning ? handlePauseQueue : handleStartQueue}
                 loading={actionLoading}
+                style={!isRunning ? { background: '#0f766e', borderColor: '#0f766e' } : {}}
               >
                 {isRunning ? 'Pause Sending' : 'Start Queue'}
               </Button>
@@ -518,43 +615,18 @@ export function EmailQueue() {
             </Space>
           </Col>
         </Row>
-      </Card>
+      </div>
 
-      {/* Queue and holding bin */}
-      <Card style={{ borderRadius: 12 }}>
-        <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginBottom: 12 }}>
-          <Select
-            allowClear
-            showSearch
-            placeholder="Select company to remove from queue"
-            value={selectedCompany}
-            onChange={setSelectedCompany}
-            options={[...new Set((queueData?.queuedJobs || []).map((job) => job.company))]
-              .filter(Boolean)
-              .sort((a, b) => a.localeCompare(b))
-              .map((company) => ({ value: company, label: company }))}
-            style={{ width: 300, maxWidth: '100%' }}
-          />
-          <Popconfirm
-            title="Move this company’s queued mail to the bin?"
-            description="All queued jobs for this company will be removed from sending and shown in the Debounced Mail Bin."
-            onConfirm={handleRemoveCompany}
-            okText="Move to bin"
-            cancelText="Cancel"
-            okButtonProps={{ danger: true, disabled: !selectedCompany }}
-          >
-            <Button danger icon={<InboxOutlined />} disabled={!selectedCompany}>
-              Remove company from queue
-            </Button>
-          </Popconfirm>
-        </div>
+      {/* Queue and holding bin table card */}
+      <div className="queue-table-card">
         <Tabs
           defaultActiveKey="queued"
+          tabBarExtraContent={tabBarExtra}
           items={[
             {
               key: 'queued',
               label: (
-                <span>
+                <span style={{ fontWeight: 600, fontSize: 13 }}>
                   <ClockCircleOutlined /> Queued & In Progress (
                   {queueData?.queuedJobs?.length || 0})
                 </span>
@@ -570,7 +642,7 @@ export function EmailQueue() {
                     pageSize: queuedPageSize,
                     total: queuedTotal,
                     showSizeChanger: true,
-                    pageSizeOptions: ['8', '10', '20', '50', '100'],
+                    pageSizeOptions: ['10', '20', '35', '50'],
                     onChange: (p, ps) => {
                       setQueuedPage(p);
                       setQueuedPageSize(ps);
@@ -583,8 +655,8 @@ export function EmailQueue() {
             {
               key: 'failed',
               label: (
-                <span>
-                  <CloseCircleOutlined style={{ color: '#f5222d' }} /> Failed Delivery (
+                <span style={{ fontWeight: 600, fontSize: 13 }}>
+                  <CloseCircleOutlined style={{ color: '#ef4444' }} /> Failed Delivery (
                   {queueData?.failedJobs?.length || 0})
                 </span>
               ),
@@ -610,7 +682,7 @@ export function EmailQueue() {
                       pageSize: failedPageSize,
                       total: failedTotal,
                       showSizeChanger: true,
-                      pageSizeOptions: ['8', '10', '20', '50', '100'],
+                      pageSizeOptions: ['10', '20', '50'],
                       onChange: (p, ps) => {
                         setFailedPage(p);
                         setFailedPageSize(ps);
@@ -624,7 +696,7 @@ export function EmailQueue() {
             {
               key: 'debounced',
               label: (
-                <span>
+                <span style={{ fontWeight: 600, fontSize: 13 }}>
                   <InboxOutlined /> Debounced Mail Bin ({queueData?.debouncedJobs?.length || 0})
                 </span>
               ),
@@ -635,7 +707,7 @@ export function EmailQueue() {
                     showIcon
                     message="Mail held out of the sending queue"
                     description="These jobs will not be sent while they are in this bin. Restore any mail you want to send."
-                    style={{ marginBottom: 12 }}
+                    style={{ marginBottom: 16, borderRadius: 10 }}
                   />
                   <CustomTable
                     dataSource={queueData?.debouncedJobs || []}
@@ -647,7 +719,7 @@ export function EmailQueue() {
                       pageSize: debouncedPageSize,
                       total: debouncedTotal,
                       showSizeChanger: true,
-                      pageSizeOptions: ['8', '10', '20', '50', '100'],
+                      pageSizeOptions: ['10', '20', '50', '100'],
                       onChange: (p, ps) => {
                         setDebouncedPage(p);
                         setDebouncedPageSize(ps);
@@ -660,9 +732,8 @@ export function EmailQueue() {
             },
           ]}
         />
-      </Card>
-
-    </div>
+      </div>
+    </PageContainer>
   );
 }
 

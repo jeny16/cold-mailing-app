@@ -1,32 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import {
-  Row,
-  Col,
-  Card,
-  Statistic,
   Button,
-  Progress,
   Tag,
-  Space,
   Typography,
   Alert,
   Tooltip,
   Input,
   Select,
-  Radio,
-  Badge,
+  Segmented,
   message,
   Modal,
   Dropdown,
 } from 'antd';
 import {
-  FileTextOutlined,
   CheckCircleOutlined,
   ClockCircleOutlined,
-  SendOutlined,
   CloseCircleOutlined,
-  PlayCircleOutlined,
-  PauseCircleOutlined,
   UploadOutlined,
   AuditOutlined,
   WarningOutlined,
@@ -45,9 +34,21 @@ import {
   ThunderboltOutlined,
   UserOutlined,
   MoreOutlined,
+  CalendarOutlined,
+  TableOutlined,
+  AppstoreOutlined,
 } from '@ant-design/icons';
 import dayjs from 'dayjs';
+import {
+  PageContainer,
+  PageHeader,
+  KpiGrid,
+  KpiCard,
+  FilterToolbar,
+} from '../components/ui/PageLayout';
 import { CustomTable } from '../components/CustomTable';
+import { KanbanView } from '../components/views/KanbanView';
+import { CalendarView } from '../components/views/CalendarView';
 import { StatsAPI, QueueAPI, JobsAPI, EmailsAPI } from '../services/api';
 import { WhatsAppModal } from '../components/WhatsAppModal';
 import { SendEmailModal } from '../components/SendEmailModal';
@@ -56,10 +57,8 @@ import { FollowUpModal } from '../components/FollowUpModal';
 import { JobDetailModal, STATUS_COLORS } from '../components/JobDetailModal';
 import { EditJobModal } from '../components/EditJobModal';
 
-const { Title, Text } = Typography;
 const { Option } = Select;
 
-// Dynamic company monogram
 const getCompanyInitials = (name) => {
   if (!name) return 'CO';
   const clean = name.replace(/[^a-zA-Z0-9 ]/g, '').trim();
@@ -70,11 +69,11 @@ const getCompanyInitials = (name) => {
 
 const getAvatarGradient = (name) => {
   const gradients = [
+    'linear-gradient(135deg, #0f766e 0%, #115e59 100%)',
     'linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%)',
     'linear-gradient(135deg, #059669 0%, #047857 100%)',
     'linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%)',
     'linear-gradient(135deg, #d97706 0%, #b45309 100%)',
-    'linear-gradient(135deg, #db2777 0%, #be185d 100%)',
     'linear-gradient(135deg, #0891b2 0%, #0e7490 100%)',
   ];
   let hash = 0;
@@ -84,17 +83,14 @@ const getAvatarGradient = (name) => {
 
 export function Dashboard({ onNavigate, onTriggerTestModal }) {
   const [statsData, setStatsData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [queueLoading, setQueueLoading] = useState(false);
-
-  // View switcher: 'table' | 'kanban' | 'calendar'
+  const [viewMode, setViewMode] = useState('table'); // 'table' | 'kanban' | 'calendar'
 
   // Table State
   const [jobs, setJobs] = useState([]);
   const [jobsLoading, setJobsLoading] = useState(false);
   const [totalJobs, setTotalJobs] = useState(0);
   const [page, setPage] = useState(1);
-  const [pageSize, setPageSize] = useState(100);
+  const [pageSize, setPageSize] = useState(50);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('ALL');
   const [quickFilter, setQuickFilter] = useState('all');
@@ -138,15 +134,26 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
       icon: <ExclamationCircleOutlined style={{ color: '#ef4444' }} />,
       content: (
         <div style={{ marginTop: 8 }}>
-          <p style={{ color: '#475569', fontSize: 13 }}>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
             This will scan your CRM database, retain the most active and complete master record for each opportunity, and permanently remove redundant duplicate entries.
           </p>
           {duplicateCount > 0 ? (
-            <p style={{ fontWeight: 700, color: '#b45309', background: '#fef3c7', padding: '6px 12px', borderRadius: 6 }}>
+            <p
+              style={{
+                fontWeight: 700,
+                color: 'var(--status-warning-text)',
+                background: 'var(--status-warning-bg)',
+                padding: '6px 12px',
+                borderRadius: 6,
+                marginTop: 8,
+              }}
+            >
               Detected duplicates to remove: {duplicateCount}
             </p>
           ) : (
-            <p style={{ color: '#64748b' }}>Checking and purging any duplicate entries...</p>
+            <p style={{ color: 'var(--text-muted)' }}>
+              Checking and purging any duplicate entries...
+            </p>
           )}
         </div>
       ),
@@ -183,8 +190,8 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
 
       if (repliesCount > 0 || bouncesCount > 0) {
         const parts = [];
-        if (repliesCount > 0) parts.push(`🎉 ${repliesCount} new HR reply(s)`);
-        if (bouncesCount > 0) parts.push(`⛔ ${bouncesCount} bounced email(s)`);
+        if (repliesCount > 0) parts.push(`${repliesCount} new HR reply(s)`);
+        if (bouncesCount > 0) parts.push(`${bouncesCount} bounced email(s)`);
         message.success(`${parts.join(' & ')} detected! CRM statuses updated.`);
         fetchJobs();
         fetchStats();
@@ -193,11 +200,11 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
           title: 'IMAP Reply & Bounce Tracking',
           content: (
             <div style={{ marginTop: 8 }}>
-              <p style={{ color: '#475569' }}>{res.message}</p>
-              <p style={{ color: '#64748b', fontSize: 13 }}>
+              <p style={{ color: 'var(--text-secondary)' }}>{res.message}</p>
+              <p style={{ color: 'var(--text-muted)', fontSize: 13 }}>
                 To track replies and delivery failures live from your email inbox (Gmail, Outlook, Zoho), go to <strong>Settings</strong> and enter your email address and App Password.
               </p>
-              <Space wrap style={{ marginTop: 12 }}>
+              <div className="jenyos-actions-bar" style={{ marginTop: 14 }}>
                 <Button
                   type="primary"
                   icon={<ThunderboltOutlined />}
@@ -235,7 +242,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                 >
                   Simulate Bounced Email
                 </Button>
-              </Space>
+              </div>
             </div>
           ),
         });
@@ -265,7 +272,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
       setTotalJobs(res.total || 0);
     } catch (err) {
       console.error('Error loading jobs:', err);
-      message.error('Failed to load prospects');
+      message.error('Failed to load opportunities');
     } finally {
       setJobsLoading(false);
     }
@@ -283,17 +290,25 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
       icon: <BellOutlined style={{ color: '#d97706' }} />,
       content: (
         <div style={{ marginTop: 8 }}>
-          <p style={{ color: '#475569', fontSize: 13 }}>
-            This will automatically find every contact with a <strong>due or overdue follow-up</strong>
-            {' '}(statuses: Follow-Up 1 Due, Follow-Up 2 Due, overdue Follow-Up) and add them to the
-            send queue, then start the queue immediately.
+          <p style={{ color: 'var(--text-secondary)', fontSize: 13 }}>
+            This will automatically find every contact with a <strong>due or overdue follow-up</strong> and add them to the send queue, then start the queue immediately.
           </p>
-          <p style={{ color: '#b45309', background: '#fef3c7', padding: '6px 12px', borderRadius: 6, fontWeight: 600, fontSize: 12, marginTop: 8 }}>
-            ⚡ Bounced and suppressed contacts are automatically excluded.
+          <p
+            style={{
+              color: 'var(--status-warning-text)',
+              background: 'var(--status-warning-bg)',
+              padding: '6px 12px',
+              borderRadius: 6,
+              fontWeight: 600,
+              fontSize: 12,
+              marginTop: 8,
+            }}
+          >
+            Bounced and suppressed contacts are automatically excluded.
           </p>
         </div>
       ),
-      okText: '🔔 Queue & Send All Follow-ups',
+      okText: 'Queue & Send Follow-ups',
       okType: 'primary',
       cancelText: 'Cancel',
       onOk: async () => {
@@ -301,9 +316,9 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
           setQueueFollowUpsLoading(true);
           const res = await QueueAPI.queueFollowUps();
           if (res.queuedCount > 0) {
-            message.success(`✅ ${res.queuedCount} follow-up email(s) queued and queue started!`);
+            message.success(`${res.queuedCount} follow-up email(s) queued and queue started!`);
           } else {
-            message.info('No due follow-up emails found. All caught up! 🎉');
+            message.info('No due follow-up emails found. All caught up!');
           }
           refreshAll();
         } catch (err) {
@@ -326,36 +341,13 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
     fetchJobs();
   }, [page, pageSize, statusFilter, quickFilter]);
 
-  const handleToggleQueue = async () => {
-    if (!statsData?.stats) return;
-    try {
-      setQueueLoading(true);
-      if (statsData.stats.queueState === 'RUNNING') {
-        await QueueAPI.pauseQueue();
-      } else {
-        await QueueAPI.startQueue();
-      }
-      await fetchStats();
-    } catch (err) {
-      console.error('Queue toggle error:', err);
-    } finally {
-      setQueueLoading(false);
-    }
-  };
-
-  // Quick filter triggers
   const handleQuickFilterClick = (filterKey) => {
     setQuickFilter(filterKey);
     setPage(1);
   };
 
   const stats = statsData?.stats || {};
-  const isRunning = stats.queueState === 'RUNNING';
-  const isPaused = stats.queueState === 'PAUSED';
-  const sentToday = stats.sentToday || 0;
-  const dailyLimit = stats.dailyLimit || 50;
-  const progressPercent = Math.min(100, Math.round((sentToday / dailyLimit) * 100));
-  const greeting = new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 18 ? 'Good afternoon' : 'Good evening';
+  const followupsCount = stats.followupsScheduled || stats.followupsDue || 0;
 
   // Table Columns
   const columns = [
@@ -369,12 +361,8 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         const bgGradient = getAvatarGradient(company);
 
         return (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-            <div
-              className="company-avatar"
-              style={{ background: bgGradient }}
-              title={company}
-            >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+            <div className="company-avatar" style={{ background: bgGradient }} title={company}>
               {initials}
             </div>
             <div>
@@ -386,22 +374,28 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                 style={{
                   fontWeight: 700,
                   fontSize: 14,
-                  color: '#0f172a',
+                  color: 'var(--text-primary)',
                   lineHeight: 1.3,
                   display: 'inline-block',
                 }}
               >
                 {company}
               </a>
-              <div style={{ marginTop: 3, display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+              <div
+                style={{
+                  marginTop: 4,
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: 6,
+                  flexWrap: 'wrap',
+                }}
+              >
                 <Tag
                   style={{
                     fontSize: 11,
                     padding: '0 6px',
                     borderRadius: 4,
-                    background: '#f1f5f9',
-                    border: '1px solid #e2e8f0',
-                    color: '#475569',
+                    margin: 0,
                   }}
                 >
                   {record.job?.location || record.location || 'Ahmedabad'}
@@ -409,7 +403,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                 {record.remote && (
                   <Tag
                     color="purple"
-                    style={{ fontSize: 11, padding: '0 6px', borderRadius: 4 }}
+                    style={{ fontSize: 11, padding: '0 6px', borderRadius: 4, margin: 0 }}
                   >
                     Remote
                   </Tag>
@@ -419,7 +413,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                     <Tag
                       color="warning"
                       icon={<WarningOutlined />}
-                      style={{ fontSize: 11, padding: '0 6px', borderRadius: 4 }}
+                      style={{ fontSize: 11, padding: '0 6px', borderRadius: 4, margin: 0 }}
                     >
                       Duplicate
                     </Tag>
@@ -439,9 +433,20 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         const hrName = record.contact?.hrName || record.hrName;
         return (
           <div>
-            <div style={{ fontWeight: 600, color: '#1e293b', fontSize: 13.5 }}>{role}</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4, marginTop: 2, color: '#64748b', fontSize: 12 }}>
-              <UserOutlined style={{ fontSize: 11, color: '#94a3b8' }} />
+            <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: 13.5 }}>
+              {role}
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 6,
+                marginTop: 3,
+                color: 'var(--text-muted)',
+                fontSize: 12,
+              }}
+            >
+              <UserOutlined style={{ fontSize: 11 }} />
               <span>{hrName || 'Hiring Team'}</span>
             </div>
           </div>
@@ -454,123 +459,75 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
       align: 'center',
       render: (_, record) => {
         const emailStatus = record.email?.status || '';
-        const isSent = emailStatus === 'sent' || record.status === 'EMAIL_SENT' || record.status === 'SENT';
+        const isSent =
+          emailStatus === 'sent' ||
+          record.status === 'EMAIL_SENT' ||
+          record.status === 'SENT';
         const hasEmail = Boolean(record.contact?.email || record.hrEmail);
 
         if (!hasEmail) {
-          return <span style={{ color: '#cbd5e1' }}>—</span>;
+          return <span style={{ color: 'var(--text-subtle)' }}>—</span>;
         }
 
         if (isSent) {
           return (
             <Tooltip
-              title={`Sent on ${record.email?.sentAt ? dayjs(record.email.sentAt).format('DD MMM YYYY, hh:mm A') : 'Recorded'}`}
+              title={`Sent on ${
+                record.email?.sentAt
+                  ? dayjs(record.email.sentAt).format('DD MMM YYYY, hh:mm A')
+                  : 'Recorded'
+              }`}
             >
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  padding: '3px 9px',
-                  borderRadius: 6,
-                  background: '#ecfdf5',
-                  color: '#059669',
-                  border: '1px solid #a7f3d0',
-                  fontWeight: 600,
-                  fontSize: 12,
-                }}
+              <Tag
+                color="success"
+                icon={<CheckCircleOutlined />}
+                style={{ margin: 0, fontWeight: 600, borderRadius: 6 }}
               >
-                <CheckCircleOutlined /> Sent
-              </span>
+                Sent
+              </Tag>
             </Tooltip>
           );
         }
 
         if (record.status === 'SENDING') {
           return (
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                padding: '3px 9px',
-                borderRadius: 6,
-                background: '#eff6ff',
-                color: '#2563eb',
-                border: '1px solid #bfdbfe',
-                fontWeight: 600,
-                fontSize: 12,
-              }}
-            >
-              ⏳ Sending
-            </span>
+            <Tag color="processing" style={{ margin: 0, fontWeight: 600, borderRadius: 6 }}>
+              Sending
+            </Tag>
           );
         }
 
         if (record.status === 'BOUNCED' || emailStatus === 'bounced') {
           return (
             <Tooltip
-              title={`Delivery Failed: ${record.contactVerification?.reason || record.lastError || '550 5.1.1 User does not exist'}`}
+              title={`Delivery Failed: ${
+                record.contactVerification?.reason ||
+                record.lastError ||
+                '550 5.1.1 User does not exist'
+              }`}
             >
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  padding: '3px 9px',
-                  borderRadius: 6,
-                  background: '#fef2f2',
-                  color: '#dc2626',
-                  border: '1px solid #fecaca',
-                  fontWeight: 600,
-                  fontSize: 12,
-                }}
+              <Tag
+                color="error"
+                icon={<CloseCircleOutlined />}
+                style={{ margin: 0, fontWeight: 600, borderRadius: 6 }}
               >
-                <CloseCircleOutlined /> Bounced
-              </span>
+                Bounced
+              </Tag>
             </Tooltip>
           );
         }
 
         if (emailStatus === 'failed' || record.status === 'FAILED') {
           return (
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                padding: '3px 9px',
-                borderRadius: 6,
-                background: '#fef2f2',
-                color: '#dc2626',
-                border: '1px solid #fecaca',
-                fontWeight: 600,
-                fontSize: 12,
-              }}
-            >
-              ❌ Failed
-            </span>
+            <Tag color="error" style={{ margin: 0, fontWeight: 600, borderRadius: 6 }}>
+              Failed
+            </Tag>
           );
         }
 
         return (
           <Tooltip title={`Ready to dispatch to ${record.contact?.email || record.hrEmail}`}>
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                padding: '3px 9px',
-                borderRadius: 6,
-                background: '#f8fafc',
-                color: '#475569',
-                border: '1px solid #e2e8f0',
-                fontWeight: 600,
-                fontSize: 12,
-              }}
-            >
-              ⏳ Ready
-            </span>
+            <Tag style={{ margin: 0, fontWeight: 600, borderRadius: 6 }}>Ready</Tag>
           </Tooltip>
         );
       },
@@ -586,77 +543,59 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         const phone = record.contact?.phone || record.whatsapp?.phone || '';
 
         if (!phone) {
-          return <span style={{ color: '#cbd5e1' }}>—</span>;
+          return <span style={{ color: 'var(--text-subtle)' }}>—</span>;
         }
 
         if (isSent) {
           return (
-            <Tooltip title={`Sent manually on ${record.whatsapp?.sentAt ? dayjs(record.whatsapp.sentAt).format('DD MMM, hh:mm A') : 'Recorded'}`}>
-              <span
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: 5,
-                  padding: '3px 9px',
-                  borderRadius: 6,
-                  background: '#f0fdf4',
-                  color: '#15803d',
-                  border: '1px solid #bbf7d0',
-                  fontWeight: 600,
-                  fontSize: 12,
-                }}
+            <Tooltip
+              title={`Sent manually on ${
+                record.whatsapp?.sentAt
+                  ? dayjs(record.whatsapp.sentAt).format('DD MMM, hh:mm A')
+                  : 'Recorded'
+              }`}
+            >
+              <Tag
+                color="success"
+                icon={<CheckCircleOutlined />}
+                style={{ margin: 0, fontWeight: 600, borderRadius: 6 }}
               >
-                <CheckCircleOutlined /> Sent
-              </span>
+                Sent
+              </Tag>
             </Tooltip>
           );
         }
 
         if (isCopied) {
           return (
-            <span
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                padding: '3px 9px',
-                borderRadius: 6,
-                background: '#fffbeb',
-                color: '#b45309',
-                border: '1px solid #fef3c7',
-                fontWeight: 600,
-                fontSize: 12,
-              }}
+            <Tag
+              color="warning"
+              icon={<ClockCircleOutlined />}
+              style={{ margin: 0, fontWeight: 600, borderRadius: 6 }}
             >
-              <ClockCircleOutlined /> Copied
-            </span>
+              Copied
+            </Tag>
           );
         }
 
         return (
           <Tooltip title={`Click to message ${phone}`}>
-            <span
+            <Tag
+              color="success"
+              icon={<WhatsAppOutlined />}
               onClick={() => {
                 setActiveJob(record);
                 setWhatsAppModalVisible(true);
               }}
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 5,
-                padding: '3px 9px',
-                borderRadius: 6,
-                background: '#ecfdf5',
-                color: '#047857',
-                border: '1px solid #a7f3d0',
+                margin: 0,
                 fontWeight: 600,
-                fontSize: 12,
+                borderRadius: 6,
                 cursor: 'pointer',
-                transition: 'all 0.15s ease',
               }}
             >
-              <WhatsAppOutlined /> Ready
-            </span>
+              Ready
+            </Tag>
           </Tooltip>
         );
       },
@@ -670,13 +609,13 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         const isBounced = status === 'BOUNCED';
         const isNoReq = status === 'NO_REQUIREMENT' || status === 'NO_FOLLOW_UP';
 
-        let label = status.replace(/_/g, ' ');
-        if (isBounced) label = '⛔ BOUNCED';
-        else if (isNoReq) label = '🚫 NO OPENING';
-        else if (status === 'FOLLOW_UP_1_DUE') label = '🔔 FOLLOW-UP 1 DUE';
-        else if (status === 'FOLLOW_UP_1_SENT') label = '✉️ FOLLOW-UP 1 SENT';
-        else if (status === 'FOLLOW_UP_2_DUE') label = '🔔 FOLLOW-UP 2 DUE';
-        else if (status === 'FOLLOW_UP_2_SENT') label = '✉️ FOLLOW-UP 2 SENT';
+        let label = (status || 'NEW').replace(/_/g, ' ');
+        if (isBounced) label = 'BOUNCED';
+        else if (isNoReq) label = 'NO OPENING';
+        else if (status === 'FOLLOW_UP_1_DUE') label = 'FOLLOW-UP 1 DUE';
+        else if (status === 'FOLLOW_UP_1_SENT') label = 'FOLLOW-UP 1 SENT';
+        else if (status === 'FOLLOW_UP_2_DUE') label = 'FOLLOW-UP 2 DUE';
+        else if (status === 'FOLLOW_UP_2_SENT') label = 'FOLLOW-UP 2 SENT';
 
         return (
           <Tag
@@ -686,7 +625,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
               borderRadius: 6,
               fontSize: 11.5,
               padding: '2px 8px',
-              border: isBounced ? '1px solid #f87171' : isNoReq ? '1px solid #cbd5e1' : undefined,
+              margin: 0,
             }}
           >
             {label}
@@ -708,16 +647,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         if (record.status === 'BOUNCED') {
           return (
             <Tooltip title="Follow-up disabled: recipient email bounced/invalid">
-              <Tag
-                style={{
-                  color: '#991b1b',
-                  background: '#fef2f2',
-                  border: '1px solid #fecaca',
-                  borderRadius: 6,
-                  fontSize: 11,
-                  fontWeight: 600,
-                }}
-              >
+              <Tag color="error" style={{ margin: 0, borderRadius: 6 }}>
                 Disabled (Bounced)
               </Tag>
             </Tooltip>
@@ -726,54 +656,29 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
 
         if (isSuppressed) {
           return (
-            <Tooltip title="Follow-up permanently stopped (HR replied no opening/requirement or closed)">
-              <Tag
-                style={{
-                  borderRadius: 6,
-                  color: '#64748b',
-                  background: '#f8fafc',
-                  border: '1px solid #e2e8f0',
-                  fontSize: 11,
-                  fontWeight: 600,
-                }}
-              >
-                🚫 Suppressed
-              </Tag>
+            <Tooltip title="Follow-up permanently stopped">
+              <Tag style={{ margin: 0, borderRadius: 6 }}>Suppressed</Tag>
             </Tooltip>
           );
         }
 
         if (record.jobType === 'general_inquiry' && !nextDate) {
-          return (
-            <Tooltip title="General inquiry: follow-up suppressed unless an active requirement is confirmed">
-              <Tag
-                style={{
-                  borderRadius: 6,
-                  color: '#64748b',
-                  background: '#f8fafc',
-                  border: '1px solid #e2e8f0',
-                  fontSize: 11,
-                }}
-              >
-                General Inquiry
-              </Tag>
-            </Tooltip>
-          );
+          return <Tag style={{ margin: 0, borderRadius: 6 }}>General Inquiry</Tag>;
         }
 
         if (!nextDate) {
           return (
-            <Tooltip title="Click to schedule follow-up">
-              <a
-                onClick={() => {
-                  setActiveJob(record);
-                  setFollowUpModalVisible(true);
-                }}
-                style={{ color: '#94a3b8', fontSize: 12 }}
-              >
-                + Schedule
-              </a>
-            </Tooltip>
+            <Button
+              size="small"
+              type="text"
+              onClick={() => {
+                setActiveJob(record);
+                setFollowUpModalVisible(true);
+              }}
+              style={{ color: 'var(--brand-text)', fontSize: 12, padding: '0 8px', height: 28 }}
+            >
+              + Schedule
+            </Button>
           );
         }
 
@@ -784,11 +689,11 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
 
         if (isOverdue) {
           return (
-            <Tooltip title={`Was due on ${due.format('DD MMM YYYY')}. Click to manage/send.`}>
+            <Tooltip title={`Was due on ${due.format('DD MMM YYYY')}. Click to manage.`}>
               <Tag
                 color="error"
                 icon={<BellOutlined />}
-                style={{ fontWeight: 600, borderRadius: 6, fontSize: 11.5, cursor: 'pointer' }}
+                style={{ fontWeight: 600, borderRadius: 6, cursor: 'pointer', margin: 0 }}
                 onClick={() => {
                   setActiveJob(record);
                   setFollowUpModalVisible(true);
@@ -802,11 +707,11 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
 
         if (isToday) {
           return (
-            <Tooltip title="Follow-up is due today! Click to manage/send.">
+            <Tooltip title="Follow-up is due today! Click to manage.">
               <Tag
                 color="warning"
                 icon={<BellOutlined />}
-                style={{ fontWeight: 600, borderRadius: 6, fontSize: 11.5, cursor: 'pointer' }}
+                style={{ fontWeight: 600, borderRadius: 6, cursor: 'pointer', margin: 0 }}
                 onClick={() => {
                   setActiveJob(record);
                   setFollowUpModalVisible(true);
@@ -819,11 +724,11 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         }
 
         return (
-          <Tooltip title={`Scheduled for ${due.format('DD MMM YYYY')}. Click to manage/send.`}>
+          <Tooltip title={`Scheduled for ${due.format('DD MMM YYYY')}. Click to manage.`}>
             <Tag
               color="processing"
               icon={<CalendarOutlined />}
-              style={{ fontWeight: 600, borderRadius: 6, fontSize: 11.5, cursor: 'pointer' }}
+              style={{ fontWeight: 600, borderRadius: 6, cursor: 'pointer', margin: 0 }}
               onClick={() => {
                 setActiveJob(record);
                 setFollowUpModalVisible(true);
@@ -839,7 +744,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
       title: 'Actions',
       key: 'actions',
       fixed: 'right',
-      width: 190,
+      width: 220,
       align: 'right',
       render: (_, record) => {
         const phone = record.contact?.phone || record.whatsapp?.phone || '';
@@ -870,9 +775,6 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                   setActiveJob(record);
                   setFollowUpModalVisible(true);
                 }}
-                style={{
-                  color: record.tracking?.nextFollowUpAt ? '#d97706' : '#475569',
-                }}
                 className="row-action-icon"
                 aria-label="Manage follow-up"
               />
@@ -883,9 +785,6 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                 size="small"
                 type="text"
                 icon={<WhatsAppOutlined />}
-                style={{
-                  color: phone ? '#15803d' : '#94a3b8',
-                }}
                 disabled={!phone}
                 onClick={() => {
                   setActiveJob(record);
@@ -904,7 +803,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                   icon={<LinkedinOutlined />}
                   href={linkedin.startsWith('http') ? linkedin : `https://${linkedin}`}
                   target="_blank"
-                  className="row-action-icon linkedin"
+                  className="row-action-icon"
                   aria-label="LinkedIn profile"
                 />
               </Tooltip>
@@ -917,7 +816,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                   type="text"
                   icon={<PhoneOutlined />}
                   href={`tel:${phone}`}
-                  className="row-action-icon phone"
+                  className="row-action-icon"
                   aria-label="Call contact"
                 />
               </Tooltip>
@@ -949,7 +848,9 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
                     Modal.confirm({
                       title: `Mark ${record.company} as Bounced?`,
                       icon: <CloseCircleOutlined style={{ color: '#ef4444' }} />,
-                      content: `This will mark "${record.contact?.email || record.hrEmail}" as an invalid/bounced email address (550 User does not exist) and block further automated sends.`,
+                      content: `This will mark "${
+                        record.contact?.email || record.hrEmail
+                      }" as an invalid/bounced email address and block further automated sends.`,
                       okText: 'Mark Bounced',
                       okType: 'danger',
                       onOk: async () => {
@@ -972,257 +873,263 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
     },
   ];
 
-  return (
-    <div>
-      {/* Sleek SaaS Header */}
-      <div className="crm-header-card dashboard-welcome">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 16 }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <div>
-              <span className="eyebrow">YOUR OUTREACH, AT A GLANCE</span>
-              <h1 className="crm-title">{greeting}, Jeny</h1>
-              </div>
-              <span
-                style={{
-                  background: '#f1f5f9',
-                  border: '1px solid #cbd5e1',
-                  color: '#475569',
-                  padding: '2px 8px',
-                  borderRadius: 6,
-                  fontSize: 12,
-                  fontWeight: 700,
-                }}
-              >
-                {totalJobs} active prospects
-              </span>
-            </div>
-            <p className="crm-subtitle">
-              Keep your applications moving. Review prospects, follow up, and track every conversation.
-            </p>
-          </div>
+  const filterPills = [
+    { key: 'all', label: `All (${stats.total || totalJobs})` },
+    { key: 'followups_due', label: `Follow-ups (${followupsCount})` },
+    { key: 'applications_sent', label: `Sent (${stats.applicationsSent || 0})` },
+    { key: 'replies', label: `Replies (${stats.replies || 0})` },
+    { key: 'interviews', label: `Interviews (${stats.interviews || 0})` },
+    { key: 'whatsapp_pending', label: `WhatsApp (${stats.whatsappPending || 0})` },
+    { key: 'emails_pending', label: `Emails Ready (${stats.emailsPending || 0})` },
+    { key: 'no_requirement', label: `No Opening (${stats.noRequirement || 0})` },
+    { key: 'bounced', label: `Bounced (${stats.bounced || 0})` },
+  ];
 
-          <Space wrap size={8} className="dashboard-primary-actions">
+  return (
+    <PageContainer>
+      {/* 1. Standard Page Header */}
+      <PageHeader
+        eyebrow="JOBS WORKSPACE"
+        title="Jobs Pipeline"
+        badge={`${totalJobs} Records`}
+        subtitle="Manage opportunities, applications, follow-up sequences, and recruiter communication."
+        actions={
+          <>
             <Button
-              type="primary"
-              icon={<PlusOutlined />}
-              onClick={() => setAddCompanyModalVisible(true)}
-              style={{
-                fontWeight: 700,
-                background: '#0f766e',
-                borderColor: '#0f766e',
-                boxShadow: '0 2px 6px rgba(15, 118, 110, 0.22)',
-              }}
+              icon={<SyncOutlined spin={checkingReplies} />}
+              onClick={handleCheckReplies}
+              disabled={checkingReplies}
             >
-              Add Company
+              Check Replies
             </Button>
+
             <Dropdown
               trigger={['click']}
               menu={{
                 items: [
-                  { key: 'import', icon: <UploadOutlined />, label: 'Import jobs' },
-                  { key: 'review', icon: <AuditOutlined />, label: `Review jobs${stats.review ? ` (${stats.review})` : ''}` },
+                  { key: 'import', icon: <UploadOutlined />, label: 'Import jobs (JSON)' },
+                  {
+                    key: 'review',
+                    icon: <AuditOutlined />,
+                    label: `Review staging (${stats.review || 0})`,
+                  },
                   { type: 'divider' },
-                  { key: 'replies', icon: <SyncOutlined />, label: 'Check replies (IMAP)', disabled: checkingReplies },
-                  { key: 'followups', icon: <BellOutlined />, label: 'Queue all follow-ups', disabled: queueFollowUpsLoading },
-                  { key: 'duplicates', icon: <DeleteOutlined />, label: `Clean up duplicates${duplicateCount ? ` (${duplicateCount})` : ''}`, danger: true, disabled: cleaningDuplicates },
+                  {
+                    key: 'followups',
+                    icon: <BellOutlined />,
+                    label: 'Queue all due follow-ups',
+                    disabled: queueFollowUpsLoading,
+                  },
+                  {
+                    key: 'test',
+                    icon: <MailOutlined />,
+                    label: 'Send safe test email',
+                  },
+                  {
+                    key: 'duplicates',
+                    icon: <DeleteOutlined />,
+                    label: `Clean up duplicates${duplicateCount ? ` (${duplicateCount})` : ''}`,
+                    danger: true,
+                    disabled: cleaningDuplicates,
+                  },
                 ],
                 onClick: ({ key }) => {
                   if (key === 'import') onNavigate('import');
                   if (key === 'review') onNavigate('review');
-                  if (key === 'replies') handleCheckReplies();
                   if (key === 'followups') handleQueueAllFollowUps();
+                  if (key === 'test') onTriggerTestModal();
                   if (key === 'duplicates') handleCleanupDuplicates();
                 },
               }}
             >
-              <Button icon={<MoreOutlined />} className="dashboard-more-button">More actions</Button>
+              <Button icon={<MoreOutlined />}>More Actions</Button>
             </Dropdown>
-          </Space>
-        </div>
-      </div>
+
+            <Button
+              type="primary"
+              icon={<PlusOutlined />}
+              onClick={() => setAddCompanyModalVisible(true)}
+            >
+              Add Opportunity
+            </Button>
+          </>
+        }
+      />
 
       {stats.dryRun && (
         <Alert
           type="warning"
           showIcon
           icon={<WarningOutlined />}
-          message="DRY RUN Active"
-          description="Emails sent via Queue or Direct Send will be logged in full detail but will NOT be dispatched to external SMTP servers. Toggle anytime in Settings."
-          style={{ marginBottom: 18, borderRadius: 10, border: '1px solid #fef3c7' }}
+          message="Dry Run Simulation Active"
+          description="Outreach emails sent via Queue or Direct Send are simulated and logged without live SMTP transmission. Toggle live mode in Settings."
+          style={{ borderRadius: 'var(--radius-md)' }}
         />
       )}
 
-      {/* Queue & Daily Send Status Mini Bar */}
-      <div className="queue-status-bar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <span
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: 6,
-              padding: '4px 10px',
-              borderRadius: 6,
-              background: isRunning ? '#ecfdf5' : '#fffbeb',
-              border: isRunning ? '1px solid #a7f3d0' : '1px solid #fef3c7',
-              color: isRunning ? '#047857' : '#b45309',
-              fontWeight: 700,
-              fontSize: 12,
-            }}
-          >
-            <span
-              style={{
-                width: 7,
-                height: 7,
-                borderRadius: '50%',
-                background: isRunning ? '#10b981' : '#f59e0b',
-                display: 'inline-block',
+      {/* 2. KPI Summary Row */}
+      <KpiGrid>
+        <KpiCard
+          label="All Jobs"
+          value={stats.total || totalJobs}
+          meta="Active pipeline records"
+          active={quickFilter === 'all'}
+          onClick={() => handleQuickFilterClick('all')}
+          tone="brand"
+        />
+        <KpiCard
+          label="Follow-ups"
+          value={followupsCount}
+          meta="Require attention"
+          active={quickFilter === 'followups_due'}
+          onClick={() => handleQuickFilterClick('followups_due')}
+          tone="warning"
+        />
+        <KpiCard
+          label="Sent Outreach"
+          value={stats.applicationsSent || 0}
+          meta={`Today: ${stats.sentToday || 0} / ${stats.dailyLimit || 50}`}
+          active={quickFilter === 'applications_sent'}
+          onClick={() => handleQuickFilterClick('applications_sent')}
+          tone="success"
+        />
+        <KpiCard
+          label="Interviews & Replies"
+          value={(stats.interviews || 0) + (stats.replies || 0)}
+          meta={`${stats.interviews || 0} interviews · ${stats.replies || 0} replies`}
+          active={quickFilter === 'interviews' || quickFilter === 'replies'}
+          onClick={() => handleQuickFilterClick('replies')}
+          tone="info"
+        />
+      </KpiGrid>
+
+      {/* 3. Separated Filter & Search Toolbar */}
+      <FilterToolbar
+        left={
+          <>
+            <Input
+              placeholder="Search company, role, HR name or email..."
+              prefix={<SearchOutlined style={{ color: 'var(--text-subtle)' }} />}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              onPressEnter={() => {
+                setPage(1);
+                fetchJobs();
               }}
-              className={isRunning ? 'pulse-active' : ''}
+              style={{ width: 300 }}
+              allowClear
             />
-            Queue: {stats.queueState || 'IDLE'}
-          </span>
-          <Text style={{ fontSize: 13, color: '#475569' }}>
-            Approved: <strong>{stats.approved || 0}</strong> &nbsp;|&nbsp; Queued: <strong>{stats.queued || 0}</strong>
-          </Text>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: 16, minWidth: 260 }}>
-          <div style={{ flex: 1 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 12, marginBottom: 2 }}>
-              <span style={{ color: '#64748b' }}>Daily Send Limit</span>
-              <span style={{ fontWeight: 700, color: '#1e293b' }}>
-                {sentToday} / {dailyLimit} ({dailyLimit - sentToday} left)
-              </span>
-            </div>
-            <Progress
-              percent={progressPercent}
-              showInfo={false}
-              size="small"
-              strokeColor={{
-                '0%': '#2563eb',
-                '100%': progressPercent >= 100 ? '#ef4444' : '#10b981',
+            <Select
+              value={statusFilter}
+              onChange={(val) => {
+                setStatusFilter(val);
+                setPage(1);
               }}
-            />
-          </div>
-
-          <Button
-            size="small"
-            onClick={() => onTriggerTestModal()}
-            style={{ fontWeight: 600, fontSize: 12, borderRadius: 6 }}
-          >
-            Safe Test Email
-          </Button>
-        </div>
-      </div>
-
-      {/* Main CRM Pipeline Card */}
-      <Card
-        style={{
-          borderRadius: 14,
-          border: '1px solid #e2e8f0',
-          boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
-        }}
-        title={
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <span style={{ fontWeight: 800, fontSize: 16, color: '#0f172a' }}>Prospect Pipeline</span>
-            <span
-              style={{
-                background: '#eff6ff',
-                color: '#2563eb',
-                fontSize: 12,
-                fontWeight: 700,
-                padding: '2px 8px',
-                borderRadius: 6,
-                border: '1px solid #bfdbfe',
+              style={{ width: 200 }}
+            >
+              <Option value="ALL">All Statuses</Option>
+              <Option value="NEW">NEW</Option>
+              <Option value="RESEARCHED">RESEARCHED</Option>
+              <Option value="READY_TO_CONTACT">READY_TO_CONTACT</Option>
+              <Option value="EMAIL_SENT">EMAIL_SENT</Option>
+              <Option value="SENT">SENT</Option>
+              <Option value="FOLLOW_UP_1_DUE">FOLLOW_UP_1_DUE</Option>
+              <Option value="FOLLOW_UP_1_SENT">FOLLOW_UP_1_SENT</Option>
+              <Option value="FOLLOW_UP_2_DUE">FOLLOW_UP_2_DUE</Option>
+              <Option value="FOLLOW_UP_2_SENT">FOLLOW_UP_2_SENT</Option>
+              <Option value="FOLLOW_UP">FOLLOW_UP</Option>
+              <Option value="NO_REQUIREMENT">NO REQUIREMENT</Option>
+              <Option value="WHATSAPP_PENDING">WHATSAPP_PENDING</Option>
+              <Option value="WHATSAPP_SENT">WHATSAPP_SENT</Option>
+              <Option value="LINKEDIN_CONTACTED">LINKEDIN_CONTACTED</Option>
+              <Option value="REPLIED">REPLIED</Option>
+              <Option value="INTERVIEW">INTERVIEW</Option>
+              <Option value="BOUNCED">BOUNCED / INVALID</Option>
+              <Option value="CLOSED">CLOSED</Option>
+            </Select>
+            <Button
+              type="primary"
+              ghost
+              onClick={() => {
+                setPage(1);
+                fetchJobs();
               }}
             >
-              {totalJobs} total
-            </span>
-          </div>
+              Search
+            </Button>
+          </>
         }
-        extra={
-          <Space wrap size={8}>
-                <Input
-                  placeholder="Search company, role, HR..."
-                  prefix={<SearchOutlined style={{ color: '#94a3b8' }} />}
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  onPressEnter={() => { setPage(1); fetchJobs(); }}
-                  style={{ width: 230 }}
-                  allowClear
-                />
-                <Select
-                  value={statusFilter}
-                  onChange={(val) => { setStatusFilter(val); setPage(1); }}
-                  style={{ width: 195 }}
-                >
-                  <Option value="ALL">All Statuses</Option>
-                  <Option value="NEW">NEW</Option>
-                  <Option value="RESEARCHED">RESEARCHED</Option>
-                  <Option value="READY_TO_CONTACT">READY_TO_CONTACT</Option>
-                  <Option value="EMAIL_SENT">EMAIL_SENT</Option>
-                  <Option value="SENT">SENT</Option>
-                  <Option value="FOLLOW_UP_1_DUE">FOLLOW_UP_1_DUE</Option>
-                  <Option value="FOLLOW_UP_1_SENT">FOLLOW_UP_1_SENT</Option>
-                  <Option value="FOLLOW_UP_2_DUE">FOLLOW_UP_2_DUE</Option>
-                  <Option value="FOLLOW_UP_2_SENT">FOLLOW_UP_2_SENT</Option>
-                  <Option value="FOLLOW_UP">FOLLOW_UP</Option>
-                  <Option value="NO_REQUIREMENT">🚫 NO REQUIREMENT</Option>
-                  <Option value="WHATSAPP_PENDING">WHATSAPP_PENDING</Option>
-                  <Option value="WHATSAPP_SENT">WHATSAPP_SENT</Option>
-                  <Option value="LINKEDIN_CONTACTED">LINKEDIN_CONTACTED</Option>
-                  <Option value="REPLIED">REPLIED</Option>
-                  <Option value="INTERVIEW">INTERVIEW</Option>
-                  <Option value="BOUNCED">⛔ BOUNCED / INVALID</Option>
-                  <Option value="CLOSED">CLOSED</Option>
-                </Select>
-                <Button icon={<ReloadOutlined />} onClick={refreshAll} style={{ fontWeight: 600 }}>
-                  Refresh
-                </Button>
-          </Space>
-        }
-      >
-        {/* ── Table View ── */}
-            {/* Quick Filter Pill Tabs */}
-            <div style={{ marginBottom: 16, overflowX: 'auto', whiteSpace: 'nowrap', paddingBottom: 4 }}>
-              <Radio.Group
-                value={quickFilter}
-                onChange={(e) => handleQuickFilterClick(e.target.value)}
-                buttonStyle="solid"
-              >
-                <Radio.Button value="all">All ({totalJobs})</Radio.Button>
-                <Radio.Button value="followups_due">
-                  🔔 Follow-ups ({stats.followupsScheduled || stats.followupsDue || 0})
-                </Radio.Button>
-                <Radio.Button value="applications_sent">🟢 Sent ({stats.applicationsSent || 0})</Radio.Button>
-                <Radio.Button value="replies">💬 Replies ({stats.replies || 0})</Radio.Button>
-                <Radio.Button value="interviews">🎯 Interviews ({stats.interviews || 0})</Radio.Button>
-                <Radio.Button value="no_requirement">🚫 No Requirement ({stats.noRequirement || 0})</Radio.Button>
-                <Radio.Button value="bounced">⛔ Bounced ({stats.bounced || 0})</Radio.Button>
-                <Radio.Button value="whatsapp_pending">🟡 WhatsApp ({stats.whatsappPending || 0})</Radio.Button>
-                <Radio.Button value="emails_pending">🔵 Emails ({stats.emailsPending || 0})</Radio.Button>
-              </Radio.Group>
-            </div>
-
-            <CustomTable
-              dataSource={jobs}
-              columns={columns}
-              rowKey="_id"
-              loading={jobsLoading}
-              pagination={{
-                current: page,
-                pageSize,
-                total: totalJobs,
-                showSizeChanger: true,
-                onChange: (p, ps) => {
-                  setPage(p);
-                  setPageSize(ps);
-                },
-              }}
-              size="middle"
+        right={
+          <>
+            <Segmented
+              value={viewMode}
+              onChange={setViewMode}
+              options={[
+                { label: 'Table', value: 'table', icon: <TableOutlined /> },
+                { label: 'Board', value: 'kanban', icon: <AppstoreOutlined /> },
+                { label: 'Calendar', value: 'calendar', icon: <CalendarOutlined /> },
+              ]}
             />
-      </Card>
+            <Button icon={<ReloadOutlined />} onClick={refreshAll}>
+              Refresh
+            </Button>
+          </>
+        }
+        pills={filterPills.map((pill) => (
+          <button
+            key={pill.key}
+            className={`jenyos-filter-pill ${quickFilter === pill.key ? 'active' : ''}`}
+            onClick={() => handleQuickFilterClick(pill.key)}
+          >
+            {pill.label}
+          </button>
+        ))}
+      />
+
+      {/* 4. Main Content (Table / Kanban / Calendar) */}
+      {viewMode === 'table' && (
+        <CustomTable
+          dataSource={jobs}
+          columns={columns}
+          rowKey="_id"
+          loading={jobsLoading}
+          pagination={{
+            current: page,
+            pageSize,
+            total: totalJobs,
+            showSizeChanger: true,
+            onChange: (p, ps) => {
+              setPage(p);
+              setPageSize(ps);
+            },
+          }}
+        />
+      )}
+
+      {viewMode === 'kanban' && (
+        <KanbanView
+          jobs={jobs}
+          loading={jobsLoading}
+          onCardClick={(job) => {
+            setActiveJob(job);
+            setDetailModalVisible(true);
+          }}
+          onFollowUpClick={(job) => {
+            setActiveJob(job);
+            setFollowUpModalVisible(true);
+          }}
+        />
+      )}
+
+      {viewMode === 'calendar' && (
+        <CalendarView
+          jobs={jobs}
+          onJobClick={(job) => {
+            setActiveJob(job);
+            setDetailModalVisible(true);
+          }}
+        />
+      )}
 
       {/* Modals */}
       <WhatsAppModal
@@ -1289,7 +1196,7 @@ export function Dashboard({ onNavigate, onTriggerTestModal }) {
         onClose={() => setEditModalVisible(false)}
         onSaved={refreshAll}
       />
-    </div>
+    </PageContainer>
   );
 }
 

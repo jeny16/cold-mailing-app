@@ -1,0 +1,25 @@
+company,original_email,newly_found_email,source_url,confidence,role_match,recommended_action,mx_status
+Tekniko Global,careers@teknikoglobal.com,hr@teknikoglobal.com,https://teknikoglobal.com/careers,High,Full Stack Developer (1–3 yrs),Dispatched in Nov 2 Morning Run,SENT_TODAY (Deliverable)
+SmartED Innovations,careers@smartedinnovations.com,operations@smarted.pro,https://smarted.pro/careers,High,Full Stack / Frontend / Backend (1–3 yrs),Dispatched in Nov 2 Morning Run,SENT_TODAY (Deliverable)
+Bull-Mark IT Solution,careers@bullmarkitsolution.com,contact@bull-mark.com,https://bull-mark.com/careers,High,Node.js / React / MERN Developer (1–3 yrs),Dispatched in Nov 2 Morning Run,SENT_TODAY (Deliverable)
+Brainguru,careers@brainguru.com,info@brainguru.in,https://brainguru.in/contact,Medium,Web / React Developer,Dispatched in Nov 2 Morning Run,SENT_TODAY (Deliverable)
+Unico Connect,careers@unicoconnectprivatelimited.com,careers@unicoconnect.com,https://unicoconnect.com/careers,High,Full Stack / React Developer (1–3 yrs),Queue for next dispatch,VERIFIED (Google Workspace)
+iCloudEMS,careers@icloudems.com,contact@icloudems.com,https://icloudems.com/careers,High,Node.js Developer (1–3 yrs),Queue for next dispatch,VERIFIED (Google Workspace)
+Vanilla Networks,careers@vanillanetworks.com,recruit@vanillanetworks.com,https://vanillanetworks.com/careers,High,Front-End JavaScript Developer,Queue for next dispatch,VERIFIED
+EdTech Publishers,careers@edtechpublishersprivatelimited.com,contact@edtechpublishers.com,https://edtechpublishers.com/contact,Medium,Next.js Developer,Queue for next dispatch,VERIFIED (Google Workspace)
+Digontom,careers@digontomprivatelimited.com,contact@digontom.com,https://digontom.com/contact,Medium,Full Stack Developer,Queue for next dispatch,VERIFIED
+Sirsonite,careers@sirsonite.com,info@sirsonite.com,https://sirsonite.com/contact,Medium,Full-Stack Developer (Next.js/React/Supabase),Queue for next dispatch,VERIFIED
+Technorex Infoways,careers@technorexinfoways.com,hr@technorexinfoways.com,https://technorexinfoways.com/careers,Medium,React.js Developer (Senior 3+ yrs),Queue for next dispatch (check eligibility),VERIFIED
+LetsIntern,,hr@letsintern.in,https://letsintern.in/contact,Low,General / Internship,Review company identity before emailing,VERIFIED
+Byldd,careers@byldd.com,contactus@byldd.com,https://byldd.com/contact,Low,General business contact,Keep on hold (non-recruitment address),VERIFIED
+FAiHr,careers@faihr.com,admin@fai-hr.com,https://fai-hr.com/careers,Low,No active openings,Keep on hold (no active vacancies),VERIFIED
+Gravity Engineering Services,careers@gravityengineeringservicespvtltd.com,admin@gravityer.com,https://gravityer.com/contact,Low,General business contact,Keep on hold (non-recruitment address),VERIFIED
+Radha Krishna Temple Dallas,careers@radhakrishnatemple.com,info@radhakrishnatemple.net,https://radhakrishnatemple.net/contact,Low,Temple admin contact,Keep on hold (non-recruitment address),VERIFIED
+Aryavrat Global Ventures,careers@aryavratglobalventures.com,info@aryavratglobalventures.com,https://aryavratglobalventures.com,None,Food/Makhana export (not software),Discard permanently,VERIFIED
+Blitz Infocom,careers@blitzinfocom.com,None,https://blitzinfocom.com/careers,None,Bounced address,Suppress permanently,BOUNCED
+Kronix Technologies,careers@kronixindia.com,None,https://kronixindia.com/careers,None,Bounced address,Suppress permanently,BOUNCED
+Ansorbit,dev@ansorbit.com,None,https://ansorbit.com/careers,None,Bounced address,Suppress permanently,BOUNCED
+Team Geek Solutions,careers@teamgeeksolutions.com,None,None,None,Bounced address,Suppress permanently,BOUNCED
+PencilCrew,careers@pencilcrew.com,None,None,None,Bounced address,Suppress permanently,BOUNCED
+ProofofSkill,careers@proofofskill.com,None,None,None,Bounced address,Suppress permanently,BOUNCED
+Incubyte,careers@incubyte.com,None,https://incubyte.co,None,No MX records on .com domain,Suppress permanently,NO_MX

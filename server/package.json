@@ -7,9 +7,11 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "nodemon --watch src src/app.js",
-    "test": "vitest run --fileParallelism=false"
+    "test": "vitest run --fileParallelism=false",
+    "auth:setup": "node scripts/setup-auth.js"
   },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "chokidar": "^4.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",

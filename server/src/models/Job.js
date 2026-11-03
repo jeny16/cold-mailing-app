@@ -446,6 +446,31 @@ const JobSchema = new mongoose.Schema(
       type: Number,
       default: 0,
     },
+    // External Job Provider / JobGPT fields
+    externalJobId: {
+      type: String,
+      trim: true,
+      default: '',
+      index: true,
+    },
+    sourceCompany: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    sourceUrl: {
+      type: String,
+      trim: true,
+      default: '',
+    },
+    sourcePayload: {
+      type: mongoose.Schema.Types.Mixed,
+      default: {},
+    },
+    lastSyncedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,
@@ -520,6 +545,10 @@ JobSchema.pre('save', function (next) {
 // Indexes for fast searching and CRM filtering
 JobSchema.index({ company: 1, role: 1 });
 JobSchema.index({ status: 1, importedAt: -1 });
+JobSchema.index(
+  { source: 1, externalJobId: 1 },
+  { unique: true, partialFilterExpression: { externalJobId: { $type: 'string', $gt: '' } } }
+);
 
 export const Job = mongoose.models.Job || mongoose.model('Job', JobSchema);
 export default Job;

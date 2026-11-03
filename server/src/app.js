@@ -27,6 +27,11 @@ import queueRoutes from './routes/queueRoutes.js';
 import emailRoutes from './routes/emailRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
 import importRoutes from './routes/importRoutes.js';
+import jobgptRoutes from './routes/jobgptRoutes.js';
+import pdfRoutes from './routes/pdfRoutes.js';
+import authRoutes from './routes/authRoutes.js';
+import freelanceRoutes from './routes/freelanceRoutes.js';
+import { requireAuth } from './middleware/auth.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -34,7 +39,19 @@ const __dirname = path.dirname(__filename);
 export const app = express();
 
 // Middlewares
-app.use(cors());
+// In production set CLIENT_ORIGIN (comma-separated) to lock CORS to your deployed frontend.
+const allowedOrigins = (process.env.CLIENT_ORIGIN || '').split(',').map((o) => o.trim()).filter(Boolean);
+app.disable('x-powered-by');
+app.set('trust proxy', process.env.TRUST_PROXY ? Number(process.env.TRUST_PROXY) || process.env.TRUST_PROXY : false);
+app.use(cors(allowedOrigins.length ? { origin: allowedOrigins } : undefined));
+app.use((req, res, next) => {
+  res.set({
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'no-referrer',
+  });
+  next();
+});
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
@@ -56,13 +73,20 @@ app.get('/api/health', (req, res) => {
   });
 });
 
+// Public auth endpoints (login), then everything else requires a valid session
+app.use('/api/auth', authRoutes);
+app.use('/api', requireAuth);
+
 // Mount Routes
+app.use('/api/freelance', freelanceRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/queue', queueRoutes);
 app.use('/api/emails', emailRoutes);
 app.use('/api/settings', settingsRoutes);
 app.use('/api/imports', importRoutes);
+app.use('/api/jobgpt', jobgptRoutes);
+app.use('/api/pdf', pdfRoutes);
 
 // Global Error Handler
 app.use((err, req, res, next) => {

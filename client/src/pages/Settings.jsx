@@ -31,6 +31,7 @@ import {
   CloseCircleOutlined,
   WarningOutlined,
 } from '@ant-design/icons';
+import { PageContainer, PageHeader } from '../components/ui/PageLayout';
 import { SettingsAPI, EmailsAPI } from '../services/api';
 
 const { Title, Text, Paragraph } = Typography;
@@ -238,31 +239,27 @@ export function Settings({ onTriggerTestModal }) {
   ];
 
   return (
-    <div>
-      <div className="page-header">
-        <div>
-          <Title level={3} style={{ margin: 0 }}>
-            Application Settings & Configuration
-          </Title>
-          <Text type="secondary">
-            Personal details, resume attachment, email personalization template, and safety limits.
-          </Text>
-        </div>
-
-        <Space>
-          <Button icon={<SendOutlined />} onClick={onTriggerTestModal}>
-            Send Test Email
-          </Button>
-          <Button
-            type="primary"
-            icon={<SaveOutlined />}
-            loading={saving}
-            onClick={() => form.submit()}
-          >
-            Save All Changes
-          </Button>
-        </Space>
-      </div>
+    <PageContainer>
+      <PageHeader
+        eyebrow="WORKSPACE CONFIGURATION"
+        title="Application Settings & Configuration"
+        subtitle="Personal details, resume attachment, email personalization template, and safety limits."
+        actions={
+          <>
+            <Button icon={<SendOutlined />} onClick={onTriggerTestModal}>
+              Send Test Email
+            </Button>
+            <Button
+              type="primary"
+              icon={<SaveOutlined />}
+              loading={saving}
+              onClick={() => form.submit()}
+            >
+              Save All Changes
+            </Button>
+          </>
+        }
+      />
 
       <Form form={form} layout="vertical" onFinish={handleSave}>
         <Row gutter={[24, 24]}>
@@ -630,13 +627,21 @@ export function Settings({ onTriggerTestModal }) {
             <Card
               title={
                 <Space>
-                  <InfoCircleOutlined style={{ color: '#1890ff' }} />
+                  <InfoCircleOutlined style={{ color: 'var(--brand-primary)' }} />
                   <span>Live Rendered Preview</span>
                 </Space>
               }
-              style={{ borderRadius: 12 }}
+              style={{ borderRadius: 16 }}
             >
-              <div style={{ background: '#f8fafc', padding: 12, borderRadius: 8, marginBottom: 12 }}>
+              <div
+                style={{
+                  background: 'var(--surface-subtle)',
+                  border: '1px solid var(--border)',
+                  padding: 12,
+                  borderRadius: 8,
+                  marginBottom: 12,
+                }}
+              >
                 <Text strong style={{ display: 'block' }}>
                   Subject: {previewSubject}
                 </Text>
@@ -652,7 +657,7 @@ export function Settings({ onTriggerTestModal }) {
           </Col>
         </Row>
       </Form>
-    </div>
+    </PageContainer>
   );
 }
 

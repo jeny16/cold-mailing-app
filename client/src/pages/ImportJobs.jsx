@@ -27,6 +27,7 @@ import {
   FilterOutlined,
 } from '@ant-design/icons';
 import { CustomTable } from '../components/CustomTable';
+import { PageContainer, PageHeader, SectionCard } from '../components/ui/PageLayout';
 import { ImportAPI } from '../services/api';
 
 const { Title, Text, Paragraph } = Typography;
@@ -190,17 +191,12 @@ export function ImportJobs({ onNavigateToReview }) {
   ];
 
   return (
-    <div>
-      <div className="page-header">
-        <div>
-          <Title level={3} style={{ margin: 0 }}>
-            Import AI Job Leads
-          </Title>
-          <Text type="secondary">
-            Ingest normalized JSON files produced by your AI research agents via upload, paste, or local folder watcher.
-          </Text>
-        </div>
-      </div>
+    <PageContainer>
+      <PageHeader
+        eyebrow="LEAD INGESTION"
+        title="Import AI Job Leads"
+        subtitle="Ingest normalized JSON files produced by your AI research agents via upload, paste, or local folder watcher."
+      />
 
       <Alert
         type="info"
@@ -212,10 +208,9 @@ export function ImportJobs({ onNavigateToReview }) {
             The application continuously watches <code>data/incoming/</code>. Any <code>.json</code> file added there by your AI agents will be automatically parsed, deduplicated, and moved to <code>data/processed/</code> (or <code>data/failed/</code> if malformed).
           </div>
         }
-        style={{ marginBottom: 20 }}
       />
 
-      <Card style={{ marginBottom: 24, borderRadius: 12 }}>
+      <Card style={{ borderRadius: 16 }}>
         <Tabs
           defaultActiveKey="upload"
           items={[
@@ -253,15 +248,15 @@ export function ImportJobs({ onNavigateToReview }) {
                     accept=".json,application/json"
                     customRequest={handleCustomUpload}
                     showUploadList={false}
-                    style={{ padding: '24px 0', background: '#f8fafc', borderRadius: 12 }}
+                    style={{ padding: '24px 0', background: 'var(--surface-subtle)', borderRadius: 12 }}
                   >
                     <p className="ant-upload-drag-icon">
-                      <InboxOutlined style={{ color: '#1890ff', fontSize: 48 }} />
+                      <InboxOutlined style={{ color: 'var(--brand-primary)', fontSize: 48 }} />
                     </p>
                     <p className="ant-upload-text" style={{ fontSize: 16, fontWeight: 600 }}>
                       Click or drag a .json file to this area to import
                     </p>
-                    <p className="ant-upload-hint" style={{ color: '#64748b' }}>
+                    <p className="ant-upload-hint" style={{ color: 'var(--text-muted)' }}>
                       Accepts normalized JSON with a <code>jobs</code> array. {skipDuplicates ? '(Only new records will be saved)' : '(All records including duplicates will be saved)'}
                     </p>
                   </Dragger>
@@ -330,7 +325,12 @@ export function ImportJobs({ onNavigateToReview }) {
       </Card>
 
       {/* Historical Imports */}
-      <Card title="Import History" style={{ borderRadius: 12 }}>
+      <SectionCard
+        title="Import History"
+        subtitle="Audit log of all JSON batches ingested into your CRM."
+        badge={imports.length}
+        noPadding
+      >
         <CustomTable
           dataSource={imports}
           columns={importColumns}
@@ -338,7 +338,7 @@ export function ImportJobs({ onNavigateToReview }) {
           loading={loading}
           pagination={{ pageSize: 8 }}
         />
-      </Card>
+      </SectionCard>
 
       {/* Import Summary Modal (Requirement 28) */}
       <Modal
@@ -467,7 +467,7 @@ export function ImportJobs({ onNavigateToReview }) {
           </div>
         )}
       </Modal>
-    </div>
+    </PageContainer>
   );
 }
 

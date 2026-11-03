@@ -7,6 +7,51 @@ const api = axios.create({
   },
 });
 
+// ---------- Auth (owner session token) ----------
+const TOKEN_KEY = 'jenyos-auth-token';
+export const AUTH_EXPIRED_EVENT = 'jenyos:auth-expired';
+
+export const getToken = () => localStorage.getItem(TOKEN_KEY);
+export const setToken = (t) => localStorage.setItem(TOKEN_KEY, t);
+export const clearToken = () => localStorage.removeItem(TOKEN_KEY);
+
+api.interceptors.request.use((config) => {
+  const token = getToken();
+  if (token) config.headers.Authorization = `Bearer ${token}`;
+  return config;
+});
+
+api.interceptors.response.use(
+  (res) => res,
+  (err) => {
+    const isLogin = err.config?.url?.includes('/auth/login');
+    if (err.response?.status === 401 && !isLogin) {
+      clearToken();
+      window.dispatchEvent(new Event(AUTH_EXPIRED_EVENT));
+    }
+    return Promise.reject(err);
+  }
+);
+
+export const AuthAPI = {
+  login: (email, password) => api.post('/auth/login', { email, password }).then((res) => res.data),
+  me: () => api.get('/auth/me').then((res) => res.data),
+};
+
+export const FreelanceAPI = {
+  list: () => api.get('/freelance/projects').then((res) => res.data),
+  create: (data) => api.post('/freelance/projects', data).then((res) => res.data),
+  update: (id, data) => api.patch(`/freelance/projects/${id}`, data).then((res) => res.data),
+  remove: (id) => api.delete(`/freelance/projects/${id}`).then((res) => res.data),
+  addCredential: (id, data) => api.post(`/freelance/projects/${id}/credentials`, data).then((res) => res.data),
+  updateCredential: (id, credId, data) =>
+    api.patch(`/freelance/projects/${id}/credentials/${credId}`, data).then((res) => res.data),
+  removeCredential: (id, credId) =>
+    api.delete(`/freelance/projects/${id}/credentials/${credId}`).then((res) => res.data),
+  revealCredential: (id, credId) =>
+    api.post(`/freelance/projects/${id}/credentials/${credId}/reveal`).then((res) => res.data),
+};
+
 export const StatsAPI = {
   getStats: () => api.get('/stats').then((res) => res.data),
 };
@@ -95,4 +140,36 @@ export const ImportAPI = {
   getImports: (params) => api.get('/imports', { params }).then((res) => res.data),
 };
 
+export const JobGPTAPI = {
+  getStatus: () => api.get('/jobgpt/status').then((res) => res.data),
+  getTools: () => api.get('/jobgpt/tools').then((res) => res.data),
+  getCredits: () => api.get('/jobgpt/credits').then((res) => res.data),
+  searchJobs: (data) => api.post('/jobgpt/search', data).then((res) => res.data),
+  matchJobs: (data = {}) => api.post('/jobgpt/match', data).then((res) => res.data),
+  importJobs: (jobs) => api.post('/jobgpt/import', { jobs }).then((res) => res.data),
+  discoverRecruiters: (jobId) => api.post('/jobgpt/recruiters', { jobId }).then((res) => res.data),
+  calculateResumeScore: (jobId) => api.post('/jobgpt/resume/score', { jobId }).then((res) => res.data),
+  generateResume: (jobId) => api.post('/jobgpt/resume/generate', { jobId }).then((res) => res.data),
+};
+
+export const PdfAPI = {
+  getPdfInfo: (path) => api.get('/pdf/info', { params: { path } }).then((res) => res.data),
+  editPdf: (data) => api.post('/pdf/edit', data).then((res) => res.data),
+  getDownloadUrl: (path) => `/api/pdf/download?path=${encodeURIComponent(path)}`,
+  // Authenticated download (plain links can't carry the Authorization header)
+  download: async (path) => {
+    const res = await api.get('/pdf/download', { params: { path }, responseType: 'blob' });
+    const url = URL.createObjectURL(res.data);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = String(path).split('/').pop() || 'document.pdf';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  },
+};
+
 export default api;
+
+
