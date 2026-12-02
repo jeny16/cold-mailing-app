@@ -8,7 +8,8 @@
     "start": "node src/app.js",
     "dev": "nodemon --watch src src/app.js",
     "test": "vitest run --fileParallelism=false",
-    "auth:setup": "node scripts/setup-auth.js"
+    "auth:setup": "node scripts/setup-auth.js",
+    "learning:import": "node scripts/import-learning.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

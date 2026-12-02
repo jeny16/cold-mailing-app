@@ -34,10 +34,13 @@ import {
 import { CustomTable } from '../components/CustomTable';
 import { PageContainer, PageHeader } from '../components/ui/PageLayout';
 import { QueueAPI } from '../services/api';
+import { BellOutlined, BellFilled } from '@ant-design/icons';
+import { useNotificationSettings, showBrowserNotification } from '../services/notifications';
 
 const { Title, Text } = Typography;
 
 export function EmailQueue() {
+  const notif = useNotificationSettings();
   const [queueData, setQueueData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
@@ -460,6 +463,34 @@ export function EmailQueue() {
         subtitle="Sequential outreach engine with rate-limiting delays, automatic volume protection, and pre-send DNS security."
         actions={
           <>
+            {notif.permission !== 'unsupported' && (
+              <Tooltip
+                title={
+                  notif.permission === 'denied'
+                    ? 'Notifications are blocked. Allow them in your browser site settings.'
+                    : notif.active
+                    ? 'Click to turn off browser notifications'
+                    : 'Get alerts for sent emails, replies, bounces and queue changes'
+                }
+              >
+                <Button
+                  icon={notif.active ? <BellFilled /> : <BellOutlined />}
+                  disabled={notif.permission === 'denied'}
+                  onClick={async () => {
+                    if (notif.active) return notif.disable();
+                    if ((await notif.enable()) === 'granted') {
+                      showBrowserNotification('Notifications enabled', {
+                        body: "You'll be alerted about replies, bounces and queue activity.",
+                        tag: 'jenyos-test',
+                      });
+                    }
+                  }}
+                >
+                  {notif.active ? 'Notifications on' : 'Enable notifications'}
+                </Button>
+              </Tooltip>
+            )}
+
             <Button icon={<ReloadOutlined />} onClick={() => fetchQueue(false)} loading={loading}>
               Refresh
             </Button>

@@ -26,7 +26,10 @@ import {
   UploadOutlined,
   BarChartOutlined,
   LogoutOutlined,
+  BellFilled,
 } from '@ant-design/icons';
+
+import { useNotificationSettings, showBrowserNotification } from '../services/notifications';
 
 export const WORKSPACE_GROUPS = [
   {
@@ -57,6 +60,7 @@ export const WORKSPACE_GROUPS = [
       { key: 'planner', label: 'Calendar & Planner', icon: <CalendarOutlined />, badgeKey: 'followupsBadge' },
       { key: 'documents', label: 'PDF & Documents', icon: <FilePdfOutlined /> },
       { key: 'finance', label: 'Finance & Income', icon: <DollarOutlined /> },
+      { key: 'poc-sensor', label: 'POC Sensor', icon: <ThunderboltOutlined /> },
       { key: 'settings', label: 'Settings', icon: <SettingOutlined /> },
     ],
   },
@@ -75,6 +79,7 @@ const QUICK_COMMANDS = [
   { key: 'freelance', label: 'Open Freelance Projects', icon: <ProjectOutlined />, ws: 'freelance' },
   { key: 'learning', label: 'Open Learning & Skills', icon: <ReadOutlined />, ws: 'learning' },
   { key: 'finance', label: 'Open Finance & Invoices', icon: <DollarOutlined />, ws: 'finance' },
+  { key: 'poc-sensor', label: 'Open POC Sensor Monitor', icon: <ThunderboltOutlined />, ws: 'poc-sensor' },
   { key: 'settings', label: 'Open Workspace Settings', icon: <SettingOutlined />, ws: 'settings' },
 ];
 
@@ -300,6 +305,7 @@ export function WorkspaceHeader({
   const searchInputRef = useRef(null);
 
   const isRunning = queueStatus?.state === 'RUNNING';
+  const notif = useNotificationSettings();
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -474,16 +480,56 @@ export function WorkspaceHeader({
           </button>
         </Tooltip>
 
-        <Tooltip title="Queue & Follow-up Notifications">
-          <button
-            className="header-circle-btn"
-            onClick={() => onNavigateWorkspace('jobs', 'queue')}
-            aria-label="Open dispatch queue"
-          >
-            <BellOutlined />
-            <span className={`header-notify-dot ${isRunning ? 'online' : ''}`} />
+        <Dropdown
+          trigger={['click']}
+          menu={{
+            items: [
+              notif.permission === 'unsupported'
+                ? { key: 'na', label: 'Not supported in this browser', disabled: true }
+                : notif.permission === 'denied'
+                ? {
+                    key: 'blocked',
+                    label: 'Blocked – allow notifications in browser site settings',
+                    disabled: true,
+                  }
+                : notif.active
+                ? { key: 'off', label: 'Turn off browser notifications' }
+                : { key: 'on', label: 'Enable browser notifications' },
+              {
+                key: 'test',
+                label: 'Send test notification',
+                disabled: !notif.active,
+              },
+              { type: 'divider' },
+              { key: 'queue', label: 'Open dispatch queue' },
+            ],
+            onClick: async ({ key }) => {
+              if (key === 'on') {
+                const r = await notif.enable();
+                if (r === 'granted') {
+                  showBrowserNotification('Notifications enabled', {
+                    body: "You'll be alerted about replies, bounces and queue activity.",
+                    tag: 'jenyos-test',
+                  });
+                }
+              }
+              if (key === 'off') notif.disable();
+              if (key === 'test') {
+                showBrowserNotification('JenyOS test notification', {
+                  body: 'Browser notifications are working.',
+                  tag: 'jenyos-test',
+                  onClick: () => onNavigateWorkspace('jobs', 'queue'),
+                });
+              }
+              if (key === 'queue') onNavigateWorkspace('jobs', 'queue');
+            },
+          }}
+        >
+          <button className="header-circle-btn" aria-label="Notifications">
+            {notif.active ? <BellFilled /> : <BellOutlined />}
+            <span className={`header-notify-dot ${notif.active ? 'online' : ''}`} />
           </button>
-        </Tooltip>
+        </Dropdown>
 
         <Dropdown
           trigger={['click']}

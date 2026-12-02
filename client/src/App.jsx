@@ -4,14 +4,14 @@ import { Navbar, WorkspaceHeader } from './components/Navbar';
 import { HomeDashboard } from './pages/HomeDashboard';
 import { JobsWorkspace } from './pages/JobsWorkspace';
 import { PlannerWorkspace } from './pages/PlannerWorkspace';
-import {
-  LearningWorkspace,
-  FinanceWorkspace,
-} from './pages/UpcomingWorkspaces';
+import { PocSensor } from './pages/PocSensor';
+import { FinanceHub } from './pages/FinanceHub';
 import { PdfEditor } from './pages/PdfEditor';
 import { Settings } from './pages/Settings';
 import { TestEmailModal } from './components/TestEmailModal';
+import { useQueueNotifications } from './services/notifications';
 import { Login } from './pages/Login';
+import { LearningHub } from './pages/LearningHub';
 import { FreelanceProjects } from './pages/FreelanceProjects';
 import {
   QueueAPI,
@@ -33,6 +33,7 @@ const VALID_WORKSPACES = [
   'documents',
   'finance',
   'settings',
+  'poc-sensor',
 ];
 
 const VALID_JOBS_SUBTABS = ['pipeline', 'review', 'queue', 'jobgpt', 'history', 'import'];
@@ -102,6 +103,8 @@ function MainApp({ themeMode, onToggleTheme, onLogout }) {
     }
   };
 
+  useQueueNotifications(queueStatus, navigateWorkspace);
+
   const handleChangeJobsSubTab = (subTab) => {
     navigateWorkspace('jobs', subTab);
   };
@@ -129,6 +132,8 @@ function MainApp({ themeMode, onToggleTheme, onLogout }) {
         queuedCount,
         reviewCount: s.review || 0,
         followupsDue: s.followupsScheduled || s.followupsDue || 0,
+        replies: s.replies ?? 0,
+        bounced: s.bounced ?? 0,
         sentToday: s.sentToday ?? queueRes.sentToday ?? 0,
         dailyLimit: s.dailyLimit ?? queueRes.dailyLimit ?? 50,
       });
@@ -219,9 +224,11 @@ function MainApp({ themeMode, onToggleTheme, onLogout }) {
 
           {activeWorkspace === 'freelance' && <FreelanceProjects />}
 
-          {activeWorkspace === 'learning' && <LearningWorkspace />}
+          {activeWorkspace === 'learning' && <LearningHub />}
 
-          {activeWorkspace === 'finance' && <FinanceWorkspace />}
+          {activeWorkspace === 'poc-sensor' && <PocSensor />}
+
+          {activeWorkspace === 'finance' && <FinanceHub />}
 
           {activeWorkspace === 'settings' && (
             <Settings onTriggerTestModal={handleOpenTestModal} />

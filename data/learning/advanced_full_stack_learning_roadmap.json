@@ -1,0 +1,2994 @@
+{
+  "schemaVersion": "1.0.0",
+  "roadmap": {
+    "id": "RM-ADV-FULLSTACK-180D",
+    "slug": "advanced-full-stack-developer",
+    "title": "Advanced Full-Stack Developer",
+    "subtitle": "A 24-week, project-led path from intermediate full-stack development to production-grade engineering.",
+    "description": "Designed for an intermediate developer with React, Next.js, Node.js, Express and MongoDB experience. Focuses on deeper fundamentals, architecture, testing, cloud delivery, DSA and system design.",
+    "level": "intermediate",
+    "goal": "advanced_full_stack_developer",
+    "durationDays": 180,
+    "durationWeeks": 24,
+    "dailyMinutes": 120,
+    "studyDaysPerWeek": 6,
+    "weeklyHours": 12,
+    "totalPlannedHours": 288,
+    "learningStyle": [
+      "theory",
+      "practical_projects"
+    ],
+    "schedule": {
+      "studyDaysPerWeek": 6,
+      "dailyMinutes": 120,
+      "day7": "rest_or_optional_light_review",
+      "sessionTemplate": [
+        {
+          "minutes": 35,
+          "activity": "Learn theory and read documentation"
+        },
+        {
+          "minutes": 65,
+          "activity": "Code the lesson exercise or project feature"
+        },
+        {
+          "minutes": 20,
+          "activity": "Write notes, test your work and record questions"
+        }
+      ],
+      "weeklyCadence": [
+        "4 focused lessons across the first four study sessions",
+        "1 longer weekly lab / integration session",
+        "1 review, quiz and retrospective session"
+      ]
+    },
+    "prerequisites": [
+      "Comfortable with JavaScript syntax",
+      "Working knowledge of React and Node.js",
+      "Basic REST API and MongoDB experience",
+      "Git and command-line basics"
+    ],
+    "completionDefinition": "A lesson is complete when its objective is understood, the practical exercise is committed or otherwise evidenced, and a short takeaway is recorded.",
+    "modules": [
+      {
+        "id": "M01",
+        "slug": "advanced-javascript",
+        "title": "Advanced JavaScript & Runtime Internals",
+        "weeks": [
+          1,
+          2,
+          3
+        ],
+        "outcome": "Explain JavaScript execution, asynchronous behavior, object model and performance trade-offs; write reliable modern JavaScript.",
+        "resourceLinks": [
+          {
+            "title": "MDN JavaScript Guide",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+          },
+          {
+            "title": "MDN Event loop",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop"
+          },
+          {
+            "title": "javascript.info",
+            "url": "https://javascript.info/"
+          }
+        ]
+      },
+      {
+        "id": "M02",
+        "slug": "react-nextjs-advanced",
+        "title": "Advanced React & Next.js",
+        "weeks": [
+          4,
+          5,
+          6
+        ],
+        "outcome": "Build maintainable, accessible and performant React/Next.js applications with clear client/server boundaries.",
+        "resourceLinks": [
+          {
+            "title": "React documentation",
+            "url": "https://react.dev/learn"
+          },
+          {
+            "title": "Next.js App Router documentation",
+            "url": "https://nextjs.org/docs/app"
+          },
+          {
+            "title": "Redux Toolkit documentation",
+            "url": "https://redux-toolkit.js.org/introduction/getting-started"
+          }
+        ]
+      },
+      {
+        "id": "M03",
+        "slug": "node-backend-engineering",
+        "title": "Node.js & Backend Engineering",
+        "weeks": [
+          7,
+          8,
+          9
+        ],
+        "outcome": "Design secure, observable and maintainable APIs with sound architecture and reliable asynchronous processing.",
+        "resourceLinks": [
+          {
+            "title": "Node.js documentation",
+            "url": "https://nodejs.org/en/learn"
+          },
+          {
+            "title": "Express documentation",
+            "url": "https://expressjs.com/"
+          },
+          {
+            "title": "OWASP API Security Top 10",
+            "url": "https://owasp.org/www-project-api-security/"
+          }
+        ]
+      },
+      {
+        "id": "M04",
+        "slug": "database-engineering",
+        "title": "Database Engineering: MongoDB, SQL & Redis",
+        "weeks": [
+          10,
+          11,
+          12
+        ],
+        "outcome": "Model data deliberately, optimize queries and choose persistence/caching patterns based on access needs.",
+        "resourceLinks": [
+          {
+            "title": "MongoDB manual",
+            "url": "https://www.mongodb.com/docs/manual/"
+          },
+          {
+            "title": "MongoDB University",
+            "url": "https://learn.mongodb.com/"
+          },
+          {
+            "title": "Redis documentation",
+            "url": "https://redis.io/docs/latest/"
+          },
+          {
+            "title": "PostgreSQL documentation",
+            "url": "https://www.postgresql.org/docs/current/"
+          }
+        ]
+      },
+      {
+        "id": "M05",
+        "slug": "testing-quality",
+        "title": "Testing, Code Quality & Engineering Practices",
+        "weeks": [
+          13,
+          14,
+          15
+        ],
+        "outcome": "Ship changes confidently through layered tests, review practices, maintainable code and secure defaults.",
+        "resourceLinks": [
+          {
+            "title": "Vitest documentation",
+            "url": "https://vitest.dev/guide/"
+          },
+          {
+            "title": "Jest documentation",
+            "url": "https://jestjs.io/docs/getting-started"
+          },
+          {
+            "title": "Playwright documentation",
+            "url": "https://playwright.dev/docs/intro"
+          },
+          {
+            "title": "OWASP Cheat Sheet Series",
+            "url": "https://cheatsheetseries.owasp.org/"
+          }
+        ]
+      },
+      {
+        "id": "M06",
+        "slug": "devops-cloud",
+        "title": "DevOps, Docker & AWS Deployment",
+        "weeks": [
+          16,
+          17,
+          18
+        ],
+        "outcome": "Build repeatable deployments, containerize services and operate a small production application responsibly.",
+        "resourceLinks": [
+          {
+            "title": "Docker Get Started",
+            "url": "https://docs.docker.com/get-started/"
+          },
+          {
+            "title": "AWS documentation",
+            "url": "https://docs.aws.amazon.com/"
+          },
+          {
+            "title": "GitHub Actions documentation",
+            "url": "https://docs.github.com/en/actions"
+          },
+          {
+            "title": "Nginx documentation",
+            "url": "https://nginx.org/en/docs/"
+          }
+        ]
+      },
+      {
+        "id": "M07",
+        "slug": "dsa-system-design",
+        "title": "DSA & Practical System Design",
+        "weeks": [
+          19,
+          20,
+          21
+        ],
+        "outcome": "Solve common interview problems systematically and design services that scale beyond a single process.",
+        "resourceLinks": [
+          {
+            "title": "NeetCode practice roadmap",
+            "url": "https://neetcode.io/roadmap"
+          },
+          {
+            "title": "Big-O Cheat Sheet",
+            "url": "https://www.bigocheatsheet.com/"
+          },
+          {
+            "title": "System Design Primer",
+            "url": "https://github.com/donnemartin/system-design-primer"
+          }
+        ]
+      },
+      {
+        "id": "M08",
+        "slug": "capstone-production",
+        "title": "Capstone: Production-Grade Full-Stack SaaS",
+        "weeks": [
+          22,
+          23,
+          24
+        ],
+        "outcome": "Deliver one deployed, tested and documented product that demonstrates end-to-end engineering ownership.",
+        "resourceLinks": [
+          {
+            "title": "Next.js documentation",
+            "url": "https://nextjs.org/docs"
+          },
+          {
+            "title": "Node.js documentation",
+            "url": "https://nodejs.org/en/learn"
+          },
+          {
+            "title": "Docker documentation",
+            "url": "https://docs.docker.com/"
+          },
+          {
+            "title": "OWASP ASVS",
+            "url": "https://owasp.org/www-project-application-security-verification-standard/"
+          }
+        ]
+      }
+    ],
+    "weeks": [
+      {
+        "week": 1,
+        "moduleId": "M01",
+        "title": "Execution model, scope and closures",
+        "lessonIds": [
+          "M01-W01-L01",
+          "M01-W01-L02",
+          "M01-W01-L03",
+          "M01-W01-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 2,
+        "moduleId": "M01",
+        "title": "Objects, prototypes and functional patterns",
+        "lessonIds": [
+          "M01-W02-L01",
+          "M01-W02-L02",
+          "M01-W02-L03",
+          "M01-W02-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 3,
+        "moduleId": "M01",
+        "title": "Asynchronous JavaScript and runtime behavior",
+        "lessonIds": [
+          "M01-W03-L01",
+          "M01-W03-L02",
+          "M01-W03-L03",
+          "M01-W03-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 4,
+        "moduleId": "M02",
+        "title": "React rendering and component architecture",
+        "lessonIds": [
+          "M02-W04-L01",
+          "M02-W04-L02",
+          "M02-W04-L03",
+          "M02-W04-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 5,
+        "moduleId": "M02",
+        "title": "State management, data fetching and Next.js",
+        "lessonIds": [
+          "M02-W05-L01",
+          "M02-W05-L02",
+          "M02-W05-L03",
+          "M02-W05-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 6,
+        "moduleId": "M02",
+        "title": "Production Next.js patterns",
+        "lessonIds": [
+          "M02-W06-L01",
+          "M02-W06-L02",
+          "M02-W06-L03",
+          "M02-W06-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 7,
+        "moduleId": "M03",
+        "title": "Node.js internals and API design",
+        "lessonIds": [
+          "M03-W07-L01",
+          "M03-W07-L02",
+          "M03-W07-L03",
+          "M03-W07-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 8,
+        "moduleId": "M03",
+        "title": "Authentication, security and reliability",
+        "lessonIds": [
+          "M03-W08-L01",
+          "M03-W08-L02",
+          "M03-W08-L03",
+          "M03-W08-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 9,
+        "moduleId": "M03",
+        "title": "Realtime, queues and maintainable architecture",
+        "lessonIds": [
+          "M03-W09-L01",
+          "M03-W09-L02",
+          "M03-W09-L03",
+          "M03-W09-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 10,
+        "moduleId": "M04",
+        "title": "MongoDB modeling and query design",
+        "lessonIds": [
+          "M04-W10-L01",
+          "M04-W10-L02",
+          "M04-W10-L03",
+          "M04-W10-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 11,
+        "moduleId": "M04",
+        "title": "SQL fundamentals and data integrity",
+        "lessonIds": [
+          "M04-W11-L01",
+          "M04-W11-L02",
+          "M04-W11-L03",
+          "M04-W11-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 12,
+        "moduleId": "M04",
+        "title": "Redis, caching and data performance",
+        "lessonIds": [
+          "M04-W12-L01",
+          "M04-W12-L02",
+          "M04-W12-L03",
+          "M04-W12-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 13,
+        "moduleId": "M05",
+        "title": "Testing foundations",
+        "lessonIds": [
+          "M05-W13-L01",
+          "M05-W13-L02",
+          "M05-W13-L03",
+          "M05-W13-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 14,
+        "moduleId": "M05",
+        "title": "Frontend and end-to-end quality",
+        "lessonIds": [
+          "M05-W14-L01",
+          "M05-W14-L02",
+          "M05-W14-L03",
+          "M05-W14-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 15,
+        "moduleId": "M05",
+        "title": "Maintainability and secure engineering",
+        "lessonIds": [
+          "M05-W15-L01",
+          "M05-W15-L02",
+          "M05-W15-L03",
+          "M05-W15-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 16,
+        "moduleId": "M06",
+        "title": "Linux, containers and networking",
+        "lessonIds": [
+          "M06-W16-L01",
+          "M06-W16-L02",
+          "M06-W16-L03",
+          "M06-W16-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 17,
+        "moduleId": "M06",
+        "title": "Cloud deployment and automation",
+        "lessonIds": [
+          "M06-W17-L01",
+          "M06-W17-L02",
+          "M06-W17-L03",
+          "M06-W17-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 18,
+        "moduleId": "M06",
+        "title": "Operations and observability",
+        "lessonIds": [
+          "M06-W18-L01",
+          "M06-W18-L02",
+          "M06-W18-L03",
+          "M06-W18-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 19,
+        "moduleId": "M07",
+        "title": "Core data structures and algorithms",
+        "lessonIds": [
+          "M07-W19-L01",
+          "M07-W19-L02",
+          "M07-W19-L03",
+          "M07-W19-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 20,
+        "moduleId": "M07",
+        "title": "Trees, graphs and problem-solving fluency",
+        "lessonIds": [
+          "M07-W20-L01",
+          "M07-W20-L02",
+          "M07-W20-L03",
+          "M07-W20-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 21,
+        "moduleId": "M07",
+        "title": "System design fundamentals",
+        "lessonIds": [
+          "M07-W21-L01",
+          "M07-W21-L02",
+          "M07-W21-L03",
+          "M07-W21-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 22,
+        "moduleId": "M08",
+        "title": "Capstone planning and foundation",
+        "lessonIds": [
+          "M08-W22-L01",
+          "M08-W22-L02",
+          "M08-W22-L03",
+          "M08-W22-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 23,
+        "moduleId": "M08",
+        "title": "Product features and reliability",
+        "lessonIds": [
+          "M08-W23-L01",
+          "M08-W23-L02",
+          "M08-W23-L03",
+          "M08-W23-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      },
+      {
+        "week": 24,
+        "moduleId": "M08",
+        "title": "Deployment, polish and portfolio",
+        "lessonIds": [
+          "M08-W24-L01",
+          "M08-W24-L02",
+          "M08-W24-L03",
+          "M08-W24-L04"
+        ],
+        "weeklyLab": "Use the week's concepts in a small feature or focused coding lab.",
+        "reviewTask": "Spend the final study session reviewing notes, fixing gaps and explaining the week's concepts without looking.",
+        "targetHours": 12,
+        "milestone": "Complete all four lessons and the weekly lab; write a short weekly retrospective."
+      }
+    ],
+    "lessons": [
+      {
+        "id": "M01-W01-L01",
+        "moduleId": "M01",
+        "week": 1,
+        "order": 1,
+        "title": "Execution context and call stack",
+        "objective": "Understand how JavaScript creates execution contexts and manages function calls.",
+        "theoryTopics": [
+          "Understand how JavaScript creates execution contexts and manages function calls."
+        ],
+        "practicalExercise": "Trace a nested function call by hand; implement a call-stack visualizer with logged enter/exit events.",
+        "resourceTitles": [
+          "MDN JavaScript Guide"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W01-L02",
+        "moduleId": "M01",
+        "week": 1,
+        "order": 2,
+        "title": "Lexical scope, hoisting and temporal dead zone",
+        "objective": "Distinguish lexical scope, var/let/const behavior and initialization timing.",
+        "theoryTopics": [
+          "Distinguish lexical scope, var/let/const behavior and initialization timing."
+        ],
+        "practicalExercise": "Predict outputs for 12 scope/hoisting snippets, then explain each result in comments.",
+        "resourceTitles": [
+          "javascript.info"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W01-L03",
+        "moduleId": "M01",
+        "week": 1,
+        "order": 3,
+        "title": "Closures and practical patterns",
+        "objective": "Use closures for encapsulation, factories and state without global variables.",
+        "theoryTopics": [
+          "Use closures for encapsulation, factories and state without global variables."
+        ],
+        "practicalExercise": "Build a rate-limiter and a private counter factory using closures.",
+        "resourceTitles": [
+          "javascript.info"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W01-L04",
+        "moduleId": "M01",
+        "week": 1,
+        "order": 4,
+        "title": "this, bind, call and apply",
+        "objective": "Explain this binding rules across methods, callbacks, constructors and arrow functions.",
+        "theoryTopics": [
+          "Explain this binding rules across methods, callbacks, constructors and arrow functions."
+        ],
+        "practicalExercise": "Repair five broken this-binding examples; implement a small bind polyfill.",
+        "resourceTitles": [
+          "MDN JavaScript Guide"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W02-L01",
+        "moduleId": "M01",
+        "week": 2,
+        "order": 1,
+        "title": "Prototype chain and inheritance",
+        "objective": "Understand property lookup, prototypes and constructor functions.",
+        "theoryTopics": [
+          "Understand property lookup, prototypes and constructor functions."
+        ],
+        "practicalExercise": "Build a prototype-based library of reusable shape objects; inspect the prototype chain.",
+        "resourceTitles": [
+          "MDN JavaScript Guide"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W02-L02",
+        "moduleId": "M01",
+        "week": 2,
+        "order": 2,
+        "title": "Classes, composition and private fields",
+        "objective": "Use classes where useful while favoring composition for flexible design.",
+        "theoryTopics": [
+          "Use classes where useful while favoring composition for flexible design."
+        ],
+        "practicalExercise": "Refactor a class hierarchy into composed behaviors; add private fields and validation.",
+        "resourceTitles": [
+          "MDN JavaScript Guide"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W02-L03",
+        "moduleId": "M01",
+        "week": 2,
+        "order": 3,
+        "title": "Immutability and functional programming",
+        "objective": "Apply pure functions, immutability and higher-order functions to reduce side effects.",
+        "theoryTopics": [
+          "Apply pure functions, immutability and higher-order functions to reduce side effects."
+        ],
+        "practicalExercise": "Implement map, filter and reduce for learning; transform nested data immutably.",
+        "resourceTitles": [
+          "javascript.info"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W02-L04",
+        "moduleId": "M01",
+        "week": 2,
+        "order": 4,
+        "title": "Iterators, generators and symbols",
+        "objective": "Recognize iterable protocols and use generators for lazy sequences.",
+        "theoryTopics": [
+          "Recognize iterable protocols and use generators for lazy sequences."
+        ],
+        "practicalExercise": "Create a paginated iterator and a generator that yields batches from an array.",
+        "resourceTitles": [
+          "MDN JavaScript Guide"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W03-L01",
+        "moduleId": "M01",
+        "week": 3,
+        "order": 1,
+        "title": "Promises and promise composition",
+        "objective": "Model asynchronous work and handle success/failure consistently.",
+        "theoryTopics": [
+          "Model asynchronous work and handle success/failure consistently."
+        ],
+        "practicalExercise": "Implement promise-based retry with exponential backoff and timeout handling.",
+        "resourceTitles": [
+          "MDN JavaScript Guide"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W03-L02",
+        "moduleId": "M01",
+        "week": 3,
+        "order": 2,
+        "title": "Async/await and error propagation",
+        "objective": "Compose asynchronous operations without hiding errors.",
+        "theoryTopics": [
+          "Compose asynchronous operations without hiding errors."
+        ],
+        "practicalExercise": "Build a parallel data loader using Promise.all, allSettled and sequential awaits.",
+        "resourceTitles": [
+          "MDN JavaScript Guide"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W03-L03",
+        "moduleId": "M01",
+        "week": 3,
+        "order": 3,
+        "title": "Event loop, tasks and microtasks",
+        "objective": "Explain ordering among synchronous code, microtasks and timer tasks.",
+        "theoryTopics": [
+          "Explain ordering among synchronous code, microtasks and timer tasks."
+        ],
+        "practicalExercise": "Predict output order for 10 event-loop snippets; create a small ordering demo.",
+        "resourceTitles": [
+          "MDN Event loop"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M01-W03-L04",
+        "moduleId": "M01",
+        "week": 3,
+        "order": 4,
+        "title": "Memory, performance and debugging",
+        "objective": "Identify common leaks, unnecessary work and useful profiling workflows.",
+        "theoryTopics": [
+          "Identify common leaks, unnecessary work and useful profiling workflows."
+        ],
+        "practicalExercise": "Profile a deliberately slow list-processing script; optimize and record before/after results.",
+        "resourceTitles": [
+          "Chrome DevTools"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W04-L01",
+        "moduleId": "M02",
+        "week": 4,
+        "order": 1,
+        "title": "Render cycle, reconciliation and keys",
+        "objective": "Understand when components render and how stable keys affect reconciliation.",
+        "theoryTopics": [
+          "Understand when components render and how stable keys affect reconciliation."
+        ],
+        "practicalExercise": "Build a searchable list with stable keys; demonstrate and fix avoidable remounts.",
+        "resourceTitles": [
+          "React documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W04-L02",
+        "moduleId": "M02",
+        "week": 4,
+        "order": 2,
+        "title": "State design and component composition",
+        "objective": "Keep state minimal and place it at the correct ownership level.",
+        "theoryTopics": [
+          "Keep state minimal and place it at the correct ownership level."
+        ],
+        "practicalExercise": "Refactor a prop-drilling demo using composition and lifted state; document trade-offs.",
+        "resourceTitles": [
+          "React documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W04-L03",
+        "moduleId": "M02",
+        "week": 4,
+        "order": 3,
+        "title": "Hooks, effects and custom hooks",
+        "objective": "Use effects only for synchronization and extract reusable stateful logic.",
+        "theoryTopics": [
+          "Use effects only for synchronization and extract reusable stateful logic."
+        ],
+        "practicalExercise": "Create useDebounce, useLocalStorage and useFetch hooks with loading/error states.",
+        "resourceTitles": [
+          "React documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W04-L04",
+        "moduleId": "M02",
+        "week": 4,
+        "order": 4,
+        "title": "Forms, validation and accessibility",
+        "objective": "Build robust forms with keyboard access and clear validation feedback.",
+        "theoryTopics": [
+          "Build robust forms with keyboard access and clear validation feedback."
+        ],
+        "practicalExercise": "Create a registration form with field-level validation, focus handling and accessible errors.",
+        "resourceTitles": [
+          "React documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W05-L01",
+        "moduleId": "M02",
+        "week": 5,
+        "order": 1,
+        "title": "Context API and Redux Toolkit",
+        "objective": "Choose local state, context or Redux based on scope and update patterns.",
+        "theoryTopics": [
+          "Choose local state, context or Redux based on scope and update patterns."
+        ],
+        "practicalExercise": "Build a small cart using Redux Toolkit slices, selectors and async thunks.",
+        "resourceTitles": [
+          "Redux Toolkit documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W05-L02",
+        "moduleId": "M02",
+        "week": 5,
+        "order": 2,
+        "title": "Caching and server-state patterns",
+        "objective": "Separate server state from UI state and prevent duplicate requests.",
+        "theoryTopics": [
+          "Separate server state from UI state and prevent duplicate requests."
+        ],
+        "practicalExercise": "Implement paginated fetching, caching and invalidation using a query library or a documented custom approach.",
+        "resourceTitles": [
+          "React documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W05-L03",
+        "moduleId": "M02",
+        "week": 5,
+        "order": 3,
+        "title": "Next.js App Router fundamentals",
+        "objective": "Understand layouts, pages, nested routes, loading and error boundaries.",
+        "theoryTopics": [
+          "Understand layouts, pages, nested routes, loading and error boundaries."
+        ],
+        "practicalExercise": "Create a multi-route dashboard with shared layouts, loading UI and route-level errors.",
+        "resourceTitles": [
+          "Next.js App Router documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W05-L04",
+        "moduleId": "M02",
+        "week": 5,
+        "order": 4,
+        "title": "Server and Client Components",
+        "objective": "Choose server/client boundaries and understand serialization constraints.",
+        "theoryTopics": [
+          "Choose server/client boundaries and understand serialization constraints."
+        ],
+        "practicalExercise": "Build a page with server-rendered data and a focused interactive client component.",
+        "resourceTitles": [
+          "Next.js App Router documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W06-L01",
+        "moduleId": "M02",
+        "week": 6,
+        "order": 1,
+        "title": "Server actions and mutations",
+        "objective": "Implement validated server-side mutations with safe error handling.",
+        "theoryTopics": [
+          "Implement validated server-side mutations with safe error handling."
+        ],
+        "practicalExercise": "Create a form mutation with schema validation, pending state and success/error feedback.",
+        "resourceTitles": [
+          "Next.js App Router documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W06-L02",
+        "moduleId": "M02",
+        "week": 6,
+        "order": 2,
+        "title": "Authentication and authorization UI",
+        "objective": "Protect routes and distinguish authentication from authorization.",
+        "theoryTopics": [
+          "Protect routes and distinguish authentication from authorization."
+        ],
+        "practicalExercise": "Implement role-aware navigation and protected pages; test unauthorized states.",
+        "resourceTitles": [
+          "Next.js App Router documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W06-L03",
+        "moduleId": "M02",
+        "week": 6,
+        "order": 3,
+        "title": "Performance and web vitals",
+        "objective": "Improve loading, rendering, image delivery and bundle size.",
+        "theoryTopics": [
+          "Improve loading, rendering, image delivery and bundle size."
+        ],
+        "practicalExercise": "Audit a page with Lighthouse; optimize images, code splitting and expensive components.",
+        "resourceTitles": [
+          "Chrome DevTools"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M02-W06-L04",
+        "moduleId": "M02",
+        "week": 6,
+        "order": 4,
+        "title": "Testing React applications",
+        "objective": "Test user-visible behavior and critical interaction paths.",
+        "theoryTopics": [
+          "Test user-visible behavior and critical interaction paths."
+        ],
+        "practicalExercise": "Write component and integration tests for a login flow, form validation and a data table.",
+        "resourceTitles": [
+          "React Testing Library"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W07-L01",
+        "moduleId": "M03",
+        "week": 7,
+        "order": 1,
+        "title": "Node runtime, event loop and streams",
+        "objective": "Understand the Node event loop, non-blocking I/O and stream backpressure.",
+        "theoryTopics": [
+          "Understand the Node event loop, non-blocking I/O and stream backpressure."
+        ],
+        "practicalExercise": "Stream a large file without loading it all into memory; measure memory use.",
+        "resourceTitles": [
+          "Node.js documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W07-L02",
+        "moduleId": "M03",
+        "week": 7,
+        "order": 2,
+        "title": "Express architecture and middleware",
+        "objective": "Structure routes, controllers, services and middleware with clear responsibilities.",
+        "theoryTopics": [
+          "Structure routes, controllers, services and middleware with clear responsibilities."
+        ],
+        "practicalExercise": "Refactor a monolithic route into route/controller/service/repository layers.",
+        "resourceTitles": [
+          "Express documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W07-L03",
+        "moduleId": "M03",
+        "week": 7,
+        "order": 3,
+        "title": "REST API design and contracts",
+        "objective": "Design consistent resources, status codes, pagination and error formats.",
+        "theoryTopics": [
+          "Design consistent resources, status codes, pagination and error formats."
+        ],
+        "practicalExercise": "Specify and implement CRUD endpoints with filtering, sorting and pagination.",
+        "resourceTitles": [
+          "Express documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W07-L04",
+        "moduleId": "M03",
+        "week": 7,
+        "order": 4,
+        "title": "Validation and centralized errors",
+        "objective": "Reject invalid input early and return predictable errors without leaking internals.",
+        "theoryTopics": [
+          "Reject invalid input early and return predictable errors without leaking internals."
+        ],
+        "practicalExercise": "Add request schemas and centralized error middleware; test malformed payloads.",
+        "resourceTitles": [
+          "OWASP API Security Top 10"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W08-L01",
+        "moduleId": "M03",
+        "week": 8,
+        "order": 1,
+        "title": "Password storage and session fundamentals",
+        "objective": "Understand password hashing, session cookies and token trade-offs.",
+        "theoryTopics": [
+          "Understand password hashing, session cookies and token trade-offs."
+        ],
+        "practicalExercise": "Implement password hashing and a secure login flow in a local demo.",
+        "resourceTitles": [
+          "OWASP Cheat Sheet Series"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W08-L02",
+        "moduleId": "M03",
+        "week": 8,
+        "order": 2,
+        "title": "JWT, refresh tokens and authorization",
+        "objective": "Design token expiry, rotation, revocation and role/ownership checks.",
+        "theoryTopics": [
+          "Design token expiry, rotation, revocation and role/ownership checks."
+        ],
+        "practicalExercise": "Implement access/refresh token rotation and tests for expired/reused tokens.",
+        "resourceTitles": [
+          "OWASP Cheat Sheet Series"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W08-L03",
+        "moduleId": "M03",
+        "week": 8,
+        "order": 3,
+        "title": "API security and abuse prevention",
+        "objective": "Address injection, mass assignment, CORS, rate limits and resource abuse.",
+        "theoryTopics": [
+          "Address injection, mass assignment, CORS, rate limits and resource abuse."
+        ],
+        "practicalExercise": "Threat-model one API endpoint; add rate limiting, allowlisted fields and security headers.",
+        "resourceTitles": [
+          "OWASP API Security Top 10"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W08-L04",
+        "moduleId": "M03",
+        "week": 8,
+        "order": 4,
+        "title": "File uploads and external services",
+        "objective": "Handle upload validation, object storage and third-party API failures.",
+        "theoryTopics": [
+          "Handle upload validation, object storage and third-party API failures."
+        ],
+        "practicalExercise": "Build an upload endpoint with size/type checks and an S3-compatible storage adapter.",
+        "resourceTitles": [
+          "AWS S3 documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W09-L01",
+        "moduleId": "M03",
+        "week": 9,
+        "order": 1,
+        "title": "Socket.IO and realtime patterns",
+        "objective": "Handle rooms, acknowledgements, reconnects and authorization.",
+        "theoryTopics": [
+          "Handle rooms, acknowledgements, reconnects and authorization."
+        ],
+        "practicalExercise": "Build a room-based chat with typing state and online presence.",
+        "resourceTitles": [
+          "Socket.IO documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W09-L02",
+        "moduleId": "M03",
+        "week": 9,
+        "order": 2,
+        "title": "Background jobs and BullMQ",
+        "objective": "Move slow work out of request/response paths and handle retries safely.",
+        "theoryTopics": [
+          "Move slow work out of request/response paths and handle retries safely."
+        ],
+        "practicalExercise": "Create an email job queue with retry/backoff, failure handling and idempotency.",
+        "resourceTitles": [
+          "BullMQ documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W09-L03",
+        "moduleId": "M03",
+        "week": 9,
+        "order": 3,
+        "title": "Layered architecture and dependency boundaries",
+        "objective": "Separate business rules from transport, database and vendor-specific code.",
+        "theoryTopics": [
+          "Separate business rules from transport, database and vendor-specific code."
+        ],
+        "practicalExercise": "Implement one feature with controller, use-case/service and repository boundaries.",
+        "resourceTitles": [
+          "Node.js documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M03-W09-L04",
+        "moduleId": "M03",
+        "week": 9,
+        "order": 4,
+        "title": "Logging, tracing and API documentation",
+        "objective": "Make production behavior diagnosable with structured logs and API contracts.",
+        "theoryTopics": [
+          "Make production behavior diagnosable with structured logs and API contracts."
+        ],
+        "practicalExercise": "Add request IDs, structured logs and OpenAPI documentation for a small API.",
+        "resourceTitles": [
+          "OpenAPI Specification"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W10-L01",
+        "moduleId": "M04",
+        "week": 10,
+        "order": 1,
+        "title": "Document modeling and embedding vs referencing",
+        "objective": "Choose schema patterns from read/write paths and consistency needs.",
+        "theoryTopics": [
+          "Choose schema patterns from read/write paths and consistency needs."
+        ],
+        "practicalExercise": "Model orders, customers and order items in two alternatives; justify the trade-offs.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W10-L02",
+        "moduleId": "M04",
+        "week": 10,
+        "order": 2,
+        "title": "Indexes and query plans",
+        "objective": "Use indexes to reduce scans and understand compound-index ordering.",
+        "theoryTopics": [
+          "Use indexes to reduce scans and understand compound-index ordering."
+        ],
+        "practicalExercise": "Use explain() on sample queries; add indexes and compare execution statistics.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W10-L03",
+        "moduleId": "M04",
+        "week": 10,
+        "order": 3,
+        "title": "Aggregation pipelines",
+        "objective": "Transform and summarize data using stages such as match, group, lookup and project.",
+        "theoryTopics": [
+          "Transform and summarize data using stages such as match, group, lookup and project."
+        ],
+        "practicalExercise": "Build a sales report pipeline with date filtering, grouping and lookup.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W10-L04",
+        "moduleId": "M04",
+        "week": 10,
+        "order": 4,
+        "title": "Transactions and consistency",
+        "objective": "Understand atomic document writes, multi-document transactions and their cost.",
+        "theoryTopics": [
+          "Understand atomic document writes, multi-document transactions and their cost."
+        ],
+        "practicalExercise": "Implement a multi-document inventory/order operation with rollback behavior.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W11-L01",
+        "moduleId": "M04",
+        "week": 11,
+        "order": 1,
+        "title": "Relational modeling and normalization",
+        "objective": "Understand entities, keys, relationships and normalization trade-offs.",
+        "theoryTopics": [
+          "Understand entities, keys, relationships and normalization trade-offs."
+        ],
+        "practicalExercise": "Design a normalized schema for users, organizations, projects and memberships.",
+        "resourceTitles": [
+          "PostgreSQL documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W11-L02",
+        "moduleId": "M04",
+        "week": 11,
+        "order": 2,
+        "title": "Joins, grouping and subqueries",
+        "objective": "Write SQL to answer multi-table business questions.",
+        "theoryTopics": [
+          "Write SQL to answer multi-table business questions."
+        ],
+        "practicalExercise": "Write 10 reporting queries using joins, group by, having and subqueries.",
+        "resourceTitles": [
+          "PostgreSQL documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W11-L03",
+        "moduleId": "M04",
+        "week": 11,
+        "order": 3,
+        "title": "Transactions and isolation",
+        "objective": "Understand ACID, isolation anomalies and transaction boundaries.",
+        "theoryTopics": [
+          "Understand ACID, isolation anomalies and transaction boundaries."
+        ],
+        "practicalExercise": "Demonstrate a lost-update scenario and fix it with a transaction/locking strategy.",
+        "resourceTitles": [
+          "PostgreSQL documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W11-L04",
+        "moduleId": "M04",
+        "week": 11,
+        "order": 4,
+        "title": "MongoDB vs relational databases",
+        "objective": "Choose storage based on relationships, consistency and query patterns.",
+        "theoryTopics": [
+          "Choose storage based on relationships, consistency and query patterns."
+        ],
+        "practicalExercise": "Write a short architecture decision record for a marketplace data model.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W12-L01",
+        "moduleId": "M04",
+        "week": 12,
+        "order": 1,
+        "title": "Redis data structures and expiry",
+        "objective": "Use strings, hashes, sets, sorted sets and TTLs appropriately.",
+        "theoryTopics": [
+          "Use strings, hashes, sets, sorted sets and TTLs appropriately."
+        ],
+        "practicalExercise": "Build a leaderboard and short-lived verification-code store in Redis.",
+        "resourceTitles": [
+          "Redis documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W12-L02",
+        "moduleId": "M04",
+        "week": 12,
+        "order": 2,
+        "title": "Cache-aside and invalidation",
+        "objective": "Use caching without serving stale data indefinitely.",
+        "theoryTopics": [
+          "Use caching without serving stale data indefinitely."
+        ],
+        "practicalExercise": "Add cache-aside to a read-heavy endpoint and invalidate on writes.",
+        "resourceTitles": [
+          "Redis documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W12-L03",
+        "moduleId": "M04",
+        "week": 12,
+        "order": 3,
+        "title": "Pagination, bulk operations and performance",
+        "objective": "Select pagination and bulk-write approaches that scale with dataset size.",
+        "theoryTopics": [
+          "Select pagination and bulk-write approaches that scale with dataset size."
+        ],
+        "practicalExercise": "Benchmark offset vs cursor pagination and bulk writes on seeded data.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M04-W12-L04",
+        "moduleId": "M04",
+        "week": 12,
+        "order": 4,
+        "title": "Backups, migrations and recovery",
+        "objective": "Plan backups, restore tests and safe schema evolution.",
+        "theoryTopics": [
+          "Plan backups, restore tests and safe schema evolution."
+        ],
+        "practicalExercise": "Write a backup/restore runbook and rehearse a restore into a local database.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W13-L01",
+        "moduleId": "M05",
+        "week": 13,
+        "order": 1,
+        "title": "Testing pyramid and test strategy",
+        "objective": "Choose unit, integration and end-to-end tests based on risk and feedback speed.",
+        "theoryTopics": [
+          "Choose unit, integration and end-to-end tests based on risk and feedback speed."
+        ],
+        "practicalExercise": "Create a test plan for one API feature and identify high-value cases.",
+        "resourceTitles": [
+          "Vitest documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W13-L02",
+        "moduleId": "M05",
+        "week": 13,
+        "order": 2,
+        "title": "Unit testing business logic",
+        "objective": "Test pure functions and services with meaningful edge cases.",
+        "theoryTopics": [
+          "Test pure functions and services with meaningful edge cases."
+        ],
+        "practicalExercise": "Write tests for pricing, permissions and validation rules including boundary values.",
+        "resourceTitles": [
+          "Vitest documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W13-L03",
+        "moduleId": "M05",
+        "week": 13,
+        "order": 3,
+        "title": "API integration testing",
+        "objective": "Test routes, persistence and error behavior as a system.",
+        "theoryTopics": [
+          "Test routes, persistence and error behavior as a system."
+        ],
+        "practicalExercise": "Test CRUD API paths with a test database and isolated fixtures.",
+        "resourceTitles": [
+          "Jest documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W13-L04",
+        "moduleId": "M05",
+        "week": 13,
+        "order": 4,
+        "title": "Mocks, stubs and test data",
+        "objective": "Use test doubles carefully without mocking away the behavior under test.",
+        "theoryTopics": [
+          "Use test doubles carefully without mocking away the behavior under test."
+        ],
+        "practicalExercise": "Replace external email/payment dependencies with controlled test doubles.",
+        "resourceTitles": [
+          "Jest documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W14-L01",
+        "moduleId": "M05",
+        "week": 14,
+        "order": 1,
+        "title": "React component testing",
+        "objective": "Verify user-visible behavior rather than implementation details.",
+        "theoryTopics": [
+          "Verify user-visible behavior rather than implementation details."
+        ],
+        "practicalExercise": "Test a form's validation, submission, loading and error states.",
+        "resourceTitles": [
+          "React Testing Library"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W14-L02",
+        "moduleId": "M05",
+        "week": 14,
+        "order": 2,
+        "title": "Browser automation with Playwright",
+        "objective": "Automate realistic critical journeys across the browser.",
+        "theoryTopics": [
+          "Automate realistic critical journeys across the browser."
+        ],
+        "practicalExercise": "Automate sign-in, create-record and sign-out flows with stable selectors.",
+        "resourceTitles": [
+          "Playwright documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W14-L03",
+        "moduleId": "M05",
+        "week": 14,
+        "order": 3,
+        "title": "Accessibility and responsive QA",
+        "objective": "Check keyboard use, semantic structure and responsive behavior.",
+        "theoryTopics": [
+          "Check keyboard use, semantic structure and responsive behavior."
+        ],
+        "practicalExercise": "Run an accessibility audit and fix at least five meaningful issues.",
+        "resourceTitles": [
+          "Playwright documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W14-L04",
+        "moduleId": "M05",
+        "week": 14,
+        "order": 4,
+        "title": "Regression strategy and CI checks",
+        "objective": "Run fast tests on every change and broader tests before release.",
+        "theoryTopics": [
+          "Run fast tests on every change and broader tests before release."
+        ],
+        "practicalExercise": "Configure lint, type-check and test scripts as required CI gates.",
+        "resourceTitles": [
+          "GitHub Actions documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W15-L01",
+        "moduleId": "M05",
+        "week": 15,
+        "order": 1,
+        "title": "TypeScript for safer boundaries",
+        "objective": "Use types to clarify API contracts and reduce runtime mistakes.",
+        "theoryTopics": [
+          "Use types to clarify API contracts and reduce runtime mistakes."
+        ],
+        "practicalExercise": "Convert one backend module or frontend feature to strict TypeScript.",
+        "resourceTitles": [
+          "TypeScript handbook"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W15-L02",
+        "moduleId": "M05",
+        "week": 15,
+        "order": 2,
+        "title": "Refactoring and code review",
+        "objective": "Improve design incrementally while preserving behavior.",
+        "theoryTopics": [
+          "Improve design incrementally while preserving behavior."
+        ],
+        "practicalExercise": "Refactor a feature with tests first; submit a self-review checklist.",
+        "resourceTitles": [
+          "Refactoring Guru"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W15-L03",
+        "moduleId": "M05",
+        "week": 15,
+        "order": 3,
+        "title": "Dependency and application security",
+        "objective": "Manage secrets, dependencies and common web vulnerabilities.",
+        "theoryTopics": [
+          "Manage secrets, dependencies and common web vulnerabilities."
+        ],
+        "practicalExercise": "Run dependency/security checks; fix or document prioritized findings.",
+        "resourceTitles": [
+          "OWASP Cheat Sheet Series"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M05-W15-L04",
+        "moduleId": "M05",
+        "week": 15,
+        "order": 4,
+        "title": "Technical documentation and ADRs",
+        "objective": "Record setup, architecture decisions and operational assumptions.",
+        "theoryTopics": [
+          "Record setup, architecture decisions and operational assumptions."
+        ],
+        "practicalExercise": "Write README, API usage guide and two architecture decision records.",
+        "resourceTitles": [
+          "Architecture Decision Records"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W16-L01",
+        "moduleId": "M06",
+        "week": 16,
+        "order": 1,
+        "title": "Linux processes, permissions and logs",
+        "objective": "Inspect processes, files, permissions, services and system logs.",
+        "theoryTopics": [
+          "Inspect processes, files, permissions, services and system logs."
+        ],
+        "practicalExercise": "Create a deployment troubleshooting cheat sheet with commands and examples.",
+        "resourceTitles": [
+          "Ubuntu Server documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W16-L02",
+        "moduleId": "M06",
+        "week": 16,
+        "order": 2,
+        "title": "HTTP, DNS, TLS and reverse proxies",
+        "objective": "Explain how requests travel from DNS through TLS and a reverse proxy to an app.",
+        "theoryTopics": [
+          "Explain how requests travel from DNS through TLS and a reverse proxy to an app."
+        ],
+        "practicalExercise": "Diagram and configure a local reverse proxy to two services.",
+        "resourceTitles": [
+          "Nginx documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W16-L03",
+        "moduleId": "M06",
+        "week": 16,
+        "order": 3,
+        "title": "Docker images and containers",
+        "objective": "Build reproducible images and understand layers, ports and volumes.",
+        "theoryTopics": [
+          "Build reproducible images and understand layers, ports and volumes."
+        ],
+        "practicalExercise": "Containerize a Node API with a non-root user and health endpoint.",
+        "resourceTitles": [
+          "Docker Get Started"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W16-L04",
+        "moduleId": "M06",
+        "week": 16,
+        "order": 4,
+        "title": "Docker Compose and local environments",
+        "objective": "Run app, database and Redis services consistently.",
+        "theoryTopics": [
+          "Run app, database and Redis services consistently."
+        ],
+        "practicalExercise": "Create a Compose stack for API, MongoDB and Redis with persistent volumes.",
+        "resourceTitles": [
+          "Docker Compose documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W17-L01",
+        "moduleId": "M06",
+        "week": 17,
+        "order": 1,
+        "title": "AWS IAM, EC2 and security groups",
+        "objective": "Apply least privilege and expose only required network ports.",
+        "theoryTopics": [
+          "Apply least privilege and expose only required network ports."
+        ],
+        "practicalExercise": "Deploy a small API to EC2 with restricted inbound rules and documented IAM needs.",
+        "resourceTitles": [
+          "AWS documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W17-L02",
+        "moduleId": "M06",
+        "week": 17,
+        "order": 2,
+        "title": "S3, environment variables and secrets",
+        "objective": "Store static assets and manage secrets outside source control.",
+        "theoryTopics": [
+          "Store static assets and manage secrets outside source control."
+        ],
+        "practicalExercise": "Upload assets to S3; configure environment-specific secrets safely.",
+        "resourceTitles": [
+          "AWS S3 documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W17-L03",
+        "moduleId": "M06",
+        "week": 17,
+        "order": 3,
+        "title": "CI/CD with GitHub Actions",
+        "objective": "Automate validation and repeatable deployment steps.",
+        "theoryTopics": [
+          "Automate validation and repeatable deployment steps."
+        ],
+        "practicalExercise": "Build a workflow that runs lint/tests/build on pull requests.",
+        "resourceTitles": [
+          "GitHub Actions documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W17-L04",
+        "moduleId": "M06",
+        "week": 17,
+        "order": 4,
+        "title": "Nginx, HTTPS and process management",
+        "objective": "Configure production routing, TLS renewal and process supervision.",
+        "theoryTopics": [
+          "Configure production routing, TLS renewal and process supervision."
+        ],
+        "practicalExercise": "Deploy frontend/API behind Nginx with HTTPS and PM2 or containers.",
+        "resourceTitles": [
+          "Nginx documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W18-L01",
+        "moduleId": "M06",
+        "week": 18,
+        "order": 1,
+        "title": "Monitoring, logs and health checks",
+        "objective": "Measure service health and make failures visible.",
+        "theoryTopics": [
+          "Measure service health and make failures visible."
+        ],
+        "practicalExercise": "Add liveness/readiness endpoints, structured logs and uptime checks.",
+        "resourceTitles": [
+          "OpenTelemetry documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W18-L02",
+        "moduleId": "M06",
+        "week": 18,
+        "order": 2,
+        "title": "Backups, restore and disaster recovery",
+        "objective": "Define recovery objectives and prove backups can be restored.",
+        "theoryTopics": [
+          "Define recovery objectives and prove backups can be restored."
+        ],
+        "practicalExercise": "Automate a database backup and rehearse restoring it to a clean environment.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W18-L03",
+        "moduleId": "M06",
+        "week": 18,
+        "order": 3,
+        "title": "Performance, capacity and cost basics",
+        "objective": "Find bottlenecks and estimate the cost impact of infrastructure choices.",
+        "theoryTopics": [
+          "Find bottlenecks and estimate the cost impact of infrastructure choices."
+        ],
+        "practicalExercise": "Load-test a small endpoint; record latency, throughput and resource usage.",
+        "resourceTitles": [
+          "k6 documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M06-W18-L04",
+        "moduleId": "M06",
+        "week": 18,
+        "order": 4,
+        "title": "Release and rollback strategy",
+        "objective": "Ship small changes safely and recover quickly from bad releases.",
+        "theoryTopics": [
+          "Ship small changes safely and recover quickly from bad releases."
+        ],
+        "practicalExercise": "Write a release checklist and rehearse a rollback to the previous version.",
+        "resourceTitles": [
+          "GitHub Actions documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W19-L01",
+        "moduleId": "M07",
+        "week": 19,
+        "order": 1,
+        "title": "Complexity analysis",
+        "objective": "Estimate time and space complexity and compare alternatives.",
+        "theoryTopics": [
+          "Estimate time and space complexity and compare alternatives."
+        ],
+        "practicalExercise": "Analyze 12 snippets and annotate Big-O with reasoning.",
+        "resourceTitles": [
+          "Big-O Cheat Sheet"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W19-L02",
+        "moduleId": "M07",
+        "week": 19,
+        "order": 2,
+        "title": "Arrays, strings and hash maps",
+        "objective": "Use frequency maps, two pointers and sliding windows.",
+        "theoryTopics": [
+          "Use frequency maps, two pointers and sliding windows."
+        ],
+        "practicalExercise": "Solve 6 curated problems; write down brute-force and optimized approaches.",
+        "resourceTitles": [
+          "NeetCode practice roadmap"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W19-L03",
+        "moduleId": "M07",
+        "week": 19,
+        "order": 3,
+        "title": "Stacks, queues and linked lists",
+        "objective": "Recognize monotonic stack, queue and pointer manipulation patterns.",
+        "theoryTopics": [
+          "Recognize monotonic stack, queue and pointer manipulation patterns."
+        ],
+        "practicalExercise": "Solve 5 problems across stack, queue and linked-list patterns.",
+        "resourceTitles": [
+          "NeetCode practice roadmap"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W19-L04",
+        "moduleId": "M07",
+        "week": 19,
+        "order": 4,
+        "title": "Binary search, sorting and intervals",
+        "objective": "Apply binary search invariants and interval merging patterns.",
+        "theoryTopics": [
+          "Apply binary search invariants and interval merging patterns."
+        ],
+        "practicalExercise": "Solve 5 problems and explain edge cases before coding.",
+        "resourceTitles": [
+          "NeetCode practice roadmap"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W20-L01",
+        "moduleId": "M07",
+        "week": 20,
+        "order": 1,
+        "title": "Trees, traversals and BSTs",
+        "objective": "Use DFS/BFS and reason about recursion depth.",
+        "theoryTopics": [
+          "Use DFS/BFS and reason about recursion depth."
+        ],
+        "practicalExercise": "Solve 5 tree problems; implement iterative and recursive traversal.",
+        "resourceTitles": [
+          "NeetCode practice roadmap"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W20-L02",
+        "moduleId": "M07",
+        "week": 20,
+        "order": 2,
+        "title": "Heaps, tries and top-K patterns",
+        "objective": "Use priority queues and prefix structures for retrieval tasks.",
+        "theoryTopics": [
+          "Use priority queues and prefix structures for retrieval tasks."
+        ],
+        "practicalExercise": "Build a top-K endpoint over sample data; solve 3 related problems.",
+        "resourceTitles": [
+          "NeetCode practice roadmap"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W20-L03",
+        "moduleId": "M07",
+        "week": 20,
+        "order": 3,
+        "title": "Graphs, BFS, DFS and topological sort",
+        "objective": "Model dependencies and connectivity as graphs.",
+        "theoryTopics": [
+          "Model dependencies and connectivity as graphs."
+        ],
+        "practicalExercise": "Solve 4 graph problems including cycle detection and dependency ordering.",
+        "resourceTitles": [
+          "NeetCode practice roadmap"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W20-L04",
+        "moduleId": "M07",
+        "week": 20,
+        "order": 4,
+        "title": "Dynamic programming fundamentals",
+        "objective": "Identify state, transition, base case and iteration order.",
+        "theoryTopics": [
+          "Identify state, transition, base case and iteration order."
+        ],
+        "practicalExercise": "Solve 3 beginner DP problems and explain the state definition.",
+        "resourceTitles": [
+          "NeetCode practice roadmap"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W21-L01",
+        "moduleId": "M07",
+        "week": 21,
+        "order": 1,
+        "title": "Requirements and capacity estimation",
+        "objective": "Clarify functional/non-functional requirements and estimate scale.",
+        "theoryTopics": [
+          "Clarify functional/non-functional requirements and estimate scale."
+        ],
+        "practicalExercise": "Write requirements and rough traffic/storage estimates for a URL shortener.",
+        "resourceTitles": [
+          "System Design Primer"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W21-L02",
+        "moduleId": "M07",
+        "week": 21,
+        "order": 2,
+        "title": "API, database and component design",
+        "objective": "Translate requirements into APIs, data models and service boundaries.",
+        "theoryTopics": [
+          "Translate requirements into APIs, data models and service boundaries."
+        ],
+        "practicalExercise": "Design a task-management backend including API and indexes.",
+        "resourceTitles": [
+          "System Design Primer"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W21-L03",
+        "moduleId": "M07",
+        "week": 21,
+        "order": 3,
+        "title": "Scaling, caching and asynchronous processing",
+        "objective": "Use replicas, partitioning, caches, queues and backpressure appropriately.",
+        "theoryTopics": [
+          "Use replicas, partitioning, caches, queues and backpressure appropriately."
+        ],
+        "practicalExercise": "Redesign a notification service for a tenfold traffic increase.",
+        "resourceTitles": [
+          "System Design Primer"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M07-W21-L04",
+        "moduleId": "M07",
+        "week": 21,
+        "order": 4,
+        "title": "Reliability and design communication",
+        "objective": "Discuss failure modes, trade-offs, bottlenecks and observability clearly.",
+        "theoryTopics": [
+          "Discuss failure modes, trade-offs, bottlenecks and observability clearly."
+        ],
+        "practicalExercise": "Complete a 45-minute mock design and write a one-page design summary.",
+        "resourceTitles": [
+          "System Design Primer"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W22-L01",
+        "moduleId": "M08",
+        "week": 22,
+        "order": 1,
+        "title": "Product brief and scope",
+        "objective": "Define a narrow user problem, personas, MVP and success criteria.",
+        "theoryTopics": [
+          "Define a narrow user problem, personas, MVP and success criteria."
+        ],
+        "practicalExercise": "Write a one-page product brief, user stories and acceptance criteria.",
+        "resourceTitles": [
+          "Architecture Decision Records"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W22-L02",
+        "moduleId": "M08",
+        "week": 22,
+        "order": 2,
+        "title": "Architecture and data model",
+        "objective": "Design frontend, API, database, auth and deployment boundaries.",
+        "theoryTopics": [
+          "Design frontend, API, database, auth and deployment boundaries."
+        ],
+        "practicalExercise": "Create a system context diagram, ER/schema diagram and API contract.",
+        "resourceTitles": [
+          "System Design Primer"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W22-L03",
+        "moduleId": "M08",
+        "week": 22,
+        "order": 3,
+        "title": "Project foundation and authentication",
+        "objective": "Set up repo, environments, validation, auth and authorization.",
+        "theoryTopics": [
+          "Set up repo, environments, validation, auth and authorization."
+        ],
+        "practicalExercise": "Implement sign-up/sign-in, protected routes and role/ownership checks.",
+        "resourceTitles": [
+          "Next.js documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W22-L04",
+        "moduleId": "M08",
+        "week": 22,
+        "order": 4,
+        "title": "Core workflow implementation",
+        "objective": "Build the most important end-to-end user workflow.",
+        "theoryTopics": [
+          "Build the most important end-to-end user workflow."
+        ],
+        "practicalExercise": "Deliver one vertical slice from UI through API to database with tests.",
+        "resourceTitles": [
+          "React documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W23-L01",
+        "moduleId": "M08",
+        "week": 23,
+        "order": 1,
+        "title": "Core features and data integrity",
+        "objective": "Complete the MVP workflows with correct persistence and validation.",
+        "theoryTopics": [
+          "Complete the MVP workflows with correct persistence and validation."
+        ],
+        "practicalExercise": "Implement create/update/search/filter and test edge cases.",
+        "resourceTitles": [
+          "MongoDB manual"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W23-L02",
+        "moduleId": "M08",
+        "week": 23,
+        "order": 2,
+        "title": "Realtime or background processing",
+        "objective": "Add a feature that benefits from events or queued work.",
+        "theoryTopics": [
+          "Add a feature that benefits from events or queued work."
+        ],
+        "practicalExercise": "Implement notifications, activity feed or queued email with retries.",
+        "resourceTitles": [
+          "BullMQ documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W23-L03",
+        "moduleId": "M08",
+        "week": 23,
+        "order": 3,
+        "title": "Testing, security and accessibility",
+        "objective": "Verify key user journeys and review common security risks.",
+        "theoryTopics": [
+          "Verify key user journeys and review common security risks."
+        ],
+        "practicalExercise": "Add API, component and E2E tests; complete a security/accessibility checklist.",
+        "resourceTitles": [
+          "OWASP ASVS"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W23-L04",
+        "moduleId": "M08",
+        "week": 23,
+        "order": 4,
+        "title": "Performance and observability",
+        "objective": "Measure performance and add useful operational signals.",
+        "theoryTopics": [
+          "Measure performance and add useful operational signals."
+        ],
+        "practicalExercise": "Add indexes, pagination, logs and health checks; record a baseline.",
+        "resourceTitles": [
+          "OpenTelemetry documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W24-L01",
+        "moduleId": "M08",
+        "week": 24,
+        "order": 1,
+        "title": "Production deployment",
+        "objective": "Deploy frontend, API and data services with secure configuration.",
+        "theoryTopics": [
+          "Deploy frontend, API and data services with secure configuration."
+        ],
+        "practicalExercise": "Deploy to cloud; configure domain, HTTPS, environment variables and backups.",
+        "resourceTitles": [
+          "AWS documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W24-L02",
+        "moduleId": "M08",
+        "week": 24,
+        "order": 2,
+        "title": "CI/CD and release readiness",
+        "objective": "Automate checks and make releases repeatable.",
+        "theoryTopics": [
+          "Automate checks and make releases repeatable."
+        ],
+        "practicalExercise": "Configure CI pipeline, release checklist and rollback procedure.",
+        "resourceTitles": [
+          "GitHub Actions documentation"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W24-L03",
+        "moduleId": "M08",
+        "week": 24,
+        "order": 3,
+        "title": "Documentation and demo",
+        "objective": "Make the project understandable to reviewers and maintainers.",
+        "theoryTopics": [
+          "Make the project understandable to reviewers and maintainers."
+        ],
+        "practicalExercise": "Write README, architecture overview, API docs and a 3-minute demo script.",
+        "resourceTitles": [
+          "OpenAPI Specification"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      },
+      {
+        "id": "M08-W24-L04",
+        "moduleId": "M08",
+        "week": 24,
+        "order": 4,
+        "title": "Retrospective and interview story",
+        "objective": "Explain decisions, trade-offs, failures and measurable outcomes.",
+        "theoryTopics": [
+          "Explain decisions, trade-offs, failures and measurable outcomes."
+        ],
+        "practicalExercise": "Prepare a project walkthrough and STAR stories; list next improvements.",
+        "resourceTitles": [
+          "System Design Primer"
+        ],
+        "estimatedMinutes": 90,
+        "status": "not_started",
+        "completionCriteria": [
+          "Explain the concept in your own words",
+          "Complete the practical exercise",
+          "Record one key takeaway or open question"
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "P01",
+        "title": "Task Management SaaS",
+        "phase": "M02-M04",
+        "description": "A multi-user task and project tracker with organizations, roles, search, filtering and audit history.",
+        "deliverables": [
+          "Responsive React/Next.js UI",
+          "Node/Express REST API",
+          "MongoDB data model and indexes",
+          "Authentication and role-based access",
+          "Automated API and UI tests",
+          "Deployed demo and README"
+        ],
+        "acceptanceCriteria": [
+          "A user can create a workspace and invite/manage members",
+          "Roles restrict sensitive actions on the server",
+          "Lists support pagination, filtering and sorting",
+          "Errors are validated and consistently formatted",
+          "Critical flows have automated tests"
+        ]
+      },
+      {
+        "id": "P02",
+        "title": "Realtime Collaboration & Notification Service",
+        "phase": "M03-M06",
+        "description": "A chat/activity service with Socket.IO presence and queued email/in-app notifications.",
+        "deliverables": [
+          "Socket.IO rooms and presence",
+          "Redis-backed BullMQ workers",
+          "Retry/backoff and dead-letter/failure handling",
+          "Idempotent notification processing",
+          "Structured logs and health checks",
+          "Docker Compose environment"
+        ],
+        "acceptanceCriteria": [
+          "Unauthorized users cannot join protected rooms",
+          "Reconnects restore appropriate state",
+          "Transient job failures retry safely",
+          "Duplicate jobs do not create duplicate notifications",
+          "Worker and API can be run independently"
+        ]
+      },
+      {
+        "id": "P03",
+        "title": "Production-Grade SaaS Capstone",
+        "phase": "M08",
+        "description": "A polished SaaS product demonstrating product thinking, secure APIs, scalable data access, testing and deployment.",
+        "deliverables": [
+          "Product brief and architecture diagram",
+          "Next.js frontend and Node.js API",
+          "MongoDB plus Redis where justified",
+          "Authentication and authorization",
+          "One realtime or background workflow",
+          "CI/CD, monitoring and backups",
+          "Live deployment, API docs and demo"
+        ],
+        "acceptanceCriteria": [
+          "MVP user journey works end to end",
+          "Secrets are not committed and server-side authorization is enforced",
+          "Critical paths have tests",
+          "Production deployment uses HTTPS and documented configuration",
+          "README explains architecture, setup, trade-offs and known limitations"
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "id": "MS01",
+        "afterWeek": 3,
+        "title": "JavaScript foundations validated",
+        "evidence": "Explain closures, prototypes, promises and event-loop ordering; complete async retry and iterator exercises."
+      },
+      {
+        "id": "MS02",
+        "afterWeek": 6,
+        "title": "Advanced frontend delivery",
+        "evidence": "Build a Next.js feature with server/client boundaries, accessible forms, state management and tests."
+      },
+      {
+        "id": "MS03",
+        "afterWeek": 9,
+        "title": "Backend engineering validated",
+        "evidence": "Deliver a secure REST API plus realtime or queued processing with predictable errors and logs."
+      },
+      {
+        "id": "MS04",
+        "afterWeek": 12,
+        "title": "Database engineering validated",
+        "evidence": "Show query plans, aggregation, transaction reasoning, Redis caching and a tested restore runbook."
+      },
+      {
+        "id": "MS05",
+        "afterWeek": 15,
+        "title": "Quality engineering validated",
+        "evidence": "Run unit, integration and E2E tests in CI; document security and accessibility review."
+      },
+      {
+        "id": "MS06",
+        "afterWeek": 18,
+        "title": "Cloud deployment validated",
+        "evidence": "Deploy a containerized app with HTTPS, CI/CD, health checks, monitoring and rollback notes."
+      },
+      {
+        "id": "MS07",
+        "afterWeek": 21,
+        "title": "Interview readiness checkpoint",
+        "evidence": "Solve a curated set of DSA problems and complete a timed system-design walkthrough."
+      },
+      {
+        "id": "MS08",
+        "afterWeek": 24,
+        "title": "Advanced full-stack portfolio milestone",
+        "evidence": "Publish capstone demo, source repository, architecture notes, API docs and project walkthrough."
+      }
+    ],
+    "progress": {
+      "status": "not_started",
+      "completedLessons": 0,
+      "totalLessons": 96,
+      "completedWeeks": 0,
+      "totalWeeks": 24,
+      "completedProjects": 0,
+      "totalProjects": 3,
+      "percent": 0
+    },
+    "recommendedRules": {
+      "lessonStatuses": [
+        "not_started",
+        "in_progress",
+        "completed",
+        "needs_review"
+      ],
+      "moduleCompletion": "All lessons and the module project/evidence must be completed.",
+      "streakRule": "Count a learning day when at least one lesson, lab or review is recorded; do not penalize the planned rest day.",
+      "reviewCadence": "Revisit difficult lessons after 2 days and again after 7 days."
+    }
+  },
+  "resourcesCatalog": [
+    {
+      "title": "MDN JavaScript Guide",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide"
+    },
+    {
+      "title": "MDN Event loop",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop"
+    },
+    {
+      "title": "javascript.info",
+      "url": "https://javascript.info/"
+    },
+    {
+      "title": "React documentation",
+      "url": "https://react.dev/learn"
+    },
+    {
+      "title": "Next.js App Router documentation",
+      "url": "https://nextjs.org/docs/app"
+    },
+    {
+      "title": "Redux Toolkit documentation",
+      "url": "https://redux-toolkit.js.org/introduction/getting-started"
+    },
+    {
+      "title": "Node.js documentation",
+      "url": "https://nodejs.org/en/learn"
+    },
+    {
+      "title": "Express documentation",
+      "url": "https://expressjs.com/"
+    },
+    {
+      "title": "OWASP API Security Top 10",
+      "url": "https://owasp.org/www-project-api-security/"
+    },
+    {
+      "title": "MongoDB manual",
+      "url": "https://www.mongodb.com/docs/manual/"
+    },
+    {
+      "title": "MongoDB University",
+      "url": "https://learn.mongodb.com/"
+    },
+    {
+      "title": "Redis documentation",
+      "url": "https://redis.io/docs/latest/"
+    },
+    {
+      "title": "PostgreSQL documentation",
+      "url": "https://www.postgresql.org/docs/current/"
+    },
+    {
+      "title": "Vitest documentation",
+      "url": "https://vitest.dev/guide/"
+    },
+    {
+      "title": "Jest documentation",
+      "url": "https://jestjs.io/docs/getting-started"
+    },
+    {
+      "title": "Playwright documentation",
+      "url": "https://playwright.dev/docs/intro"
+    },
+    {
+      "title": "OWASP Cheat Sheet Series",
+      "url": "https://cheatsheetseries.owasp.org/"
+    },
+    {
+      "title": "Docker Get Started",
+      "url": "https://docs.docker.com/get-started/"
+    },
+    {
+      "title": "AWS documentation",
+      "url": "https://docs.aws.amazon.com/"
+    },
+    {
+      "title": "GitHub Actions documentation",
+      "url": "https://docs.github.com/en/actions"
+    },
+    {
+      "title": "Nginx documentation",
+      "url": "https://nginx.org/en/docs/"
+    },
+    {
+      "title": "NeetCode practice roadmap",
+      "url": "https://neetcode.io/roadmap"
+    },
+    {
+      "title": "Big-O Cheat Sheet",
+      "url": "https://www.bigocheatsheet.com/"
+    },
+    {
+      "title": "System Design Primer",
+      "url": "https://github.com/donnemartin/system-design-primer"
+    },
+    {
+      "title": "Next.js documentation",
+      "url": "https://nextjs.org/docs"
+    },
+    {
+      "title": "Docker documentation",
+      "url": "https://docs.docker.com/"
+    },
+    {
+      "title": "OWASP ASVS",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/"
+    }
+  ]
+}

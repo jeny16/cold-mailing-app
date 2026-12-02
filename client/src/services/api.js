@@ -52,6 +52,33 @@ export const FreelanceAPI = {
     api.post(`/freelance/projects/${id}/credentials/${credId}/reveal`).then((res) => res.data),
 };
 
+export const LearningAPI = {
+  listRoadmaps: () => api.get('/learning/roadmaps').then((res) => res.data),
+  getRoadmap: (slug) => api.get(`/learning/roadmaps/${slug}`).then((res) => res.data),
+  saveItem: (slug, kind, itemId, data) =>
+    api.put(`/learning/roadmaps/${slug}/items/${kind}/${itemId}`, data).then((res) => res.data),
+};
+
+export const FinanceAPI = {
+  list: () => api.get('/finance/entries').then((res) => res.data),
+  create: (data) => api.post('/finance/entries', data).then((res) => res.data),
+  update: (id, data) => api.patch(`/finance/entries/${id}`, data).then((res) => res.data),
+  remove: (id) => api.delete(`/finance/entries/${id}`).then((res) => res.data),
+};
+
+export const SensorAPI = {
+  live: (minutes = 15) => api.get('/poc-sensor/live', { params: { minutes } }).then((res) => res.data),
+  batches: () => api.get('/poc-sensor/batches').then((res) => res.data),
+  batch: (id) => api.get(`/poc-sensor/batches/${encodeURIComponent(id)}`).then((res) => res.data),
+  startBatch: (data) => api.post('/poc-sensor/batches', data).then((res) => res.data),
+  stopBatch: (id) => api.post(`/poc-sensor/batches/${encodeURIComponent(id)}/stop`).then((res) => res.data),
+  deleteBatch: (id) => api.delete(`/poc-sensor/batches/${encodeURIComponent(id)}`).then((res) => res.data),
+  seedDemo: () => api.post('/poc-sensor/demo/seed').then((res) => res.data),
+  startDemoLive: () => api.post('/poc-sensor/demo/live/start').then((res) => res.data),
+  stopDemoLive: () => api.post('/poc-sensor/demo/live/stop').then((res) => res.data),
+  clearDemo: () => api.delete('/poc-sensor/demo').then((res) => res.data),
+};
+
 export const StatsAPI = {
   getStats: () => api.get('/stats').then((res) => res.data),
 };

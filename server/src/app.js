@@ -29,6 +29,9 @@ import settingsRoutes from './routes/settingsRoutes.js';
 import importRoutes from './routes/importRoutes.js';
 import jobgptRoutes from './routes/jobgptRoutes.js';
 import pdfRoutes from './routes/pdfRoutes.js';
+import learningRoutes from './routes/learningRoutes.js';
+import financeRoutes from './routes/financeRoutes.js';
+import sensorRoutes, { sensorIngestRouter } from './routes/sensorRoutes.js';
 import authRoutes from './routes/authRoutes.js';
 import freelanceRoutes from './routes/freelanceRoutes.js';
 import { requireAuth } from './middleware/auth.js';
@@ -75,10 +78,15 @@ app.get('/api/health', (req, res) => {
 
 // Public auth endpoints (login), then everything else requires a valid session
 app.use('/api/auth', authRoutes);
+// ESP32 ingestion: own device-key auth, intentionally before the owner-session gate
+app.use('/api/poc-sensor', sensorIngestRouter);
 app.use('/api', requireAuth);
 
 // Mount Routes
 app.use('/api/freelance', freelanceRoutes);
+app.use('/api/learning', learningRoutes);
+app.use('/api/finance', financeRoutes);
+app.use('/api/poc-sensor', sensorRoutes);
 app.use('/api/stats', statsRoutes);
 app.use('/api/jobs', jobRoutes);
 app.use('/api/queue', queueRoutes);
